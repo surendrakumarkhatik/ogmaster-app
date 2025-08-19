@@ -1,0 +1,382 @@
+<div class="container mt-4">
+<section *ngIf="!isCheckout">
+    <form action="" [formGroup]="orderForm">
+       
+            <div class="row justify-content-end align-items-center">
+
+                <!-- Cart Icon Section -->
+                <div class="col-auto position-relative" style="cursor: pointer;" (click)="toggleCartDropdown()">
+                    <i class="bi bi-cart fs-4 text-primary"></i>
+                    <span class="badge bg-danger position-absolute top-0 start-100 translate-middle rounded-circle"
+                        style="font-size: 0.7rem;">
+                        {{ productsFormArray.length }}
+                    </span>
+
+                    <!-- Dropdown Card -->
+                    <div *ngIf="showCartDropdown" class="card shadow position-absolute bg-white p-2"
+                        style="width: 300px; right: 0; z-index: 1000; top: 2rem;">
+
+                        <div *ngIf="productsFormArray.length > 0; else emptyCart">
+                            <div *ngFor="let product of productsFormArray.controls; let i = index"
+                                class="border-bottom pb-1 mb-1 small">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <strong>{{ product.get('product.name')?.value }}</strong>
+                                    <i class="bi bi-trash text-danger" style="cursor: pointer;"
+                                        (click)="removeProduct(i); $event.stopPropagation()"></i>
+                                </div>
+                                <div>Menge: {{ product.get('quantity')?.value }}</div>
+                                <div>Grösse: {{ product.get('variant.size')?.value }}</div>
+                                <div>Total: CHF {{ product.get('total')?.value | number: '1.2-2' }}</div>
+                            </div>
+
+                            <!-- ✅ Checkout Button -->
+                            <div class="mt-2 pt-2 border-top text-center">
+                                <button class="btn btn-sm btn-primary w-100"
+                                    (click)="isCheckout = true; showCartDropdown = false">
+                                    <i class="bi bi-cart-check"></i> Kasse
+                                </button>
+                            </div>
+                        </div>
+
+                        <ng-template #emptyCart>
+                            <div class="text-muted text-center py-3">Keine Produkte ausgewählt</div>
+                        </ng-template>
+                    </div>
+
+
+                </div>
+
+                <!-- Back Button -->
+                <div class="col-auto">
+                    <button routerLink="/orders" class="btn btn-navy ml-15">
+                        <span></span> Zurück
+                    </button>
+                </div>
+
+            </div>
+       
+
+        <div class="tabel-card-main">
+            <div class="fs-18 fw-600 mt-3">
+                Spieler auswählen *
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <ng-select class="form-control" name="memberinfo" [formControlName]="'memberInfo'"
+                        [items]="usersList" [loading]="usersLoading" (change)="selectUser($event)" [typeahead]="peopleTypeahead">
+                        <ng-template ng-typetosearch-tmp>
+                            <div class="ng-option">
+                                Start typing...
+                            </div>
+                        </ng-template>
+                        <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                            <div class="ng-option">
+                                No data found for "{{searchTerm}}"
+                            </div>
+                        </ng-template>
+                        <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                            <div class="ng-option">
+                                Fetching data for "{{searchTerm}}"
+                            </div>
+                        </ng-template>
+                        <ng-template ng-option-tmp let-item="item"> {{item.fname}} {{item.name}}
+                        </ng-template>
+                        <ng-template ng-label-tmp let-item="item"> {{item.fname}} {{item.name}}
+                        </ng-template>
+                    </ng-select>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="tabel-card-main mt-5">
+            <div class="fs-18 fw-600 mt-3">
+                Neue Bestellung *
+            </div>
+            <div class="col-md-4">
+                <div class="form-group dropdown-toggle  ">
+                    <select [formControlName]="'productCategory'" (change)="updateFilter($event)" class="form-control "
+                        required>
+                        <option value="">Alle</option>
+                        <option value="Junioren Training">Junioren Training</option>
+                        <option value="Trainer/Staff">Trainer/Staff</option>
+                        <option value="Trikot Material">Trikot Material</option>
+                        <option value="Diverses">Diverses</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-3" *ngFor="let product of productsList; index as i">
+                    <div class="card border product-box h-100">
+                        <div class="card-body p-2 d-flex flex-column justify-content-between">
+                            <div class="card-block text-center p-1">
+                                <div class="row">
+                                    <div class="col-md-12 text-center mx-auto mb-2">
+                                        <img class="card-img img-fluid" [src]="product.productImageURL"
+                                            [alt]="product.name" style="max-height: 150px; object-fit: contain;">
+                                    </div>
+                                </div>
+                                <h5 class="card-title mt-2">{{ product.name }}</h5>
+                                <p class="card-text small text-muted">
+                                    <strong>Code:</strong> {{ product.code }}<br>
+                                    {{ product.description || '&nbsp;' }}
+                                </p>
+                                <div class="d-flex mb-2 form-control">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Menge</span>
+                                    </div>
+                                    <input type="number" class=" frm-cus" [(ngModel)]="product.quantity"
+                                        name="quantity-{{i}}" [ngModelOptions]="{standalone: true}">
+                                </div>
+                                <div class=" d-flex input-group-sm mb-3">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Grösse/Preis</span>
+                                    </div>
+                                    <select class=" frm-cus2 w-100" [(ngModel)]="product.variant" name="variant-{{i}}"
+                                        [ngModelOptions]="{standalone: true}">
+                                        <option *ngFor="let variation of product.variations" [ngValue]="variation">
+                                            {{ variation.size }} - CHF {{ (variation.price + variation.costs) | number:
+                                            '1.2-2' }}
+                                        </option>
+                                    </select>
+
+                                </div>
+                                <button class="btn btn-success btn-sm w-100" (click)="addProduct(product)">
+                                    Auswählen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3 mb-3 justify-content-end">
+            <div class="col-md-auto">
+                <button (click)="isCheckout=!isCheckout;calcTotal();" class="btn btn-navy">
+                    Kasse </button>
+            </div>
+        </div>
+
+    </form>
+</section>
+
+
+<section *ngIf="isCheckout" [formGroup]="orderForm">
+    <div class="row align-items-center">
+        <div class="col-md-3 col-12">
+            <div class="title fs-24">
+                Bestellübersicht
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="content-header d-flex justify-content-end">
+                <div class="col-auto">
+                    <button routerLink="/orders" class="btn btn-navy">
+                        <span></span> Zurück
+                    </button>
+                </div>
+                <button class="btn btn-navy ml-15" (click)="isCheckout = false">
+                    <i class="icon-note"></i> Bearbeiten
+                </button>
+                <button class="btn btn-navy ml-15" (click)="calcTotal()" *ngIf="order._id">
+                    <i class="ft-refresh-cw"></i> Aktualisieren
+                </button>
+                <button class="btn btn-navy ml-15" (click)="onDelete()" *ngIf="order._id">
+                    <i class="ft-trash-2"></i> Löschen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card invoice-template">
+        <div class="card-body">
+            <div class="card-block">
+
+                <!-- Company Logo -->
+                <div class="text-left mb-3">
+                    <img src="../../../../assets/img/logo_voit_sport.png" alt="logo" width="100" />
+                </div>
+
+                <!-- Customer Details -->
+                <div class="row pt-2" id="invoice-customer-details">
+                    <div [ngClass]="orderForm.get('noReplacement')?.value ? 'col-4' : 'col-6'">
+                        <h5><strong>Lieferschein/Rechnung</strong></h5>
+                        <p class="mb-0">
+                            <strong>
+                                {{
+                                orderForm.get('memberInfo?.differentShippingAddress')?.value
+                                ? 'Rechnungsadresse'
+                                : 'Liefer-und Rechnungsadresse'
+                                }}
+                            </strong>
+                        </p>
+                        <ul class="list-unstyled px-0">
+                            <li>{{ orderForm?.value?.memberInfo?.fname}} {{
+                               orderForm?.value?.memberInfo?.name }}</li>
+                            <li>{{ orderForm?.value?.memberInfo?.street }}</li>
+                            <li>{{ orderForm?.value?.memberInfo?.postcode }} {{
+                                orderForm?.value?.memberInfo?.city }}</li>
+                            <li>{{ orderForm?.value?.memberInfo?.mobile }}</li>
+                            <li>{{ orderForm?.value?.memberInfo?.email }}</li>
+                        </ul>
+
+                        <ng-container *ngIf="orderForm.get('memberInfo.differentShippingAddress')?.value">
+                            <p><strong>Lieferadresse</strong></p>
+                            <ul class="list-unstyled px-0">
+                                <li>{{ orderForm.get('memberInfo.shippingAddress.fname')?.value }} {{
+                                    orderForm.get('memberInfo.shippingAddress.name')?.value }}</li>
+                                <li>{{ orderForm.get('memberInfo.shippingAddress.street')?.value }}</li>
+                                <li>{{ orderForm.get('memberInfo.shippingAddress.postcode')?.value }} {{
+                                    orderForm.get('memberInfo.shippingAddress.city')?.value }}</li>
+                            </ul>
+                        </ng-container>
+                    </div>
+
+                    <div class="col-4 text-center" *ngIf="orderForm.get('noReplacement')?.value">
+                        <p><strong>KEIN UMTAUSCH</strong></p>
+                    </div>
+
+                    <div [ngClass]="orderForm.get('noReplacement')?.value ? 'col-4' : 'col-6'" class="text-right">
+                        <ul class="list-unstyled px-0">
+                            <li *ngIf="orderForm.get('orderId')?.value || orderForm.get('orderID')?.value">
+                                Bestell-Nr. #{{ orderForm.get('orderId')?.value || orderForm.get('orderID')?.value }}
+                            </li>
+                            <li *ngIf="orderForm.get('createdAt')?.value">
+                                Bestelldatum: {{ orderForm.get('createdAt')?.value | date: 'dd.MM.yyyy' }}
+                            </li>
+                            <li>Zürich, {{ today | date: 'dd.MM.yyyy' }}</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Products Table -->
+                <div class="row mt-3">
+                    <div class="col-sm-12 table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Art.Nr.</th>
+                                    <th>Artikel</th>
+                                    <th>Gr.</th>
+                                    <th class="text-right">Anzahl</th>
+                                    <th class="text-right">Preis</th>
+                                    <th class="text-right">Druckkosten</th>
+                                    <th class="text-right">Total in CHF</th>
+                                </tr>
+                            </thead>
+                            <tbody formArrayName="products">
+                                <tr *ngFor="let product of orderForm.get('products')['controls']; let i = index"
+                                    [formGroupName]="i">
+                                    <td>{{ i + 1 }}</td>
+                                    <td>{{ product.get('product')?.value?.code }}</td>
+
+                                    <td>
+                                        <p>{{ product.get('product')?.value?.name }}</p>
+                                        <p class="text-muted">{{ product.get('product')?.value?.description }}</p>
+
+                                        <p *ngIf="product.get('print')?.value" class="text-muted">
+                                            Initialen: {{ product.get('print')?.value }}
+                                        </p>
+                                    </td>
+                                    <td>{{ product.get('variant.size')?.value?.size }}</td>
+                                    <td class="text-right">{{ product.get('quantity')?.value }}</td>
+                                    <td class="text-right">
+                                        {{
+                                        (product.get('variant.price')?.value * product.get('quantity')?.value)
+                                        | number: '1.2-2'
+                                        }}
+                                    </td>
+                                    <td class="text-right">{{ product.get('druckkosten')?.value | number: '1.2-2' }}
+                                    </td>
+                                    <td class="text-right">{{ product.get('total')?.value | number: '1.2-2' }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="row">
+                    <div class="col-md-4"></div>
+                    <div class="col-md-5">
+                        <div class="row">
+                            <div class="col-md-6 offset-md-6">
+                                <div class="custom-control custom-checkbox mt-1">
+                                    <input type="checkbox" class="custom-control-input" id="no-replacement"
+                                        [formControlName]="'noReplacement'" />
+                                    <label class="custom-control-label" for="no-replacement">Kein Umtausch</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6"
+                                *ngIf="orderForm.get('club.showShippingHandlingChargeCheckbox')?.value === 'yes'">
+                                <div class="custom-control custom-checkbox mt-1">
+                                    <input type="checkbox" class="custom-control-input" id="shipping-handling-charge"
+                                        [formControlName]="'isShippingHandlingCharge'" (change)="calcTotal()" />
+                                    <label class="custom-control-label" for="shipping-handling-charge">
+                                        Ich hole die Ware im Laden ab
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="table-responsive">
+                            <table class="table">
+                                <tbody>
+                                    <tr>
+                                        <td class="text-bold-800" style="font-size: 11px;">Zwischentotal CHF</td>
+                                        <td class="text-bold-800 text-right">
+                                            {{ orderForm.get('subTotal')?.value | number: '1.2-2' }}
+                                        </td>
+                                    </tr>
+                                    <tr *ngIf="!orderForm.get('isShippingHandlingCharge')?.value">
+                                        <td class="text-bold-800" style="font-size: 11px;">
+                                            {{ orderForm.get('club.shipperProduct.name')?.value }}
+                                        </td>
+                                        <td class="text-bold-800 text-right">
+                                            {{ orderForm.get('shipperProductPrice')?.value | number: '1.2-2' }}
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-bold-800" style="font-size: 11px;">
+                                            Zahlbetrag CHF inkl. Mwst.<br />
+                                            (Anteil Mwst. CHF {{ orderForm.get('tax')?.value | number: '1.2-2' }})
+                                        </td>
+                                        <td class="text-bold-800 text-right pb-3">
+                                            {{ orderForm.get('total')?.value | number: '1.2-2' }}
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Remarks Section -->
+                   <div class="row align-items-end mt-3">
+                            <div class="col-md-12">
+                                <div class="">
+                                    <label class="form-label">Bemerkungen *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="">
+                                    <textarea rows="2" class="form-control" [formControlName]="'remarks'"></textarea>
+                                </div>
+                            </div>
+                        </div>
+            
+
+                <!-- Submit Button -->
+                <div class="mt-3 text-end">
+                    <button class="btn btn-navy" (click)="onReactiveFormSubmit()">
+                        <i class="icon-note"></i> Abschliessen
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+</div>
