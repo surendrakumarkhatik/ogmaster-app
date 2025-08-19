@@ -1,0 +1,170 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+
+<section class="tage-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+
+        </div>
+        <div class="col-md-auto">
+            <button type="button" routerLink="create" class="btn btn-navy min-w-112 max-w-112 "> <span><i
+                        class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between">
+            <div class="row">
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50" style="border-bottom: 1px solid #dee2e6;" mat-table
+                    matSort [dataSource]="tagesMenuDataSource" [trackBy]="trackByFn" #tagesMenuListTable>
+                    <ng-container matColumnDef="index">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Menu Nr.
+                        </th>
+                        <td mat-cell *matCellDef="let tegesmenu;let i = index;">
+                            
+                            <div class="input-text">
+                                <!-- {{ (paginatorRef.pageIndex * paginatorRef.pageSize) + (i + 1) }} -->
+                                <div *ngIf="!tegesmenu.isEdit" class="pr-6 whitespace-nowrap">
+                                    {{tegesmenu.menuNo}}
+                                </div>
+                                <div>
+                                    <input *ngIf="tegesmenu.isEdit" [(ngModel)]="tegesmenu.menuNo"
+                                        value="{{tegesmenu.menuNo}}" class="form-control" type="number">
+                                </div>
+                            </div>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="itemName">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Beschreibung
+                        </th>
+                        <td mat-cell *matCellDef="let tegesmenu">
+
+                            <div class="input-text">
+                                <div *ngIf="!tegesmenu.isEdit" class="pr-6 whitespace-nowrap">
+                                    {{tegesmenu.itemName}}
+                                </div>
+                                <div class="w-90" *ngIf="tegesmenu.isEdit">
+                                    <textarea name="itemName" id="" cols="30" rows="3" [(ngModel)]="tegesmenu.itemName"
+                                        value="{{tegesmenu.itemName}}" class="form-control2 form-control"
+                                        type="text"></textarea>
+                                </div>
+                            </div>
+
+
+
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="additionalInfo">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Zusätzliche Infos
+                        </th>
+                        <td mat-cell *matCellDef="let tegesmenu">
+                            <div class="input-text">
+                                <div *ngIf="!tegesmenu.isEdit" class="pr-6 whitespace-nowrap">
+                                    {{tegesmenu.additionalInfo}}
+                                </div>
+                                <div *ngIf="tegesmenu.isEdit" class="row">
+                                    <div class="col-md-auto">
+                                    <input  name="additionalInfo" type="checkbox" (click)="changeCheckbox($event,tegesmenu,'S')" [value]="'S'" [checked]="checkAdditionalInfo(tegesmenu.additionalInfo,'S')"  class="form-check-input ml-2 mr-2" id="additionalInfo"
+                                        aria-describedby="emailHelp">
+                                        <label class="form-check-label ml-2" for="additionalInfo">
+                                            S
+                                        </label>
+                                </div>
+                                <div class="col-md-auto">
+                                    <input  name="additionalInfo1" type="checkbox" (click)="changeCheckbox($event,tegesmenu, 'V')"  [value]="'V'" [checked]="checkAdditionalInfo(tegesmenu.additionalInfo,'V')" class="form-check-input ml-2 mr-2" id="additionalInfo1"
+                                        aria-describedby="emailHelp">
+                                        <label class="form-check-label" for="additionalInfo1">
+                                            V
+                                        </label>
+                                </div>
+                                <div class="col-md-auto">
+                                    <input  name="additionalInfo2" type="checkbox" (click)="changeCheckbox($event,tegesmenu,'V+')" [value]="'V+'" [checked]="checkAdditionalInfo(tegesmenu.additionalInfo,'V+')"  class="form-check-input ml-2 mr-2" id="additionalInfo2"
+                                        aria-describedby="emailHelp">
+                                        <label class="form-check-label" for="additionalInfo2">
+                                            V+
+                                        </label>
+                                </div>
+
+                                </div>
+                            </div>
+
+
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="price">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Preis
+                        </th>
+                        <td mat-cell *matCellDef="let tegesmenu">
+                            <div class="input-text">
+                                <div *ngIf="!tegesmenu.isEdit" class="pr-6 whitespace-nowrap">
+                                    {{fixNumber(tegesmenu.price)}}
+                                </div>
+                                <div>
+                                    <input *ngIf="tegesmenu.isEdit" [(ngModel)]="tegesmenu.price"
+                                        value="{{tegesmenu.price}}" class="form-control" type="number">
+                                </div>
+                            </div>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Aktion
+                        </th>
+                        <td mat-cell *matCellDef="let tegesmenu">
+                            <div class="icon-sub">
+                                <div class="icon-front">
+                                    <a *ngIf="tegesmenu.isEdit" (click)="editData(tegesmenu)" class="mr-2 text-navy"
+                                        data-original-title="" title="">
+                                        <span class="material-symbols-outlined">
+                                            save
+                                        </span>
+                                    </a>
+                                    <a (click)="tegesmenu.isEdit=!tegesmenu.isEdit" class=" text-navy"
+                                        data-original-title="" title="">
+                                        <i *ngIf="!tegesmenu.isEdit" class="bi bi-pencil-square mr-2"></i>
+                                    </a>
+                                    <a class="danger mr-2 text-red" data-original-title="" title="">
+                                        <i class="bi bi-trash" (click)="onDelete(tegesmenu._id)"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <!-- Footer -->
+                    <ng-container matColumnDef="customersTableFooter">
+                        <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="tagesMenuListTableColumns"></tr>
+                    <tr class="order-row h-16" mat-row *matRowDef="let row; columns: tagesMenuListTableColumns;"></tr>
+
+                </table>
+                <mat-paginator
+                    class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    #paginatorRef [pageSize]="10" [showFirstLastButtons]="true">
+                </mat-paginator>
+            </div>
+        </div>
+    </div>
+
+</section>

@@ -1,0 +1,113 @@
+<section class="game-schedule-main">
+
+    <div class="tabel-card-main">
+        <div class="row justify-content-center align-items-end">
+            <div class="col-md-8 col-12">
+                <span class="cust-game-schedule">
+                    Trainingsabwesenheiten
+                </span>
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-md-auto">
+                        <h2>Wochen-Nr. {{weekNum}} <span class="mr-2">({{firstDay | date : 'dd.MM.'}}- {{lastDay | date
+                                :
+                                'dd.MM.yyyy'}})</span>
+                        </h2>
+                    </div>
+                </div>
+                <div class="row align-items-center mt-20">
+                    <div class="col-md-12 col-12">
+                        <form>
+                            <table class="w-100 table-striped2">
+                                <th>
+                                    Datum
+                                </th>
+                                <th>
+                                    Mannschaft
+                                </th>
+
+                                <th>
+                                    Grund
+                                </th>
+                                <th>
+                                    Bemerkungen
+                                </th>
+                                <tbody class="mt-4">
+                                    <tr class="mt-4" *ngFor="let absent of absentList">
+                                        <td class="mt-4">
+                                            {{absent.day}},
+                                            {{checkDate(absent.day)|date:'dd.MM.yyyy'}}
+                                        </td>
+                                        <td class="mt-4">
+                                            {{absent.teamName}}
+                                        </td>
+                                        <td class="mt-4">
+                                            {{absent.gameCancelReason}}
+                                        </td>
+                                        <td class="mt-4">
+                                            {{absent.gameCancelNotice}}
+                                        </td>
+
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </form>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    
+</section>
+
+<!-- <div class="row mt-70" *ngFor="let cancelData of cancellationDataWardobeAndSpace.data">
+    <ng-container *ngIf="cancelData.teamName">
+        <div class="col-12">
+            <h2>
+                {{cancelData.teamName}}
+            </h2>
+        </div>
+        <ng-container *ngFor="let trai of cancelData.trainings">
+
+            <div class="col-12">
+                <h2>
+                    Kalenderwoche {{weekNum}}
+                </h2>
+            </div>
+            <div class="col-12">
+                <div class="row">
+                    <h2 class="col-6 col-md-6">
+                        {{trai.day}}, {{checkDate(trai.day)|date:'dd.MM.yyyy'}}
+                    </h2>
+                    <div class="col-6 col-md-6">
+                        <div class="">
+                            <button type="button" class="btn btn-navy"
+                                (click)="onReactiveFormSubmit(trai?._id,trai)"> Training
+                                absagen</button>
+
+                        </div>
+                        <div>
+                            <h2 class="mt-3">Grund</h2>
+                            <select (change)="updatedropdwn($event, 'gameCancelReason',trai)"
+                                value="{{checkDropdown(trai?._id,'gameCancelReason',trai)}}"
+                                name="statusFilter" id="statusFilter" class="form-control">
+                                <option value=""> </option>
+                                <option value="Schlechtes Wetter">Schlechtes Wetter</option>
+                                <option value="Zuwenige Spieler"> Zuwenige Spieler</option>
+                                <option value="Trainer krank">Trainer krank</option>
+                                <option value="Platz unbespielbar"> Platz unbespielbar</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-6">
+                <h2>Mitteilung</h2>
+                <input class="form-control" value="{{checkNotice(trai?._id)}}"
+                    (change)="changeNotice(trai,notice.value)" type="text" #notice autocomplete="off">
+            </div>
+        </ng-container>
+    </ng-container>
+</div> -->

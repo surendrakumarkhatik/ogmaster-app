@@ -1,0 +1,84 @@
+body{
+    background-color: #fff !important;
+}
+.sec-pera {
+    font-size: 20px;
+    font-weight: 200;
+    line-height: 30px;
+}
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+.banner-title {
+    font-size: 32px;
+    font-weight: 400;
+    color: #000;
+    margin-left: 15px;
+}
+.logo {
+    height: 100px;
+    object-fit: contain;
+}
+h3{
+    font-size: 24px;
+}
+.header-main{
+    padding: 50px 0 ;
+    margin-bottom: 0;
+}
+.sec-pera-impre {
+    flex-direction: column;
+    display: flex;
+}
+
+
+/** ----------------------------------------------------------------
+Footer component
+*/
+@import '../../../assets/style/color.scss';
+@import '../../../assets/style/fonts.scss';
+
+$footer-Top: 1px solid #cddfff;
+$footer-text-color: #012970;
+
+.footer {
+  background-color: #004080;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  bottom: 0;
+  width: 100%;
+}
+.footer-copyright{
+  background-color: #004080;
+  font-size: 12px;
+}
+
+.copyright {
+  text-align: center;
+  color: $footer-text-color;
+}
+.footer-logo {
+    color: #fff!important;
+}
+.koster-logo{
+  width: 150px;
+}
+ol, ul{
+  padding: 10px 0 !important;
+  margin-bottom: 0;
+  color: #fff !important;
+}
+@media only screen and (max-width: 767px) {
+    .d-sm-none {
+      display: none !important;
+    }
+  
+    .footer-copyright {
+     margin-bottom: 15px;
+    }
+  }

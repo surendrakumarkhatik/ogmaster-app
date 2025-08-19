@@ -1,0 +1,242 @@
+
+
+
+<style>
+  body {
+    background-color: #cacaca;
+  }
+</style>
+
+<section class="game-schedule-main">
+  <div class="row align-items-center justify-content-between">
+    <div class="col-md-auto"></div>
+    <div class="col-md-auto">
+      <div class="row">
+
+      </div>
+    </div>
+  </div>
+  <div class="tabel-card-main">
+    <div class="row justify-content-center align-items-end">
+      <div class="col-md-auto "><span class="cust-game-schedule">
+        Spielplan
+      </span>
+
+        <div class="row mt-5 justify-content-between align-items-center">
+          <div class="col-md-auto">
+            <h2>Wochen-Nr. {{weekNum}} <span class="mr-2">({{firstDay | date : 'dd.MM.'}}- {{lastDay | date
+                :
+                'dd.MM.yyyy'}})</span>
+
+            </h2>
+          </div>
+      
+
+
+          <div class="col-md-auto">
+            <button type="button" (click)="goBack()" class="btn btn-navy mr-2  "> Zurück</button>
+            <button type="button" (click)="goForward()" class="btn btn-navy  mr-140 "> Vorwärts</button>
+            <button type="button" (click)="onReactiveFormSubmit()" class="btn btn-navy ">
+              Speichern</button>
+          </div>
+
+        </div>
+        <div class="row align-items-center mt-20">
+          <div class="col-md-12">
+            <form [formGroup]="gameScheduleForm">
+              <table class="w-100">
+                <th class="wd-150">
+                  Wochentag
+                </th>
+                <th class="wd-150">
+                  Datum
+                </th>
+                <th class="pr-15 wd-150">
+                  Anpfiff
+                </th>
+                <th class="wd-150 pr-15">
+                  Platz
+                </th>
+                <th class="wd-150">
+                  Heimteam
+                </th>
+                <th class="wd-150 pr-15">
+                  Garderobe Heim
+                </th>
+                <th class="wd-150">
+                  Gastteam
+                </th>
+                <th class="wd-150 pr-15">
+                  Garderobe Gast
+                </th>
+
+                <th class="wd-150">
+                  Tore versorgen
+                </th>
+                <th class="wd-150">
+                  Typ
+                </th>
+                <th class="wd-150">
+                  Spiel abgesagt
+              </th>
+                <th class="wd-150">
+                  Bemerkungen
+                </th>
+                <tbody [formArrayName]="'schedule'"
+                  *ngFor="let trainings of gameScheduleForm.get('schedule')['controls']; let scheduleIndex = index;">
+                  <tr [formGroupName]="scheduleIndex">
+                    <td class="wd-150">
+                      <select (change)="updateDate($event, scheduleIndex)" [formControlName]="'day'"
+                        class="form-control" aria-label="day">
+                        <option value="1">Montag</option>
+                        <option value="2">Dienstag</option>
+                        <option value="3">Mittwoch</option>
+                        <option value="4">Donnerstag</option>
+                        <option value="5">Freitag</option>
+                        <option value="6">Samstag</option>
+                        <option value="7">Sonntag</option>
+                      </select>
+                    </td>
+                    <td class="wd-150">
+                      <div class="input-group">
+                        <input [formControlName]="'date'" class="form-control"
+                          (dateInput)="onDateChange($event,scheduleIndex)" [min]="firstDay" [max]="lastDay"
+                          [matDatepicker]="datepicker" name="startDate">
+                        <mat-datepicker-toggle matSuffix [for]="datepicker"></mat-datepicker-toggle>
+                        <mat-datepicker #datepicker></mat-datepicker>
+
+                      </div>
+                    </td>
+                    <td class="wd-150 pr-15">
+                      <div class="row align-items-end justify-content-center">
+                        <div class="col-5 p-05">
+                          <input #kickHours (keyup)="onInputChange(kickHours.value,scheduleIndex,'kickHours',0,23)"
+                            [formControlName]="'kickHours'" type="number" [min]="00" [max]="23" class="form-control"
+                            placeholder="HH">
+                        </div>
+                        <div class="col-auto p-05">
+                          :
+                        </div>
+                        <div class="col-5 p-05">
+                          <input #kickMinutes
+                            (keyup)="onInputChange(kickMinutes.value,scheduleIndex,'kickMinutes',0,59)"
+                            [formControlName]="'kickMinutes'" type="number" [min]="00" [max]="59" class="form-control"
+                            placeholder="MM">
+                        </div>
+                      </div>
+                    </td>
+                    <td class="wd-150 pr-15">
+                      <select [formControlName]="'space'" value="" #space aria-label="" class="form-control">
+                        <option value=""></option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="3A">3A</option>
+                        <option value="3B">3B</option>
+                      </select>
+                    </td>
+                    <td class="wd-150">
+                      <div class="form-group dropdown-toggle  ">
+                        <select [formControlName]="'homeTeam'" value="" aria-label="" class="form-control">
+                          <option value=""> </option>
+                          <option value="{{team.name}}" *ngFor="let team of teamsList"> {{team.name}}</option>
+                        </select>
+                      </div>
+                    </td>
+                    <td class="wd-150 pr-15">
+                      <select [formControlName]="'wardobeHome'" value="" aria-label="" class="form-control">
+                        <option value=""></option>
+                        <option value="1">1</option>
+                        <option value="1A">1A</option>
+                        <option value="1B">1B</option>
+                        <option value="2">2</option>
+                        <option value="2A">2A</option>
+                        <option value="2B">2B</option>
+                        <option value="3">3</option>
+                        <option value="3A">3A</option>
+                        <option value="3B">3B</option>
+                        <option value="4">4</option>
+                        <option value="4A">4A</option>
+                        <option value="4B">4B</option>
+                        <option value="5">5</option>
+                        <option value="5A">5A</option>
+                        <option value="5B">5B</option>
+                        <option value="6">6</option>
+                        <option value="6A">6A</option>
+                        <option value="6B">6B</option>
+                      </select>
+                    </td>
+                    <td class="wd-150">
+                      <input [formControlName]="'visitingTeam'" type="text" class="form-control" #visiting_team
+                        autocomplete="off">
+                    </td>
+
+                    <td class="wd-150 pr-15">
+                      <select [formControlName]="'wardobeGuest'" value="" aria-label="" class="form-control">
+                        <option value=""></option>
+                        <option value="1">1</option>
+                        <option value="1A">1A</option>
+                        <option value="1B">1B</option>
+                        <option value="2">2</option>
+                        <option value="2A">2A</option>
+                        <option value="2B">2B</option>
+                        <option value="3">3</option>
+                        <option value="3A">3A</option>
+                        <option value="3B">3B</option>
+                        <option value="4">4</option>
+                        <option value="4A">4A</option>
+                        <option value="4B">4B</option>
+                        <option value="5">5</option>
+                        <option value="5A">5A</option>
+                        <option value="5B">5B</option>
+                        <option value="6">6</option>
+                        <option value="6A">6A</option>
+                        <option value="6B">6B</option>
+                      </select>
+                    </td>
+
+
+                    <td class="wd-150 pr-15">
+                      <input [formControlName]="'supplyGate'" (click)="changeCheckBox($event,'supplyGate','isGameCancel',scheduleIndex)" type="checkbox" name="supplyGate" id="kein">
+                    </td>
+                    <td class="wd-150 pr-15">
+                      <select [formControlName]="'typeOfGame'" value="" aria-label="" class="form-control">
+                        <option value=""></option>
+                        <option value="MS">MS</option>
+                        <option value="Cup">Cup</option>
+                        <option value="FS">FS</option>
+                      </select>
+                    </td>
+                    <td class="wd-150 pr-15">
+                      <input [formControlName]="'isGameCancel'" (click)="changeCheckBox($event,'isGameCancel','supplyGate',scheduleIndex)" type="checkbox" name="supplyGate" id="kein">
+                    </td>
+                    <td class="wd-150">
+                      <input [formControlName]="'remark'" class="form-control" type="text" #remarks autocomplete="off"
+                        value="">
+                    </td>
+
+                  </tr>
+                  <div *ngIf="scheduleIndex != 0" class="row mt-5 justify-content-start">
+                    <div class="col-md-auto">
+                      <button (click)="removeSchedule(scheduleIndex)" class="btn btn-navy">
+                        Entfernen
+                      </button>
+                    </div>
+                  </div>
+                </tbody>
+              </table>
+              <div class="row mt-5 justify-content-end">
+                <div class="col-md-auto">
+                  <button (click)="addSchedule()" class="btn btn-navy">
+                    Hinzufügen
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</section>

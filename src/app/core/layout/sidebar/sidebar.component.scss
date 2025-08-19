@@ -1,0 +1,158 @@
+
+.img-logo{
+    height: 100px;
+    object-fit: contain;
+    margin-top: 30px !important;
+}
+.sidebar-logo{
+  margin: 0 auto;
+}
+.nav-link{
+    display: flex;
+    align-items: center;
+}
+.sidebar-nav-menu{
+    margin-top: 50px;
+}
+ol, ul {
+    padding-left: 0;
+}
+.sidebar{
+    padding: 0 20px ;
+}
+.sidebar-menu-title{
+    font-size: 16px;
+    color: #fff;
+    margin-left: 5px;
+    font-weight: 400;
+}
+.nav-item{
+    cursor: pointer;
+    &:active{
+        color: red;
+    }
+}
+.sidebar-nav {
+    padding: 0 20px !important;
+    list-style: none;
+    .active {
+      color: #1B74BA !important;
+      .bi{
+        color: #1B74BA !important;
+      }
+      span{
+        color: #1B74BA !important;
+      }
+    }
+  
+    li {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+  
+    .nav-item {
+  
+      cursor: pointer;
+    }
+  
+    .nav-heading {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #899bbd;
+      font-weight: 600;
+      margin: 10px 0 5px 15px;
+    }
+  
+    a {
+      text-decoration: none;
+      color: #9ea7b5 !important;
+      font-size: 14px !important;
+      font-weight: 500;
+    }
+  
+  
+    .nav-link {
+      display: flex;
+      align-items: center;
+      transition: 0.3;
+      height: 56px;
+      color: #9ea7b5;
+      font-size: 14px;
+      font-weight: 500;
+ 
+  
+    }
+  
+    .custom-link-btn {
+      .nav-link {
+  
+        padding: 0 24px 0 24px !important;
+  
+      }
+    }
+  
+    .mr-16 {
+      margin-left: 16px;
+    }
+  
+    .material-icons-outlined {
+      font-size: 22px;
+      font-weight: 300 !important;
+    }
+  
+    .nav-link i {
+      color: #9ea7b5;
+      font-size: 14px;
+      font-weight: 500;
+    }
+  
+    .nav-link.collapsed {
+      color: #012970;
+    }
+  
+    .nav-link .bi-chevron-down {
+      margin-right: 0;
+      transition: transform 0.2s ease-in-out;
+    }
+  
+    .nav-link:not(.collapsed) .bi-chevron-down {
+      transform: rotate(180deg);
+    }
+  
+    .nav-content a {
+      display: flex;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #012970;
+      transition: 0.3;
+      padding: 10px 0 10px 40px;
+      transition: 0.3s;
+    }
+  
+    .nav-content {
+      padding: 5px 0 0 0;
+      margin: 0;
+      list-style: none;
+    }
+  
+    .nav-content a i {
+      font-size: 6px;
+      margin-right: 8px;
+      line-height: 0;
+      border-radius: 50%;
+    }
+  
+    .nav-content a.active {
+      color: #4154f1;
+    }
+  
+    a.active i {
+      background-color: #4154f1;
+    }
+  
+  }
+.bi{
+    font-size: 15px !important;
+}

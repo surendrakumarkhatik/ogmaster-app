@@ -1,0 +1,33 @@
+@import '/src/assets/style/color.scss';
+.dropdown-toggle::after {
+    right: 0;
+    top: 30px;
+    position: absolute;
+}
+.dropdown-toggle {
+    position: relative;
+    width: 100%;
+}
+
+.form-control {
+    font-size: 15px !important;
+    border-radius: 0;
+    border-left: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid $navy;
+    padding: 0 0;
+}
+.width-100{
+    width: 100%;
+}
+.btn{
+    width: 150px;
+}
+.table-card-sub{
+    height: 200px;
+}
+
+.mr-2{
+    margin-right: 5px;
+}

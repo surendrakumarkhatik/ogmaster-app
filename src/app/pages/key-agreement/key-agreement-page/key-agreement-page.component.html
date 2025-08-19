@@ -1,0 +1,202 @@
+<section class="section pt-2 contracts-form pb-5 key-agreement" *ngIf="keyAgreement">
+    <div class="container" *ngIf="keyAgreementtStatus === 'Active'" >
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="header-custom text-center">
+                                    <a href="#"><img src="assets/images/fcog.jpg" height="150" alt="logo"></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-block pl-0 pl-md-3 pl-lg-3" style="margin-top: 10px;">
+                            <div id="invoice-customer-details" class="row pt-2 pl-3 pl-md-0 pl-lg-0 justify-content-center">
+                                <div class="col-12 col-md-9 text-center">
+                                    <h2>Schlüsselvereinbarung Nr. {{keyAgreement?.keyAgreementID}}</h2>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="person-name">
+                                                {{keyAgreement?.trainer?.fname}} {{keyAgreement?.trainer?.name}}
+                                            </div>
+                                            <div class="person-name">
+                                                {{keyAgreement?.postcode}}
+                                            </div>
+                                            <div class="person-name">
+                                                {{keyAgreement?.city}}
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <div class="">
+                                                        <div class="person-name">
+                                                           Telefon
+                                                       </div>
+                                                       
+                                                   </div>
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="">
+                                                        <div class="person-name">
+                                                            {{keyAgreement?.mobile}}
+                                                        </div>
+                                                      
+                                                        
+                                                      
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <div class="">
+                                                      
+                                                        <div class="person-name">
+                                                           Mail
+                                                       </div>
+                                                     
+                                                   </div>
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="">
+                                                      
+                                                         <div class="person-name">
+                                                            {{keyAgreement?.email}}
+                                                        </div>
+                                                       
+                                                        
+                                                      
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-4">
+                                                    <div class="">
+                                                     
+                                                        <div class="person-name">
+                                                           Vertragsdatum
+                                                       </div>
+                                                   </div>
+                                                </div>
+                                                <div class="col-8">
+                                                    <div class="">
+                                                    
+                                                         <div class="person-name">
+                                                            {{keyAgreement?.history?.keyAgreement?.emailSentDate | date: 'dd.MM.yyyy'}}
+                                                        </div>
+                                                        
+                                                      
+                                                    </div>
+                                                </div>
+                                            </div>
+                                         
+                                        </div>
+                                      
+                                      
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12">
+                                                <div class="font-bold mb-4 person-name mt-4"><b>Schlüssel</b></div>
+                                                <div class="overflow-x-auto ">
+                                                    <table class="w-100">
+                                                        <thead>
+                                                            <tr>
+                                                                <th class="font-bold ">#</th>
+                                                                <th class="font-bold " >Schliess-System</th>
+                                                                <th class="font-bold " >Schlüssel-Nr.</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr *ngFor="let keyDetails of keyAgreement.keyDetails">
+                                                                <td >{{keyDetails.number}}</td>
+                                                                <td >{{keyDetails.remark}}</td>
+                                                                <td >{{keyDetails.keyNo}}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                
+                                        </div>
+                                    </div>
+                                    <div class="mt-4"></div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3 mb-3 justify-content-center justify-content-md-end">
+                <div class="col-md-auto col-auto">
+                    <button  class="btn btn-navy" (click)="onClickButton('Successful')" >
+                        Schlüsselvereinbarungen unterschreiben </button>
+                </div>
+            </div>
+    </div>
+    <div class="container" [hidden]="keyAgreementtStatus === 'Active'" >
+        <div class="card">
+            <div class="card-body">
+                <div class="card-block">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="header-custom text-center">
+                                <a href="#"><img src="assets/images/fcog.jpg" height="150" alt="logo"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:px-32 content-width" *ngIf="!formSubmitted && !formSubmitted2">
+                    <div class="col-span-1 mb-4 px-2 md:px-0" *ngIf="keyAgreement && !keyAgreement.isSigned">
+                        <div class="back-btn">
+                            <a (click)="onClickButton('Active')"><< Zurück </a>
+                        </div>
+                    </div>
+                </div>
+                <br>
+                <div class="grid grid-cols-1 md:px-32 content-width">
+                    <div class="col-span-1 mt-12 mb-4 px-2 md:px-0" >
+                        <div [hidden]="keyAgreementtStatus !== 'Successful'">
+                            <div class="card p-3" *ngIf="keyAgreement && keyAgreement.isSigned">
+                                <div class="card-body text-center">
+                                    <div class="pb-0 mb-0 d-inline-block">
+                                        
+                                        Der Schlüsselvereinbarungen wurde bereits am  {{(keyAgreement?.keyAgreementSigningDate | date: 'dd.MM.yyyy/HH:mm')}} Uhr unterschrieben.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class=" p-3" *ngIf="formSubmitted">
+                                <div class="">
+                                    <p class="pb-0 mb-0 text-center">
+                                        Vielen Dank! 
+                                    </p>
+                                    
+                                </div>
+                            </div>
+                            <div class="row" [hidden]="!isSignaturePad" >
+                                <div class="col-md-6 offset-md-6">
+                                    <div class="form-group border-dark-1">
+                                        <label for="sign" class="ml-2">({{keyAgreement?.trainer?.fname}}
+                                            {{keyAgreement?.trainer?.name}})</label>
+                                        <div class="sig-container">
+                                            <canvas class="canvas-pad mb-3" id="signPadCanvas" #signPadCanvas (click)="drawComplete()">
+                                            </canvas>
+                                            <span class="ml-2">Zürich, {{today | date: 'dd.MM.yyyy'}}</span> <a
+                                                class="pull-right mr-2" (click)="clearSignPad()">Löschen</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     
+        <div class="row mt-3 mb-3 justify-content-end" [hidden]="!isSignaturePad">
+            <div class="col-md-auto col-auto">
+                <button  class="btn btn-navy2" (click)="onReactiveFormSubmit()" [disabled]="!fileURL" >
+                    <i class="icon-note"></i> Senden</button>
+            </div>
+        </div>
+    </div>
+</section>

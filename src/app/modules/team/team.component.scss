@@ -1,0 +1,31 @@
+body{
+    background-color: #cacaca;
+}
+.warteliste-main{
+    padding: 30px 20px;
+}
+.warteliste-main{
+    .table{
+        width: 100%;
+        overflow-y: auto;
+    }
+    .tabel-card-main{
+        width: 100;
+    }
+}
+.mr-2{
+    margin-right: 5px;
+}
+.btn-align{
+    margin-right: 20px;
+}
+.min-w-112{
+    min-width: 112px !important;
+}
+.max-w-112{
+    max-width:  130px !important;
+}
+.input-group-text2{
+    border: none;
+    border-bottom: 1px solid #cacaca !important;
+}

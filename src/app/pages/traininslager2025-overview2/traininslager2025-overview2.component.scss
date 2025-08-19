@@ -1,0 +1,114 @@
+body {
+    background-color: #cacaca;
+}
+
+
+
+.traininslager-main {
+    .table {
+        width: 1920px;
+        overflow-y: auto;
+    }
+
+    .tabel-card-main {
+        width: 100;
+    }
+}
+
+.tabel-card-main2 {
+    background-color: #fff;
+    padding: 30px 20px;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 0;
+
+    .form-control {
+        height: 50px;
+        border: 1px solid #cacaca !important;
+        border-radius: 0 !important;
+    }
+
+    .input-group-text {
+        border: 1px solid #cacaca !important;
+        border-radius: 0 !important;
+        background-color: transparent;
+        height: 50px;
+    }
+
+    td {
+        font-weight: 400 ;
+        font-size: 13px;
+    }
+}
+
+.mr-2 {
+    margin-right: 5px;
+}
+
+.btn-align {
+    margin-right: 20px;
+}
+
+.min-w-112 {
+    min-width: 112px !important;
+}
+
+.max-w-112 {
+    max-width: 112px !important;
+}
+
+.float-right {
+    float: right;
+}
+
+.min-247 {
+    min-width: 248px;
+}
+
+.max-247 {
+    max-width: 248px;
+}
+
+.wd-200 {
+    width: 180px;
+    max-width: 180px;
+}
+.wd-150{
+    width: 150px;
+    text-align: center;
+    max-width: 150px;
+}
+
+.custom-traininslager {
+    color: #001838 !important;
+    font-family: 'Roboto';
+}
+
+.cust-traininslager-heading {
+    margin-right: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+.custom-inline {
+    position: relative !important;
+}
+.custom-inline td::after {
+    position: absolute;
+    content: '';
+    top: 10px;
+    left: 0;
+    background-color: black;
+    height: 1px;
+    width: 75%;
+}
+.custom-inline td:last-child::after {
+    display: none; /* Hide the line for the last child td */
+}
+
+.pad0{
+    padding: 0 !important;
+}
+
+.table-striped2 > tbody > tr:nth-child(odd) > td, .table-striped2 > tbody > tr:nth-child(odd) > th {
+    background-color: #F8F8F8;
+ }

@@ -1,0 +1,339 @@
+<section class="section pt-2 invitation-form pb-5">
+    <div class="container">
+        <div class="card p-3" *ngIf="contract && contract.isSigned">
+            <div class="card-body text-center">
+                <div class="pb-0 mb-0 d-inline-block">
+                    <span class="pull-left">Hallo {{contract.user._id.fname}}</span><br>
+                    Du hast Deinen Vertrag bereits am {{(contract.contractSigningDate | date: 'dd.MM.yyyy/HH:mm') + '
+                    Uhr'}} unterschrieben.
+                </div>
+            </div>
+        </div>
+        <div class="card p-3" *ngIf="formSubmitted">
+            <div class="card-body">
+                <p class="pb-0 mb-0 text-center">
+                    Vielen Dank für die Vertragsunterzeichnung. Du erhältst in Kürze per Mail eine PDF-Kopie.
+                </p>
+            </div>
+        </div>
+        <div class="card p-3" *ngIf="!contract">
+            <div class="card-body">
+                <p class="pb-0 mb-0 text-center">
+                    Ungültiger Link
+                </p>
+            </div>
+        </div>
+        <form *ngIf="contract && !contract.isSigned && !formSubmitted" #regularForm="ngForm" novalidate>
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="header-custom text-center">
+                                    <a href="#"><img src="assets/images/fcog.jpg" height="150" alt="logo"></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="invoice-template" class="card-block pl-0 pl-md-3 pl-lg-3" style="margin-top: 10px;">
+                            <div id="invoice-customer-details" class="row pt-2 pl-3 pl-md-0 pl-lg-0">
+                                <div class="col-12 text-right">
+                                    <ol class="px-0 list-unstyled" style="text-align: center;">
+                                        <li class="mb-0 font-weight-bold">Befristeter Arbeitsvertrag</li><br>
+                                        <li class="mb-0">zwischen dem</li><br>
+                                        <li class="mb-0 font-weight-bold">FC Oetwil-Geroldswil</li>
+                                        <li class="mb-0">
+                                            <b>Verteten durch Vincenzo Tortora</b><br>
+                                            Vereinsnummer 11079<br>
+                                            Hüsliackerstrasse 3, 8954 Geroldswil<br>
+                                            (nachstehend Verein genannt)
+                                        </li><br>
+                                        <li class="mb-0">und</li><br>
+                                        <li class="mb-0">
+                                            <b>{{contract.user._id.fname}} {{contract.user._id.name}}</b><br>
+                                            {{contract.user._id.street}}, {{contract.user._id.postcode}}
+                                            {{contract.user._id.city}}<br>
+                                            Geburtsdatum: {{contract.user._id.birthday | date: 'dd.MM.yyyy'}}<br>
+                                            Zustelladresse: {{contract.user._id.email}}
+                                        </li><br>
+                                        <li class="mb-0">
+                                            Der Trainer ist im Besitz der Qualifikation:
+                                            {{contract.user._id.currentDiploma}}<br>
+                                            (nachstehend Trainer genannt)
+                                        </li><br>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div id="invoice-items-details" class="pt-2 pl-0 ml-md-6 ml-lg-6">
+                                <div class="row">
+                                    <div class="table-responsive col-sm-12">
+                                        <table class="table col-sm-12">
+                                            <thead>
+                                                <tr>
+                                                </tr>
+                                            </thead>
+                                            <tbody style="color: black; justify-content: left;">
+                                                Gestützt auf die entsprechenden Vorschriften des SFV, wird der
+                                                {{contract.user._id.fname}} {{contract.user._id.name}} als
+                                                {{contract.role}}
+
+                                                im Nebenamt für die 4. Mannschaft angestellt.<br><br>
+
+                                                Die beiden oben erwähnten Parteien vereinbaren Folgendes:
+                                                und sich gegenüber dem Verein stets loyal zu verhalten.<br>
+                                                <br>
+                                                Der Trainer verpflichtet sich, sein Amt gewissenhaft, korrekt und nach
+                                                bestem Können auszuüben und sich gegenüber dem Verein stets loyal zu
+                                                verhalten.
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div><br>
+                                <div class="row">
+                                    <div class="table-responsive col-sm-12">
+                                        <table class="table col-sm-12">
+                                            <thead>
+                                                <tr>
+                                                </tr>
+                                            </thead>
+                                            <tbody style="color: black; justify-content: left;">
+                                                <b>Trainerpflichten</b>
+                                                <ol style="margin-bottom: 0; padding-left: 15px;">
+                                                    <li>
+                                                        Planung und Durchführung der Trainings für seine Mannschaft. In
+                                                        der Vorbereitungsphase mit erweitertem Kader.
+                                                    </li>
+                                                    <li>
+                                                        Umsetzung der vorgegebenen Trainingsschwerpunkte in Absprache
+                                                        mit dem Technischen Leiter oder dem Koordinator.
+                                                    </li>
+                                                    <li>
+                                                        Coaching seiner Mannschaft während den Spielen bzw. Turnieren
+                                                        (u.a. Aufstellung, Sicherstellung der Spielberechtigung der
+                                                        eingesetzten Spieler). </li>
+                                                    <li>
+                                                        Zusammenarbeit mit dem Technischen Leiter, dem Koordinator, den
+                                                        Aktiv- und Juniorentrainern, insbesondere in Bezug auf die
+                                                        Eingliederung von Spielern in höhere oder tiefere Mannschaften.
+                                                    </li>
+                                                    <li>
+                                                        Führen der Anwesenheitskontrolle für Trainings und
+                                                        Spiele/Turniere (BASPO/J+S Kontrolle) </li>
+                                                    <li>
+                                                        Führen der Kaderliste im Clubdesk </li>
+                                                    <li>
+                                                        Verfassen von mindestens zwei Berichten pro Saison für das
+                                                        Cluborgan
+                                                    </li>
+                                                    <li>
+                                                        Teilnahme an den vom Verein durchgeführten Trainersitzungen,
+                                                        Demotrainings und Weiterbildungsveranstaltungen. </li>
+                                                    <li>
+                                                        Teilnahme an den Vereinsveranstaltungen (Generalversammlung,
+                                                        Sponsoring-Events, Vereinsfeste etc.) und Motivation der Spieler
+                                                        zur Teilnahme.
+                                                    </li>
+                                                </ol>
+                                                <ol start="10" style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Spricht sich bei Abwesenheiten mit dem Koordinator
+                                                    </li>
+                                                    <li>
+                                                        Führt in Zusammenarbeit mit dem Materialwart-Junioren einmall
+                                                        jährlich eine Inventur des Teammaterials (Tenue, Bälle und
+                                                        weiteres Trainingsmaterial) durch. </li>
+                                                    <li>
+                                                        Nach Beendigung der Anstellung verpflichtet sich der Trainer,
+                                                        Arbeitsgeräte und Arbeitsmaterialien von sich aus zurückzugeben.
+                                                        Diese Pflicht erstreckt sich auch auf die Rückgabe von
+                                                        Dokumenten, Datenträgern und die Löschung von elektronisch
+                                                        gespeicherten Dokumenten auf privaten Computern und Datenträgern
+                                                        des Trainers. </li>
+                                                    <li>
+                                                        Der Trainer haftet vollumfänglich für das ihm zur Verfügung
+                                                        gestellte Trainingsmaterial.
+                                                    </li>
+                                                    <li>
+                                                        Bei vorsätzlichen Verfehlungen und fahrlässigem Verhalten des
+                                                        Trainers (z.B. nicht antreten zu einem Spiel, Einsetzen von
+                                                        nicht lizensierten Spielern, Nicht-melden von Spielresultaten
+                                                        oder Bussen im Zusammenhang mit dem Juniorenbus), wird ihm der
+                                                        jeweilige Betrag von seiner Entschädigung abgezogen.
+                                                    </li>
+                                                </ol><br>
+
+                                                <b>Mitspracherecht</b><br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Der Trainer hat bei der Auswahl eines Assistenztrainers bzw.
+                                                        Betreuers ein Mitspracherecht.
+                                                    </li>
+
+                                                </ul><br>
+
+                                                <b>Pauschalspesen</b><br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        -Der Trainer erhält eine pauschale Spesenentschädigung von CHF
+                                                        2’000.— für die Rückrunde.
+                                                    </li>
+                                                    <li>
+                                                        -Die Auszahlung der Pauchalspesen erfolgt bargeldlos im Juni auf
+                                                        ein Schweizer Bank- oder Postkonto.
+                                                    </li>
+                                                    <li>
+                                                        -Der Verein übernimmt die Auslagen für die Schiedsrichter.
+                                                    </li>
+                                                    <li>
+                                                        -Weitere nicht dem Pauschalspesenreglemt des Vereins
+                                                        unterstellten Auslagen sind detailliert aufzuführen (gemäss
+                                                        quittierten Belegen) und spätestens halbjährlich (jeweils bis
+                                                        15. Dezember und 20. Juni) dem Leiter Finanzen mittels
+                                                        Spesenblatt abzugeben.Die Auszahlung erfolgt bargeldlos auf ein
+                                                        Schweizer Bank- oder Postkonto.
+                                                    </li>
+                                                    <li>
+                                                        <b>
+                                                            -J&S Gelder
+                                                        </b>
+                                                    </li>
+                                                </ul> <br><br>
+                                                <b> Vertragsdauer </b> <br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Dieser Arbeitsvertrag ist befristet. Er beginnt am 01.01.2020
+                                                        und endet am 30.06.2020.
+                                                    </li>
+                                                </ul> <br> <br>
+
+                                                <b> Kündigung </b> <br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Für die vorzeitige Kündigung des Arbeitsvertrages gilt
+                                                        gegenseitig eine Kündigungsfrist von drei
+                                                    </li>
+                                                    <li>
+                                                        Monaten, jeweils auf Ende des Kalendermonats. Die Kündigung muss
+                                                        schriftlich per Einschreiben erfolgen.
+                                                    </li>
+                                                    <li>
+                                                        Bei Grobfahrlässigkeit und schweren Widerhandlungen des Trainer
+                                                        gegen Regeln und Vorschriften, behält sich der Verein die
+                                                        fristlose Kündigung vor. In diesem Fall erlöschen sämtliche
+                                                        finanzielle Ansprüche.
+                                                    </li>
+                                                </ul> <br><br>
+                                                <b> Teilnichtigkeit </b> <br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Sollte sich eine Bestimmung dieser Vereinbarung als ungültig
+                                                        erweisen, berührt dies die Gültigkeit und Durchsetzbarkeit der
+                                                        Vereinbarung nicht. Soweit möglich, werden die Parteien die
+                                                        ungültige Bestimmung durch eine gleichwertige gültige ersetzen.
+                                                    </li>
+                                                </ul><br><br>
+                                                <b> Änderungen </b> <br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Abänderungen dieses Arbeitsvertrages bedürfen der Schriftform.
+                                                    </li>
+                                                </ul><br><br>
+                                                <b> Recht,Streitigkeiten und Gerichtsstand </b> <br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Beide Parteien anerkennen ausdrücklich die Gültigkeit aller
+                                                        Verbandsvorschriften (SFV). Diese sind auf die vorliegende
+                                                        Vereinbarung angewendet.
+                                                    </li>
+                                                    <li>
+                                                        Unstimmigkeiten versuchen die Parteien nach Möglichkeit
+                                                        aussergerichtlich im gegenseitigen Einvernehmen zu regeln.
+                                                        Findet keine Einigung statt, ist die Kontroll- und
+                                                        Disziplinarkommission des SFV als Vermittlungsinstanz anzurufen.
+                                                        Gerichtsstand für allfällige gerichtliche Auseinandersetzungen
+                                                        ist Zürich.
+                                                    </li>
+                                                    <li>
+                                                        Bei gerichtlichen Auseinandersetzungen gelten die Statuten und
+                                                        das Rechtspflegereglement des SFV.
+                                                    </li>
+                                                </ul><br><br>
+                                                <b>Inkraftsetzung</b> <br>
+                                                <ul style="margin-bottom: 0; padding-left: 20px;">
+                                                    <li>
+                                                        Dieser befristete Arbeitsvertrag wurde in elektronischer Form
+                                                        (PDF) an die E-Mail-Adresse francesco.carella@redstar.ch
+                                                        gesendet. Der Versand und die Öffnung des Arbeitsvertrages (PDF)
+                                                        werden getrackt. D.h. es ist nachvollziehbar, ob der
+                                                        Arbeitsvertrag geöffnet wurde. Der Arbeitsvertrag tritt
+                                                        automatisch in Kraft, wenn nicht innert 3 Arbeitstagen nach
+                                                        Öffnung des Arbeitsvertrages Einspruch an die E-Mail-Adresse
+                                                        compliance@ogmaster.ch erhoben wird.
+                                                    </li>
+                                                </ul>
+
+
+
+
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p style="text-align: center;">Zürich, {{today | date: 'dd.MM.yyyy'}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="sign" class="ml-2">Unterschrift Präsident (Vincenzo Tortora)</label>
+                                    <div class="sig-container">
+                                        <img src="https://api.ogmaster.ch/images/vincenzo_tortora.png" height="70px" /><br>
+                                        <span class="ml-2">Zürich, {{today | date: 'dd.MM.yyyy'}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="sign" class="ml-2">Unterschrift Sportchef (Dario Salimbene)</label>
+                                    <div class="sig-container">
+                                        <img src="https://api.ogmaster.ch/images/dario_salimbene.png" height="70px" /><br>
+                                        <span class="ml-2">Zürich, {{today | date: 'dd.MM.yyyy'}}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 offset-md-6">
+                                <div class="form-group border-dark-1">
+                                    <label for="sign" class="ml-2">Unterschrift Trainer ({{contract.user._id.fname}}
+                                        {{contract.user._id.name}})</label>
+                                    <div class="sig-container">
+                                        <canvas class="canvas-pad mb-3" #signPadCanvas (click)="drawComplete()">
+                                        </canvas>
+                                        <span class="ml-2">Zürich, {{today | date: 'dd.MM.yyyy'}}</span> <a
+                                            class="pull-right mr-2" (click)="clearSignPad()">Löschen</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn  btn-navy" (click)="onReactiveFormSubmit()" [disabled]="!fileURL">
+                    <i class="icon-note"></i> Speichern
+                </button>
+            </div>
+        </form>
+    </div>
+</section>

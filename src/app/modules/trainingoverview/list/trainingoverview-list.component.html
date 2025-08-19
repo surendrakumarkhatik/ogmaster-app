@@ -1,0 +1,161 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+<section class="header-main">
+    <div class="container-fluid">
+      <div class="row ">
+        <div class="col-md-10">
+          <div class="row align-items-end ">
+            <div class="col-md-auto col-auto">
+              <img class="w-100 img-fluid" src="../../../../assets/images/fcog-logo-text.png" alt="">
+            </div>
+            
+          </div>
+  
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="warteliste-main">
+    <div class="container-fluid">
+        <div class="row align-items-center justify-content-between">
+            <div class="col-md-auto">
+                <div class="title d-none d-md-block fs-24">
+                    Anmeldungen <span>({{registered}}/{{page.totalElements}})</span>
+                </div>
+            </div>
+        </div>
+        <div class="tabel-card-main">
+            <div class="row justify-content-between align-items-end">
+                <div class="col-md-12">
+                    <div class="row align-items-end">
+                        <div class="col-md-2">
+                            <label class="form-label">Mannschaft *</label>
+                            <select  name="statusFilter" id="statusFilter"
+                                class="form-control">
+                                <option value="{{team?.name}}">{{team?.name}} </option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Anmeldung *</label>
+                            <select id="registeredStatusFilter" name="registeredStatusFilter" class="form-control"
+                            (change)="filterStatus($event, 'registered')">
+                            <option value="">Alle</option>
+                            <option value="O">Offen</option>
+                            <option value="R" selected>Registriert</option>
+                            <option value="A">Abgemeldet</option>
+                            <option value="S">Spieler ohne Einladung</option>
+    
+                          </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">Bezahlung *</label>
+                            <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                                >
+                                <option value="">Alle</option>
+                                <option value="B">Bezahlt</option>
+                                <option value="T">Teilbezahlt</option>
+                                <option value="O">Offen</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label">AV *</label>
+                            <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                            (change)="filterStatus($event, 'cancellationInsurance')">
+                                <option value="">Alle</option>
+                                <option value="JA">Ja</option>
+                                <option value="Nein">Nein</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2" *ngIf="event!='trainingslager2025'">
+                            <label class="form-label">Kein SF *</label>
+                            <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                            (change)="filterStatus($event, 'isEatPork')" >
+                                <option value="">Alle</option>
+                                <option value="Nein">Ja</option>
+                                <option value="JA">Nein</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="title d-block  d-md-none mt-2 fs-24">
+                        Anmeldungen <span>({{registered}}) </span>
+                    </div>
+                    <div class="tab-mob">
+                    <table class="table table-responsive mt-50" style="border-bottom: 1px solid #dee2e6;">
+                        <thead>
+                            <tr>
+                                <th class="filter">
+                                    ID</th>
+                                <th>Nachname</th>
+                                <th class="filter">Vorname</th>
+                                <th>Mannschaft</th>
+                                <th>Status Anmeldung</th>
+                                <th>Status Bezahlung</th>
+                                <th>Bemerkungen</th>
+                                <th>AV</th>
+                                <th>Kein SF</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                          
+                            <tr *ngFor="let item of invitationsList  | paginate: { id: 'server', itemsPerPage: 10, currentPage: page.page, totalItems: page.totalElements }; index as i">
+                                <td>{{item.invitationID}} </td>
+                                <td>{{item.fname}}</td>
+                                <td> {{item.lastname}}</td>
+                                <td>{{item.team}} </td>
+                                <td>{{item.isPlayerLoggedOut?'Abgemeldet':''||(item.filled?'Registriert':'')}} {{item.filled?(item.filled|date : 'dd.MM.yyyy / HH:mm'):''}} </td>
+                                <td>
+                                    <span class="badge badge-grey text-white text-capitalize mt-1" [ngClass]="getPaymentStatusAndClass(item).class">{{getPaymentStatusAndClass(item).status}}</span>
+                                  </td> 
+                                  <td> 
+                                    <span>
+                                        <input type="text" #remarks autocomplete="off" (change)="onInputChange(item,remarks.value)" value="{{item.remark}}">
+                                    </span>
+                                  </td>       
+                                  <td>{{item.cancellationInsurance}} </td>
+                                <td class="">{{item.isEatPork=='Nein'?'Ja':item.isEatPork=='Ja'?'Nein':''}}</td>
+                                
+                            </tr>
+    
+                            <!-- <tr>
+                                <td>Luc Vincent</td>
+                                <td>Schröter</td>
+                                <td class="badge badge-grey text-white text-capitalize mt-1">Zahlungsbestätigung</td>
+                                <td class="">Bezahlt</td>
+                                <td class="">Nein</td>
+                                <td class="">Nein</td>
+                                <td>
+                                    <a class="mr-2 text-navy" data-original-title="" title="">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a class="danger mr-2 text-red" data-original-title="" title="">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </td>
+                            </tr> -->
+                                           
+    
+                                
+    
+    
+                        </tbody>
+                    </table>
+                    <div class="text-right">
+                        <div class="spinner" [ngClass]="{ 'hidden': !loading }"></div>
+                        <pagination-controls (pageChange)="getPage2($event)" id="server" previousLabel="Bisherige"
+                          nextLabel="Nachster" [responsive]="true"></pagination-controls>
+                      </div>
+                </div>
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+   
+</section>

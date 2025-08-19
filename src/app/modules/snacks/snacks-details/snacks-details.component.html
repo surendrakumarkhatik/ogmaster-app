@@ -1,0 +1,94 @@
+<section >
+    <form action="" [formGroup]="snacksForm">
+        <div class="container">
+            <div class="">
+                <div class="fs-18 fw-600 mt-3">
+                </div>
+                <div class="row justify-content-end">
+                    <div class="col-md-auto">
+                        <button routerLink="/snacks_konsole" class="btn btn-navy"> <span></span> Zurück</button>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                   
+                </div>
+                <div class="row">
+                    
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Beschreibung *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'itemName'" type="text" class="form-control" id="name"
+                                        aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Preis in CHF *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'price'" type="number" class="form-control" id="name"
+                                        aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label  class="form-label">Zusatzinfos</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8 row">
+                               
+                                <div class="col-md-auto">
+                                    <input  [checked]="checkAdditionalInfo('S')" (click)="changeCheckbox($event, 'S')" 
+                                      type="checkbox" value="S" class="form-check-input ml-2 mr-2" 
+                                        aria-describedby="emailHelp">
+                                        <label class=" mr-2 form-check-label" >
+                                            S
+                                        </label>
+                                </div>
+                                <div class="col-md-auto">
+                                    <input  [checked]="checkAdditionalInfo('V')" (click)="changeCheckbox($event, 'V')" 
+                                     type="checkbox" value="V" class="form-check-input ml-2 mr-2" 
+                                        aria-describedby="emailHelp">
+                                        <label class=" mr-2 form-check-label" >
+                                            V
+                                        </label>
+                                </div>
+                                <div class="col-md-auto">
+                                    <input  [checked]="checkAdditionalInfo('V+')" (click)="changeCheckbox($event, 'V+')" 
+                                     type="checkbox" value="V+" class="form-check-input ml-2 mr-2" 
+                                        aria-describedby="emailHelp">
+                                        <label class=" mr-2 form-check-label" >
+                                            V+
+                                        </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3 mb-3 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="onReactiveFormSubmit(false)" class="btn btn-navy">Hinzufügen </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

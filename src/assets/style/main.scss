@@ -1,0 +1,513 @@
+@import '../style/color.scss';
+@import '../style/fonts.scss';
+@import "~bootstrap/dist/css/bootstrap.css";
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap');
+@import '~@angular/cdk/overlay-prebuilt.css';
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css");
+@import "~@ng-select/ng-select/themes/material.theme.css";
+
+body {
+    font-family: "Roboto", sans-serif !important;
+    font-size: 15px !important;
+    color: $navy !important;
+    position: relative;
+    font-weight: 400;
+    height: 100vh;
+    width: 100%;
+    background-color: #F2F3F8 !important;
+}
+
+.btn {
+    font-family: "Roboto", sans-serif !important;
+}
+
+
+.font-roboto {
+    font-family: "Roboto", sans-serif !important;
+}
+
+.mt-50 {
+    margin-top: 50px;
+}
+
+.mb-30 {
+    margin-bottom: 30px;
+}
+
+.mt-70 {
+    margin-top: 70px !important;
+}
+
+.mt-20 {
+    margin-top: 18px !important;
+}
+
+.w-90 {
+    width: 90% !important;
+}
+
+.width-100 {
+    width: 100% !important;
+}
+
+.font-oswald {
+    font-family: 'Oswald', sans-serif !important;
+}
+
+.font-lora {
+    font-family: 'Lora', serif !important;
+}
+
+.w-100 {
+    width: 100% !important;
+}
+
+.text-navy {
+    color: $navy !important;
+}
+
+.text-blue {
+    color: $blue !important;
+}
+
+.text-red {
+    color: $red !important;
+}
+
+.text-yellow {
+    color: $yellow !important;
+}
+
+.text-black {
+    color: black;
+}
+
+.sec-pera {
+    color: $navy;
+    margin: 10px 0;
+}
+
+
+.fs-60 {
+    font-size: 60px !important;
+}
+
+.fs-24 {
+    font-size: 24px !important;
+}
+
+.fs-32 {
+    font-size: 32px !important;
+}
+
+.fs-18 {
+    font-size: 18px !important;
+}
+
+.fs-15 {
+    font-size: 15px !important;
+}
+
+.fs-40 {
+    font-size: 40px !important;
+}
+
+.fs-45 {
+    font-size: 45px;
+}
+
+.mb-25 {
+    margin-bottom: 25px;
+}
+
+.ngb-dp-header {
+    .btn-link {
+        display: none !important;
+    }
+}
+
+.ngb-dp-arrow-btn {
+    display: none !important;
+}
+
+.fs-20 {
+    font-size: 20px !important;
+}
+
+.fs-12 {
+    font-size: 12px !important;
+}
+
+.fw-100 {
+    font-weight: 100 !important;
+}
+
+.fw-200 {
+    font-weight: 200 !important;
+}
+
+.fw-300 {
+    font-weight: 300 !important;
+}
+
+.fw-400 {
+    font-weight: 400 !important;
+}
+
+.fw-500 {
+    font-weight: 500 !important;
+}
+
+.fw-600 {
+    font-weight: 600 !important;
+}
+
+.fw-700 {
+    font-weight: 700 !important;
+}
+
+.fw-800 {
+    font-weight: 800 !important;
+}
+
+.h-20 {
+    height: 20px !important;
+}
+
+.badge-grey {
+    background-color: gray !important;
+    padding: 7px 10px !important;
+    text-decoration: none !important;
+}
+
+.badge-success {
+    background-color: #28a745 !important;
+    padding: 7px 10px !important;
+    text-decoration: none !important;
+}
+
+.form-control {
+    font-size: 15px !important;
+    border-radius: 0;
+    border-left: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid $navy;
+    padding: 0 0;
+}
+
+.form-control:focus {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+input:-internal-autofill-selected {
+    background-color: transparent !important;
+}
+
+
+.btn {
+    height: 50px;
+    min-width: 100px;
+    border-radius: 0 !important;
+    background-color: $navy !important;
+    border-color: $navy !important;
+}
+
+.btn-navy {
+    background-color: $navy !important;
+    color: #fff !important;
+    border-color: $navy !important;
+}
+
+.btn-green {
+    background-color: green !important;
+    color: #fff !important;
+    border-color: green !important;
+}
+
+.btn-red {
+    background-color: #cc0000 !important;
+    color: #fff !important;
+    border-color: #cc0000 !important;
+}
+
+.card-title {
+    position: relative;
+
+    &::after {
+        position: absolute;
+        content: "";
+        top: 2px;
+        left: -20px;
+        height: 25px;
+        width: 4px;
+        background-color: black;
+
+    }
+}
+
+td {
+    vertical-align: middle;
+    font-weight: 500;
+}
+
+.d-flex {
+    display: flex;
+}
+.frm-cus{
+    border: 1px solid #cacaca !important;
+    padding: 15px;
+    border-left: 0 !important;
+    border-bottom: 0 !important;
+}
+.frm-cus2{
+    border: 1px solid #cacaca !important;
+    padding: 15px;
+    height: 50px;
+    border-left: 0 !important;
+}
+
+hr {
+    border-color: $navy !important;
+    opacity: 1;
+}
+
+.ng-touched {
+    .invalid-feedback {
+        display: block !important;
+    }
+}
+
+.invalid-feedback {
+    color: #c72020 !important;
+}
+
+.sidebar {
+    width: 240px;
+    height: 100%;
+    background-color: #001838;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;  /* Firefox */
+    -ms-overflow-style: none;
+}
+
+.main {
+    width: calc(100% - 220px);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.main-page {
+    height: 100%;
+    width: 100%;
+}
+
+.main-page {
+    display: flex;
+}
+
+.header {
+    background-color: #fff;
+    padding: 20px 20px;
+    position: relative;
+}
+
+ul {
+    list-style-type: none;
+}
+
+.pointer-cursor {
+    cursor: pointer;
+}
+
+.tabel-card-main {
+    background-color: #fff;
+    padding: 30px 20px;
+    margin-top: 30px;
+    width: 100%;
+    overflow-x: auto;
+
+    .form-control {
+        height: 50px;
+        border: 1px solid #cacaca !important;
+        border-radius: 0 !important;
+    }
+
+    .input-group-text {
+        border: 1px solid #cacaca !important;
+        border-radius: 0 !important;
+        background-color: transparent;
+        height: 50px;
+    }
+
+    td {
+        font-weight: 400;
+        font-size: 13px;
+    }
+}
+
+.mr-10 {
+    margin-right: 5px;
+}
+
+.ml-20 {
+    margin-left: 20px;
+}
+.ml-15{
+    margin-left: 15px;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.form-check-input-2 {
+    width: 22px !important;
+    height: 21px !important;
+    min-width: 22px !important;
+}
+
+.ngx-timepicker-control__arrow {
+    font-size: 0 !important;
+}
+
+.ngx-timepicker {
+    border: none !important;
+}
+
+.ngx-timepicker__control--first {
+    border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+
+.ngx-timepicker__control--third {
+    border-bottom: 1px solid rgba(0, 0, 0, .12);
+}
+
+.ng-dropdown-panel {
+    opacity: 1 !important;
+}
+
+.mat-datepicker-toggle {
+    button {
+        margin-top: 9px !important;
+    }
+}
+.balljungen-main{
+    .mat-datepicker-toggle {
+        button {
+            margin-top: 0px !important;
+        }
+    }   
+    .ng-value-container{
+        padding-top: 12px !important;
+    }
+}
+
+.ml-5 {
+    margin-left: 5px;
+}
+
+@media only screen and (max-width: 720px) {
+    .cdk-overlay-pane{
+        width: 90vw !important;
+        max-width: 90% !important;
+    }
+    .sidebar {
+        display: none;
+    }
+
+    .calender-table {
+        .fc-header-toolbar {
+            flex-direction: column !important;
+        }
+
+        .fc-toolbar-chunk {
+            margin: 10px 0;
+        }
+
+        .fc-col-header-cell-cushion {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+    }
+
+
+    .main {
+        width: 100% !important;
+    }
+
+    .tabel-card-main .form-control {
+        height: auto;
+        margin-bottom: 30px;
+    }
+
+    .mat-datepicker-toggle button {
+        margin-top: -15px !important;
+    }
+}
+
+.ngx-material-timepicker-toggle {
+    display: none !important;
+}
+
+.p-05 {
+    padding: 0 5px !important;
+}
+
+.wcom-default {
+    height: 220px;
+
+    a {
+        display: none !important;
+    }
+}
+
+
+.cust-date-input {
+    input {
+        text-align: center;
+        height: 30px !important;
+        color: #004080 !important;
+    }
+}
+
+.cust-mat-icon-right {
+    .mat-icon-button {
+        text-align: right !important;
+    }
+}
+
+// .calender-table{
+//     .fc-scrollgrid-sync-table{
+//         height: 650px !important;
+//     }
+
+// }
+
+
+/* For Time Grid Views (Week/Day views) */
+.fc-timegrid-slot {
+    min-height: 50px !important;
+    /* Adjust as needed */
+}
+
+/* For Month View */
+.fc-daygrid-day-frame {
+    height: 100px !important;
+    /* Adjust as needed */
+    overflow: hidden;
+    /* To handle overflow of events */
+}
+
+/* To handle event content overflow */
+.fc-daygrid-day-frame .fc-daygrid-day-events {
+    max-height: 80px !important;
+    /* Adjust as needed to fit within the cell */
+    overflow: auto;
+}

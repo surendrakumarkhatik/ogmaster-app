@@ -1,0 +1,45 @@
+.wetterprognose {
+    background-color: #001838;
+    font-family: "Roboto", sans-serif !important;
+    color: #fff !important;
+}
+
+.cloud-img {
+    width: 100px;
+    height: 100px;
+}
+.cloud-img-sub {
+    width: 40px;
+    height: 31px;
+    margin-bottom: 5px;
+    text-align: left;
+}
+
+.date-title {
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.calcius {
+    font-size: 14px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.area {
+    font-size: 10px;
+    margin-bottom: 5px;
+    color: #fff;
+    font-weight: 400;
+}
+body {
+    font-family: "Roboto", sans-serif !important;
+}
+.wcom-default{
+    height: 220px;
+    a{
+        display: none !important;
+    }
+}

@@ -1,0 +1,94 @@
+@import '../../../assets/style/color.scss';
+
+.navbar {
+    height: 70px;
+}
+
+.login-left-view {
+    background-color: $navy;
+    width: 19%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    flex-direction: column;
+    position: relative;
+}
+
+.login-right-view {
+    background-color: white;
+    width: 80%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.main-login {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+}
+
+.login-graphic {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+}
+
+.login-form {
+    background-color: #fff;
+    padding: 30px;
+}
+
+.w-100 {
+    width: 150px;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.w-200 {
+    width: 200px !important;
+}
+
+.login-btn {
+    height: 30px !important;
+    min-width: 60px !important;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    justify-content: center;
+    border-radius: 5px;
+    color: #fff;
+    background-color: $navy;
+    border-color: $navy;
+    box-shadow: none !important;
+}
+
+.form-control:focus {
+    background-color: transparent !important;
+    box-shadow: none !important;
+}
+
+.form-label {
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.login-btm-text {
+    position: absolute;
+    bottom: 10px;
+    color: #fff;
+    left: 50%;
+    transform: translate(-50%,0%);
+    text-align: center;
+}
+.graphics2{
+    width: 150px !important;
+    margin-top: -150px !important;
+    margin: 0 auto;
+    
+}

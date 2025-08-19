@@ -1,0 +1,61 @@
+<style>
+    body {
+        background-color: #cacaca;
+        overflow-y: auto;
+        height: 100%;
+        overflow: scroll;
+    }
+</style>
+<section class="kader-main">
+
+    <div class="tabel-card-main2">
+        <div class="row justify-content-center align-items-end">
+            <div class="col-md-8 custom-wardobe ">
+                <h2>Kaderplanung 2024/2025 Rückmeldungen</h2><br>
+
+                <table class="w-100 table table-striped">
+
+                    <thead>
+                        <th class="wd-200">
+                            Vorname
+                        </th>
+                        <th class="wd-200">
+                            Nachname
+                        </th> 
+                        <th class="wd-200">
+                            Team
+                        </th>
+                    </thead>
+
+                    <div class="mt-5">
+                        <b>Unsicher ({{kedarListU.length}})</b>
+                    </div>
+                    <div class="mt-3">
+                    </div>
+                    <tbody >
+                        <tr *ngFor="let kader of kedarListU">
+                            <td > {{kader.name}}</td>
+                            <td > {{kader.fname}}</td>
+                            <td > {{kader.team}}</td>
+                        </tr>
+                    </tbody>
+                    <div class="mt-5">
+                        <b>Verlässt ({{kedarListV.length}})</b>
+                    </div >
+                    <div class="mt-3">
+                    </div>
+                    <tbody >
+                        <tr *ngFor="let kader of kedarListV">
+                            <td> {{kader.name}}</td>
+                            <td> {{kader.fname}}</td>
+                            <td> {{kader.team}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+
+    </div>
+</section>

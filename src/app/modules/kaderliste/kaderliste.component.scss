@@ -1,0 +1,77 @@
+.kaderliste{
+  background-color: #F2F3F8;
+  padding: 50px 0;
+}
+.form-card{
+  background-color: #fff;
+  padding: 30px;
+}
+.kaderliste-title{
+  background-color: #004080;
+  padding: 30px 0;
+  color: #fff;
+  font-size: 26px;
+  text-align: center;
+}
+.sec-box{
+ padding: 10px;
+ min-height: 43px;
+  font-size: 15px;
+  background-color: white;
+  padding-left: 15px;
+}
+.sec-box-2{
+  padding: 10px;
+  min-height: 86px;
+   font-size: 15px;
+   background-color: white;
+   padding-left: 15px;
+   display: flex;
+   align-items: center;
+}
+.sec-box-blue{
+  background-color: #D5E6F6 !important;
+  color: #004080 !important;
+
+}
+.brdr{
+  border: 0.1px dashed #00408021;
+}
+.brdr-top{
+  border-top: 3px dotted #00408021;
+}
+.brdr-bottom{
+  border-bottom: 3px dotted #00408021;
+}
+.brdr-left{
+  border-left: 3px dotted #00408021;
+}
+.brdr-right{
+  border-right: 3px dotted #00408021;
+}
+.mat-table {
+  width: 100%;
+  margin-top: 20px;
+}
+.mat-header-cell{
+  font-size: 15px;
+  font-family: 'Oswald', sans-serif !important;
+  color: #004080;
+  padding: 0px 10px !important;
+  border-bottom: 3px dotted #00408021 !important;
+  border-top: 3px dotted #00408021 !important;
+
+}
+
+.mat-cell{
+  padding: 0px 10px !important;
+  border-bottom: 3px dotted #00408021 !important;
+}
+
+.btn-edit{
+  text-align: center;
+}
+
+.cdk-column-isEdit{
+  text-align: center;
+}

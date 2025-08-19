@@ -1,0 +1,206 @@
+<section class="dialog-box">
+
+    <h2> Reservation hinzufügen</h2>
+    <form [formGroup]="calenderEventForm">
+        <div class="row">
+            <div class="col-md-12 mt-3 ">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <div class="">
+                            <label for="name" class="form-label">Betreff </label>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="">
+                            <input [formControlName]="'KalenderSubject'" type="text" class="form-control" id="name"
+                                aria-describedby="emailHelp">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-3">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <div class="">
+                            <label for="name" class="form-label">Verantwortlich </label>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+
+                        <div class="row flex align-items-end">
+                            <div class="col-md-12">
+                                <ng-select class="form-control" [formControlName]="'trainer'" name="trainer"
+                                    [items]="usersList" [typeahead]="peopleTypeahead" (change)="selectUser($event)">
+                                    <ng-template ng-typetosearch-tmp>
+                                        <div class="ng-option">
+                                            Start typing...
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            No data found for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            Fetching data for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-option-tmp let-item="item"> {{item?.fname}}
+                                        {{item?.name}}
+                                    </ng-template>
+                                    <ng-template ng-label-tmp let-item="item"> {{item?.fname}} {{item?.name}}
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row">
+            <div class="col-md-12 mt-3">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <div class="">
+                            <label for="isEmail" class="form-label">Email </label>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="">
+                            <input [formControlName]="'email'" type="email" class="form-control" id="email"
+                                aria-describedby="emailHelp" readonly>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+
+            <div class="col-md-12 mt-3">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <div class="">
+                            <label for="isEmail" class="form-label"> Alternative Email </label>
+                        </div>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="">
+                            <input [formControlName]="'email2'" type="email" class="form-control" id="email2"
+                                aria-describedby="emailHelp">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row ">
+            <div class="col-md-6 mt-3">
+                <div class="row align-items-end">
+                    <div class="col-md-4">
+                        <div class="">
+                            <label for="isEmail" class="form-label">Datum </label>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input class="form-control" #start (dateChange)="onDateChange($event,start.value)"
+                                [matDatepicker]="datepicker" [formControlName]="'start'" name="startDate">
+                            <mat-datepicker-toggle matSuffix [for]="datepicker"></mat-datepicker-toggle>
+                            <mat-datepicker #datepicker></mat-datepicker>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mt-3">
+                <div class="row align-items-end">
+                    <div class="col-md-4">
+                        <div class="">
+                            <label for="isEmail" class="form-label">Ende </label>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input class="form-control" #end (dateChange)="onDateChange2($event,end.value)"
+                                [matDatepicker]="datepicker2" [formControlName]="'end'" name="startDate">
+                            <mat-datepicker-toggle matSuffix [for]="datepicker2"></mat-datepicker-toggle>
+                            <mat-datepicker #datepicker2></mat-datepicker>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="row mt-4 time-input-center">
+            <div class="col-md-6">
+                <div class="row align-items-center">
+                    <div class="col-md-4 col-3"> Zeit</div>
+                    <div class="col-md-8 col-9">
+                        <div class="row align-items-end ">
+                            <div class="col-4 col-md-3 ">
+                                <input #inputHourFrom (keyup)="onInputTimeChange2(inputHourFrom.value,'fromHours',0,23)"
+                                    [formControlName]="'fromHours'" type="number" [min]="00" [max]="23"
+                                    class="form-control" placeholder="HH">
+                            </div>
+                            <div class="col-auto p-05">
+                                :
+                            </div>
+                            <div class="col-4 col-md-3 ">
+                                <input #inputMinutesFrom
+                                    (keyup)="onInputTimeChange2(inputMinutesFrom.value,'fromMinutes',0,59)"
+                                    [formControlName]="'fromMinutes'" type="number" [min]="00" [max]="59"
+                                    class="form-control" placeholder="MM">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mt-3 mt-md-0">
+                <div class="row align-items-center">
+                    <div class="col-md-4 col-3">Ende</div>
+                    <div class="col-md-8 col-9">
+                        <div class="row align-items-end ">
+                            <div class="col-4 col-md-3 ">
+                                <input #inputHourTo (keyup)="onInputTimeChange2(inputHourTo.value,'toHours',0,23)"
+                                    [formControlName]="'toHours'" type="number" [min]="00" [max]="23"
+                                    class="form-control" placeholder="HH">
+                            </div>
+                            <div class="col-auto p-05">
+                                :
+                            </div>
+                            <div class="col-4 col-md-3 ">
+                                <input #inputMinutesTo
+                                    (keyup)="onInputTimeChange2(inputMinutesTo.value,'toMinutes',0,59)"
+                                    [formControlName]="'toMinutes'" type="number" [min]="00" [max]="59"
+                                    class="form-control" placeholder="MM">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+
+    <div class="row mt-3 mb-3 justify-content-between">
+        <div class="col-md-auto">
+            <div class="col-md-auto">
+                <button *ngIf="isId" (click)="onReactiveformSubmit(true)" class="btn-red  btn min-w-112 "
+                    mat-dialog-close>löschen</button>
+            </div>
+        </div>
+        <div class=" row justify-content-between">
+            <div class=" col-auto col-md-auto">
+                <button class="btn-navy btn min-w-112 " mat-dialog-close>Abbrechen</button>
+            </div>
+            <div class="col-md-auto col-auto">
+                <button (click)="onReactiveformSubmit(false)" class="btn-navy btn min-w-112 ">Hinzufügen</button>
+
+            </div>
+        </div>
+
+
+    </div>
+</section>

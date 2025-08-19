@@ -1,0 +1,409 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+<section class="warteliste-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Rechnungsversand Junioren <span>(265)</span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="btn-align">
+                <div class="row">
+                    <div class="col-md-auto">
+                        <button type="button" class="btn btn-navy min-w-112 max-w-112"> <span><i
+                                    class="bi bi-file-earmark-richtext"></i></span>Excel Export</button>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="button" class="btn btn-navy min-w-112 max-w-112"> <span><i
+                                    class="bi bi-file-earmark-richtext"></i></span>Hinzufügen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between align-items-end">
+            <div class="col-md-12">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="nameFilter">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Rechnungs-Nr."
+                                aria-describedby="nameFilter">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="nameFilter">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Objektübergreifende Suche"
+                                aria-describedby="nameFilter">
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Bezahlstatus *</label>
+                        <select name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="Alle">Alle</option>
+                            <option value="Offen">Offen</option>
+                            <option value="Bezahlt">Bezahlt</option>
+                            <option value="Kulanz">Kulanz</option>
+                            <option value="Gemahnt">Gemahnt</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Mannschaften *</label>
+                        <select name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="Alle">Alle</option>
+                            <option value="1. Mannschaft">1. Mannschaft</option>
+                            <option value="2. Mannschaft">2. Mannschaft</option>
+                            <option value="3. Mannschaft">3. Mannschaft</option>
+                            <option value="Aa">Aa</option>
+                            <option value="Senioren 30+">Senioren 30+</option>
+                            <option value="U16">U16</option>
+                            <option value="Ca">Ca</option>
+                            <option value="Senioren 40+">Senioren 40+</option>
+                            <option value="U15">U15</option>
+                            <option value="Ba">Ba</option>
+                            <option value="Eb">Eb</option>
+                            <option value="Da">Da</option>
+                            <option value="Fa">Fa</option>
+                            <option value="G">G</option>
+                            <option value="Fb">Fb</option>
+                            <option value="Ea">Ea</option>
+                            <option value="Cb">Cb</option>
+                            <option value="Senioren 50+">Senioren 50+</option>
+                            <option value="Bb">Bb</option>
+                            <option value="Db">Db</option>
+                            <option value="Ab">Ab</option>
+                            <option value="H-Fussballschule">H-Fussballschule</option>
+
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <button class="btn btn-navy float-right min-247"> <span><i
+                                    class="bi bi-arrow-clockwise"></i></span>
+                            Neue Rechnungen aufbereiten </button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 mt-3">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <label class="form-label">Saison *</label>
+                        <select name="saisonFilter" id="saisonFilter" class="form-control">
+                            <option value="2023/2024">2023/2024</option>
+                            <option value="2022/2023">2022/2023</option>
+                            <option value="2021/2022">2021/2022</option>
+                            <option value="2020/2021">2020/2021</option>
+                            <option value="Alle">Alle</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select name="saisonFilter" id="saisonFilter" class="form-control">
+                            <option value="2023/2024">Bestehende Rechnungen</option>
+                            <option value="2022/2023">Gelöschte Rechnungen</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Emailstatus *</label>
+                        <select name="emailstatusFilter" id="emailstatusFilter" class="form-control">
+                            <option value="Alle">Alle</option>
+                            <option value="Email">Email geöffnet</option>
+                            <option value="geöffnet">Email nicht geöffnet</option>
+
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Zahlungsbedingung *</label>
+                        <select name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="Alle">Alle</option>
+                            <option value="Teilzahlung">Teilzahlung</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label">Status Emailadresse *</label>
+                        <select name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="Alle">Alle</option>
+                            <option value="Hat Email-Adresse">Hat Email-Adresse</option>
+                            <option value="Hat keine Email-Adresse">Hat keine Email-Adresse</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-navy w-100 max-247 float-right"> <span><i
+                                    class="bi bi-arrow-clockwise"></i></span>Rechnung
+                            senden</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50" style="border-bottom: 1px solid #dee2e6;">
+                    <thead>
+                        <tr>
+                            <th class="filter">
+                                Nr.</th>
+                            <th class="filter">Eintritt Verein</th>
+                            <th class="filter">Saison</th>
+                            <th class="filter">Datum</th>
+                            <th class="filter">Vorname</th>
+                            <th>Nachname</th>
+                            <th>Email-Adresse</th>
+                            <th class="filter">Mitgliederhauptkategorie </th>
+                            <th>Status</th>
+                            <th class="filter">Mannschaft</th>
+                            <th class="filter">Total CHF</th>
+                            <th class="filter">Email</th>
+                            <th>Bemerkungen</th>
+                            <th>TZ</th>
+                            <th>Status</th>
+                            <th>Auswählen</th>
+                            <th>Aktion</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>4706</td>
+                            <td>01.07.2023</td>
+                            <td>2023/2024</td>
+                            <td>Luca</td>
+                            <td>Bortolotto</td>
+                            <td>m.bortolotto@gmx.ch</td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">Junioren</a>
+                            </td>
+                            <td>
+                                Neueroffnung
+                            </td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">U15</a>
+                            </td>
+                            <td>720.00</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>0</td>
+                            <td></td>
+                            <td><input class="form-check-input" type="checkbox" value="" id="flexCheckDefault"></td>
+                            <td>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-circle"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="Edit Window">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="danger mr-2 text-red" data-original-title="" title="">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4707</td>
+                            <td>01.07.2023</td>
+                            <td>2023/2024</td>
+                            <td>Luca</td>
+                            <td>Bortolotto</td>
+                            <td>m.bortolotto@gmx.ch</td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">Junioren</a>
+                            </td>
+                            <td>
+                                Neueroffnung
+                            </td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">U15</a>
+                            </td>
+                            <td>720.00</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>0</td>
+                            <td></td>
+                            <td><input class="form-check-input" type="checkbox" value="" id="flexCheckDefault"></td>
+                            <td>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-circle"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="Edit Window">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="danger mr-2 text-red" data-original-title="" title="">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4708</td>
+                            <td>01.07.2023</td>
+                            <td>2023/2024</td>
+                            <td>Luca</td>
+                            <td>Bortolotto</td>
+                            <td>m.bortolotto@gmx.ch</td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">Junioren</a>
+                            </td>
+                            <td>
+                                Neueroffnung
+                            </td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">U15</a>
+                            </td>
+                            <td>720.00</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>0</td>
+                            <td></td>
+                            <td><input class="form-check-input" type="checkbox" value="" id="flexCheckDefault"></td>
+                            <td>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-circle"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="Edit Window">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="danger mr-2 text-red" data-original-title="" title="">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4709</td>
+                            <td>01.07.2023</td>
+                            <td>2023/2024</td>
+                            <td>Luca</td>
+                            <td>Bortolotto</td>
+                            <td>m.bortolotto@gmx.ch</td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">Junioren</a>
+                            </td>
+                            <td>
+                                Neueroffnung
+                            </td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">U15</a>
+                            </td>
+                            <td>720.00</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>0</td>
+                            <td></td>
+                            <td><input class="form-check-input" type="checkbox" value="" id="flexCheckDefault"></td>
+                            <td>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-circle"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="Edit Window">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="danger mr-2 text-red" data-original-title="" title="">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4710</td>
+                            <td>01.07.2023</td>
+                            <td>2023/2024</td>
+                            <td>Luca</td>
+                            <td>Bortolotto</td>
+                            <td>m.bortolotto@gmx.ch</td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">Junioren</a>
+                            </td>
+                            <td>
+                                Neueroffnung
+                            </td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">U15</a>
+                            </td>
+                            <td>720.00</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>0</td>
+                            <td></td>
+                            <td><input class="form-check-input" type="checkbox" value="" id="flexCheckDefault"></td>
+                            <td>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-circle"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="Edit Window">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="danger mr-2 text-red" data-original-title="" title="">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4711</td>
+                            <td>01.07.2023</td>
+                            <td>2023/2024</td>
+                            <td>Luca</td>
+                            <td>Bortolotto</td>
+                            <td>m.bortolotto@gmx.ch</td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">Junioren</a>
+                            </td>
+                            <td>
+                                Neueroffnung
+                            </td>
+                            <td>
+                                <a class="badge badge-grey text-white text-capitalize">U15</a>
+                            </td>
+                            <td>720.00</td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>0</td>
+                            <td></td>
+                            <td><input class="form-check-input" type="checkbox" value="" id="flexCheckDefault"></td>
+                            <td>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-circle"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="Edit Window">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="mr-2 text-navy" data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="danger mr-2 text-red" data-original-title="" title="">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

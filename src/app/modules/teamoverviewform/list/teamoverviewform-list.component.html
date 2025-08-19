@@ -1,0 +1,47 @@
+<section class="header-main">
+  <div class="container">
+    <div class="row ">
+      <div class="col-md-10">
+        <div class="row align-items-end ">
+          <div class="col-md-auto col-auto">
+            <img class="w-100 img-fluid" src="../../../../assets/images/fcog-logo-text.png" alt="">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainslager-form">
+  <form [formGroup]="invitationForm">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12 col-12">
+          <div class="tabel-card-main">
+            <div class="fs-18 fw-600 ">Übersicht Anmeldungen Trainingslager 2024</div>
+            <div class="row">
+              <div class="col-md-2 col-8">
+                <div class="fs-16 fw-500 mt-4">Total Anmeldungen</div>
+              </div>
+              <div class="col">
+                <div class="fs-16 fw-500 mt-4">{{registered}} </div>
+              </div>
+            </div>
+            <div *ngFor="let team of teams" class="counter-stripes ">
+              <div class="row width-100">
+                <div class="col-md-8 col-8">{{team.name}} </div>
+                <div class="col ">
+                  <div class="counter-str">{{checkRegistered(team.name)}} </div>
+                </div>
+              </div>
+            </div>
+
+
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </form>
+</section>

@@ -1,0 +1,520 @@
+<section class="add-probetraining">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="row align-items-center">
+                    <div class="col-md-auto col-auto">
+                        <img class="w-100 img-fluid" src="../../../../assets/images/fcog-logo-text.png" alt="">
+                    </div>
+                </div>
+                <form [formGroup]="probeTrainingForm">
+                    <div class="card-main mt-3">
+                        <div class="card-title text-black fs-20 fw-700">
+                            Anmeldung Probetraining/Warteliste (F-Junioren)
+                        </div>
+                        <div class="form-pera">
+                            <div class="sec-pera">
+                                Vielen Dank für Dein Interesse für ein Probetraining beim FC Oetwil-Geroldswil
+                            </div>
+                            <div class=" fs-18 fw-600 mt-3">
+                                Mannschaft
+                            </div>
+                            <div class="fw-600 mt-3">
+                                Team: <span>fa</span>
+                            </div>
+                            <div class="">
+                                Anforderungen: <span>N/A</span>
+                            </div>
+                            <div class="">
+                                Informationen: <span></span>
+                            </div>
+                            <div class="fw-600 mt-3">
+                                Team: <span>fb</span>
+                            </div>
+                            <div class="">
+                                Anforderungen: <span>N/A</span>
+                            </div>
+                            <div class="">
+                                Informationen: <span>N/A</span>
+                            </div>
+                        </div>
+                        <div class="from-input mt-5">
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5 ">
+                                                <label for="gender" class="form-label">Geschlecht *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="form-group dropdown-toggle  mb-5 mb-md-0">
+                                                <select class="form-control " name="gender" id="gender" required>
+                                                    <option value="" selected disabled>Bitte auswählen</option>
+                                                    <option value="Männlich">Männlich</option>
+                                                    <option value="Weiblich">Weiblich</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Geburtstag *</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+
+                                            <div class="mb-5">
+                                                <div class="input-group">
+                                                    <input class="form-control" matInput [matDatepicker]="dobDatePicker"
+                                                        name="'dob'">
+                                                    <mat-datepicker-toggle matSuffix
+                                                        [for]="dobDatePicker"></mat-datepicker-toggle>
+                                                    <mat-datepicker #dobDatePicker></mat-datepicker>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5 ">
+                                                <label class="form-label">Vorname *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                                    aria-describedby="emailHelp">
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Nachname *</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+
+                                            <div class="mb-5">
+                                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                                    aria-describedby="emailHelp">
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Adresse eingeben *
+                                                </label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <input class="form-control" ngx-google-places-autocomplete
+                                                    #placesRef1="ngx-places" [options]="options"
+                                                    [formControlName]="'address'" aria-describedby="googlePlacesSearch"
+                                                    placeholder="Mit der Strasse oder dem Platz beginnen"
+                                                    (onAddressChange)="handleAddressChange($event)">
+                                            </div>
+                                            <div *ngIf="probeTrainingForm.get('address')?.hasError('required')"
+                                                class="invalid-feedback">Please, enter your name!</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Email Adresse *</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+
+                                            <div class="mb-5">
+                                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                                    aria-describedby="emailHelp">
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Mobile *</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="datepicker">
+                                                    <input type="text" class="form-control" id="date" />
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row align-items-center">
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-5">
+                                                <label class="form-label">Spielst Du bereits in
+                                                    einem Fussballverein?</label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+
+                                            <div class="mb-5">
+                                                <div class="d-flex">
+                                                    <div class="form-check ">
+                                                        <input class="form-check-input" type="radio" value="Ja"
+                                                            (change)="onchange($event)" name="flexRadioDefault"
+                                                            id="flexRadioDefault1">
+                                                        <label class="form-check-label" for="flexRadioDefault1">
+                                                            Ja
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-20">
+                                                        <input class="form-check-input" type="radio" value="Nein"
+                                                            (change)="onchange($event)" name="flexRadioDefault"
+                                                            id="flexRadioDefault2" checked>
+                                                        <label class="form-check-label" for="flexRadioDefault2">
+                                                            Nein
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="subform" *ngIf="showForm">
+                            <div class="card-title text-black fs-20 fw-700 mt-1 mb-5">
+                                Fussballspezifische Angaben
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Jetziger Verein *
+                                                </label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Jetzige Mannschaft *
+                                                </label>
+                                            </div>
+
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Position *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="d-flex">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="flexRadioDefault" id="flexRadioDefault1">
+                                                        <label class="form-check-label" for="Torhuter">
+                                                            Torspieler
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-20">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="flexRadioDefault" id="flexRadioDefault2" checked>
+                                                        <label class="form-check-label" for="Verteidiger">
+                                                            Verteidiger
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-20">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="flexRadioDefault" id="flexRadioDefault3" checked>
+                                                        <label class="form-check-label" for="Mittelfeld">
+                                                            Mittelfeld
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-20">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="flexRadioDefault" id="flexRadioDefault4" checked>
+                                                        <label class="form-check-label" for="Stürmer">
+                                                            Stürmer
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Starker Fuss *</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="d-flex">
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="flexRadioDefault" id="flexRadioDefault1">
+                                                        <label class="form-check-label" for="Torhuter">
+                                                            Links
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-20">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="flexRadioDefault" id="flexRadioDefault2" checked>
+                                                        <label class="form-check-label" for="Verteidiger">
+                                                            Rechts
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-check ml-20">
+                                                        <input class="form-check-input" type="radio"
+                                                            name="flexRadioDefault" id="flexRadioDefault3" checked>
+                                                        <label class="form-check-label" for="Mittelfeld">
+                                                            Beidfüssig
+                                                        </label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Warum ich zum FC Oetwil-Geroldswil Zürich
+                                                    möchte *
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Name Trainer *
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Telefon Trainer *
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Email Trainer *
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">Name Juniorenobmann *
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">
+                                                    Telefon Juniorenobmann *
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <div class="mb-2 mb-md-5">
+                                                <label class="form-label">
+                                                    Email Juniorenobmann *
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8">
+                                            <div class="mb-5">
+                                                <div class="input-group date" id="">
+                                                    <input type="text" class="form-control" id="date" />
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="col-md-12 mt-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                                        <label class="form-check-label" for="flexCheckDefault">
+                                            Die nachfolgenden Anmerkungen habe ich gelesen, verstanden und bin damit
+                                            einverstanden:
+                                        </label>
+                                        <ul>
+                                            <li>
+                                                Die Einreichung des Formulars ist keine Garantie für den Besuch von
+                                                Trainings des FC Oetwil-Geroldswil
+                                            </li>
+                                            <li>
+                                                Bei minderjährigen Spielern sind die Eltern über die Aktivitäten
+                                                orientiert und einverstanden
+                                            </li>
+                                            <li>
+                                                Bei einem allfälligen Besuch von Trainings entstehen für den FC
+                                                Oetwil-Geroldswil keine Kosten
+                                            </li>
+                                            <li>
+                                                Die Versicherung ist Sache des Testspielers. Der FC Oetwil-Geroldswil
+                                                lehnt jede Haftung ab
+                                            </li>
+                                            <li>
+                                                Es wird kein Trainingsmaterial zur Verfügung gestellt
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-end">
+                            <div class="col-md-auto">
+                                <button class="btn btn-navy">Anmelden</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+<app-footer></app-footer>

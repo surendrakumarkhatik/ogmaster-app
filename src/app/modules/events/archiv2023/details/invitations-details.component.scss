@@ -1,0 +1,106 @@
+@import '../../../../../assets/style/color.scss';
+
+.dropdown-toggle::after {
+    right: 0;
+    top: 30px;
+    position: absolute;
+}
+
+.dropdown-toggle {
+    position: relative;
+    width: 100%;
+}
+
+.form-control {
+    font-size: 15px !important;
+    border-radius: 0;
+    border-left: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid $navy;
+    padding: 0 0;
+}
+.table-card-main-2{
+    overflow-x: visible !important;
+}
+.width-100 {
+    width: 100%;
+}
+
+.btn {
+    width: 150px;
+}
+
+.add-probetraining {
+    background-color: #fff;
+    padding: 50px 0;
+    height: calc(100% - 200px);
+    overflow-y: auto;
+}
+
+.w-100 {
+    height: 100px;
+    object-fit: contain;
+    width: 200px;
+}
+
+.card-main {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 30px 20px;
+}
+
+.ml-20 {
+    margin-left: 20px;
+}
+
+.dropdown-toggle {
+    position: relative;
+    width: 100%;
+}
+
+.dropdown-toggle::after {
+    right: 0;
+    top: 10px;
+    position: absolute;
+}
+
+.bi-calendar3 {
+    background-color: #004080 !important;
+    padding: 2px 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none !important;
+    outline: none !important;
+
+    .material-symbols-outlined {
+        color: #fff;
+        font-size: 15px;
+    }
+}
+
+.ol,
+ul {
+    margin-top: 15px;
+    padding-left: 0 !important;
+
+    li {
+        margin-top: 10px;
+    }
+}
+
+.ngb-dp-header {
+    .btn-link {
+        display: none !important;
+    }
+}
+
+.ngb-dp-arrow-btn {
+    display: none !important;
+}
+
+.form-checkbox{
+    display: flex;
+    align-items: center;
+}

@@ -1,0 +1,46 @@
+@import '../../../../assets/style/color.scss';
+body{
+    background-color: #cacaca;
+}
+.teams-main{
+    padding: 30px 20px;
+}
+.teams-main{
+    .table{
+        width: 100%;
+        overflow-y: auto;
+    }
+    .tabel-card-main{
+        width: 100;
+    }
+}
+.mr-2{
+    margin-right: 5px;
+}
+.btn-align{
+    margin-right: 20px;
+}
+.min-w-112{
+    min-width: 112px !important;
+}
+.max-w-112{
+    max-width:  130px !important;
+}
+.dropdown-toggle[_ngcontent-cla-c171]::after {
+    right: 0;
+    top: 10px;
+    position: absolute;
+}
+.form-control {
+    font-size: 15px !important;
+    border-radius: 0;
+    border-left: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid $navy;
+    padding: 0 0;
+}
+.input-group-text2{
+    border: none !important;
+    border-bottom: 1px solid #cacaca !important;
+}

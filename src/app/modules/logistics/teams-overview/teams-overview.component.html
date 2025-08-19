@@ -1,0 +1,114 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+<section class="teams-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Mannschaften <span class="total-counter">({{page.totalElements}})</span>
+            </div>
+        </div>
+        <!-- <div class="col-md-auto">
+            <div class="row">
+                <div class="col-md-auto">
+                    <button type="button" class="btn btn-navy min-w-112 max-w-112 " routerLink="/teams/form"> <span><i class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+                </div>
+            </div>
+        </div> -->
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between">
+            <div class="col-md-5">
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text input-group-text2" id="nameFilter">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Suche" aria-describedby="nameFilter">
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-4">
+                        <select  (change)="updateFilter2($event,'type')" name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="">Alle</option>
+                            <option value="aktive">Aktive</option>
+                            <option value="junioren">Junioren</option>
+                            <option value="juniorinnen">Juniorinnen</option>
+                            
+                        </select>
+                    </div> -->
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+           
+                <table class="table table-responsive-md mt-50" style="border-bottom: 1px solid #dee2e6;" mat-table matSort [dataSource]="teamListDataSource"
+                  [trackBy]="trackByFn" #teamListTable>
+                  <ng-container matColumnDef="index">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Mannschaft-Nr.
+                    </th>
+                    <td mat-cell *matCellDef="let invitation;let i = index;">
+                        <span class="" >
+                            {{ (paginatorRef.pageIndex * paginatorRef.pageSize) + (i + 1) }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                   <!-- Serial Number -->
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef>
+                        Name
+                    </th>
+                    <td mat-cell *matCellDef="let team">
+                        <span class="pr-6 whitespace-nowrap" 
+                        [routerLink]="['/teams/edit/' + team._id]" >
+                            {{team.name}}
+                        </span>
+                    </td>
+                </ng-container>           
+
+
+                <ng-container matColumnDef="action">
+                    <th mat-header-cell *matHeaderCellDef>
+                        Aktion
+                    </th>
+                    <td mat-cell *matCellDef="let team">
+                        <a class="mr-2 text-navy" data-original-title="" title="">
+                            <i class="bi bi-circle"></i>
+                        </a>
+                     
+                        <a class="mr-2 text-navy" [routerLink]="['/logistik/inventarliste_mannschaften/edit/' + team._id]"  data-original-title="" title="">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a class="danger mr-2 text-red"  data-original-title="" title="">
+                            <i class="bi bi-trash" (click)="onDelete(team._id)"></i>
+                        </a>
+                    </td>
+                </ng-container>
+                  
+                  <!-- Footer -->
+                  <ng-container matColumnDef="customersTableFooter">
+                    <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="teamListTableColumns"></tr>
+                <tr class="order-row h-16" mat-row *matRowDef="let row; columns: teamListTableColumns;"></tr>
+                </table>
+                <mat-paginator
+                        class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                        #paginatorRef
+                        [pageSize]="20"
+                        [showFirstLastButtons]="true">
+                </mat-paginator>
+            </div>
+        </div>
+    </div>
+
+</section>

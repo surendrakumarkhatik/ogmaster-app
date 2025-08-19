@@ -1,0 +1,228 @@
+body {
+    background-color: #cacaca;
+}
+
+
+
+.kader-main {
+    .table {
+        width: 1920px;
+        overflow-y: auto;
+    }
+
+    .tabel-card-main {
+        width: 100%;
+        overflow: hide;
+    }
+}
+
+.fw-700 {
+    font-weight: 700px !important;
+}
+
+.mr-2 {
+    margin-right: 5px;
+}
+
+.btn-align {
+    margin-right: 20px;
+}
+
+.min-w-112 {
+    min-width: 112px !important;
+}
+
+.max-w-112 {
+    max-width: 112px !important;
+}
+
+.float-right {
+    float: right;
+}
+
+.min-247 {
+    min-width: 248px;
+}
+
+.max-247 {
+    max-width: 248px;
+}
+
+.wd-20 {
+    width: 10px !important;
+    max-width: 10px !important;
+}
+
+.wd-50 {
+    width: 50px !important;
+    max-width: 50px !important;
+    justify-content: end !important;
+}
+
+.wd-10 {
+    width: 51px !important;
+    max-width: 51px !important;
+    text-align: end;
+}
+
+.wd-200 {
+    width: 180px !important;
+    max-width: 180px !important;
+}
+
+.wd-150 {
+    width: 150px !important;
+    max-width: 150px !important;
+    line-height: 30px !important;
+}
+
+.wd-50 {
+    width: 50px !important;
+    max-width: 50px !important;
+    line-height: 30px !important;
+}
+.text-right{
+    text-align: right;
+}
+
+
+.custom-wardobe {
+    color: #001838 !important;
+    font-family: 'Roboto';
+}
+
+.cust-wardobe-heading {
+    margin-right: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.custom-title {
+    width: 200px;
+}
+
+.fles {
+    display: flex;
+}
+
+.wp-20 {
+    width: 20%;
+}
+
+.wp-30 {
+    width: 30%;
+}
+
+.wp-10 {
+    width: 10%;
+}
+
+.wp-3 {
+    width: 3%;
+}
+
+.text-end {
+    text-align: end;
+}
+
+.wp-23 {
+    width: 23%;
+}
+
+.tabel-card-main2 {
+    background-color: #fff;
+    padding: 30px 20px;
+    // margin-top: 30px;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 0;
+
+    .form-control {
+        height: 50px;
+        border: 1px solid #cacaca !important;
+        border-radius: 0 !important;
+    }
+
+    .input-group-text {
+        border: 1px solid #cacaca !important;
+        border-radius: 0 !important;
+        background-color: transparent;
+        height: 50px;
+    }
+
+    td {
+        font-weight: 400;
+        font-size: 13px;
+    }
+}
+
+.table-head {
+    font-weight: 700;
+    padding: 10px 0;
+}
+
+.table-td {
+    padding: 4px 0;
+}
+
+.second-tab-row {
+    .table-head {
+        font-weight: 700;
+        padding: 10px 0;
+    }
+
+    .table-td {
+        padding: 3px 0;
+    }
+}
+
+.w-20 {
+    width: 40px;
+    display: flex;
+}
+
+.col-md-auto {
+    .table-td {
+        width: 100px;
+    }
+
+    .table-head {
+        width: 100px;
+    }
+}
+
+.col-md-auto2 {
+    .table-td {
+        width: 20px !important;
+    }
+
+    .table-head {
+        width: 20px !important;
+    }
+}
+
+.cust-last-child {
+    display: flex;
+}
+
+.ml-80 {
+    margin-left: 45px;
+}
+
+.col-auto {
+    .last-table-td {
+        width: 170px;
+    }
+}
+
+
+
+@media only screen and (max-width: 767px) {
+    .ml-80 {
+        margin-left: 0px !important;
+    }
+}
+
+.cust-tab-td {
+    width: 100px;
+}

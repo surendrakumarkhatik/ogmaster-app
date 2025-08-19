@@ -1,0 +1,251 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+
+<section class="warteliste-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Arbeitsverträge Trainer Junioren <span class="total-counter">({{page.totalElements}})</span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="row">
+
+                <div class="col-md-auto">
+                    <button type="button" routerLink="create" class="btn btn-navy min-w-112 max-w-112 "> <span><i
+                                class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between align-items-end">
+            <div class="col-md-12">
+                <div class="row align-items-end">
+                    <div class="col">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="nameFilter">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                            </div>
+                            <input type="text" (keyup)='updateNrFilter($event)' class="form-control" placeholder="Mitglieder-Nr."
+                                aria-describedby="nameFilter">
+                        </div>
+                    </div>
+                    <div class="col ">
+                        <select id="seasonFilter" placeholder="Mannschaft" name="seasonFilter" class="form-control" (change)="changeFilter($event,'team')">
+                          <option value="">Alle</option>
+           
+                          <option *ngFor="let team of teamsList" [value]="team.name">{{team.name}}
+                        </option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="nameFilter">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" (keyup)="updateFilter($event)" placeholder="Objektubergreifende Suche"
+                                aria-describedby="nameFilter">
+                        </div>
+                    </div>
+                    <div class="col ">
+                        <select id="seasonFilter" placeholder="Mannschaft" name="seasonFilter" class="form-control" (change)="changeFilter($event,'role')">
+                          <option value="">Alle</option>
+           
+                          <option value="Haupttrainer">Haupttrainer</option>
+                          <option value="Trainer">Trainer</option>
+                          <option value="Goalietrainer">Goalietrainer</option>
+                          <option value="Material">Material</option>
+                        </select>
+                    </div>
+                    <div class="col ">
+                        <select id="seasonFilter" name="seasonFilter" class="form-control" (change)="updateSeason($event)">
+                          <option value="">Alle</option>
+                          <option value="Saison 2024/2025" selected>Saison 2024/2025</option>
+                          <option value="Rückrunde 2025">Rückrunde 2025</option>
+                        </select>
+                    </div>
+                    <div class="col"></div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50" mat-table matSort
+                    [dataSource]="juniorTrainerListDataSource" [trackBy]="trackByFn" #juniorTrainerListTable
+                    style="border-bottom: 1px solid #dee2e6;">
+
+
+                    <ng-container matColumnDef="contractID">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Nr.
+                        </th>
+                        <td routerLink="edit/{{juniorTrainer._id}}" mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer.contractID}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    
+                    <ng-container matColumnDef="createdAt">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Datum
+                        </th>
+                        <td  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer.createdAt | date : 'dd.MM.yyyy'    }}
+                            </span>
+                        </td>
+                    </ng-container>
+                    
+                    <ng-container matColumnDef="vorname">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Vorname
+                        </th>
+                        <td  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer?.user?._id?.fname}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="nachname">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Nachname
+                        </th>
+                        <td  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer?.user?._id?.name}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Email
+                        </th>
+                        <td  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer?.user?.email}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="season">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Saison
+                        </th>
+                        <td  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer?.season}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="team">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Mannschaft
+                        </th>
+                        <td  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer?.team}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="role">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Rolle
+                        </th>
+                        <td  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="">
+                                {{ juniorTrainer?.role}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="vertrag">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Vertrag
+                        </th>
+                        <td style="white-space: nowrap;"  mat-cell *matCellDef="let juniorTrainer;">
+                            <span class="badge text-white text-capitalize" [ngClass]="juniorTrainer?.history?.reminder?.isContractLinkOpen ? 'badge-success' : 'badge-grey'">
+                                Vertrag
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="isContractLinkOpen">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Vertrag geöffnet am
+                        </th>
+                        <td style="white-space: nowrap;"  mat-cell *matCellDef="let juniorTrainer;">
+                            {{juniorTrainer.history.reminder.isContractLinkOpen ? formatDate(juniorTrainer.history.reminder.contractLinkOpenDate)
+                                +' Uhr' : 'Vertrag wurde noch nicht geöffnet'}}
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="contractSignatureImageURL">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Unterschrift
+                        </th>
+                        <td style="white-space: nowrap;"  mat-cell *matCellDef="let juniorTrainer;">
+                            <img *ngIf="juniorTrainer.contractSignatureImageURL" class="contract-signature-image" src="{{juniorTrainer.contractSignatureImageURL}}">
+
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="action">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                           Aktion
+                        </th>
+                        <td mat-cell *matCellDef="let juniorTrainer;">
+                            <a class="mr-2 text-navy" (click)="sendMemberContractFormEmail(juniorTrainer);" data-original-title="" title="Edit Window">
+                                <i class="bi bi-envelope"></i>
+                            </a>
+                            <a class="mr-2 text-navy" data-original-title="" title="Edit Window">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a class="mr-2 text-navy" data-original-title="" title="">
+                                <i routerLink="edit/{{juniorTrainer._id}}" class="bi bi-pencil-square"></i>
+                            </a>
+                            <a class="danger mr-2 text-red" data-original-title="" title="">
+                                <i (click)="onDelete(juniorTrainer._id)" class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </ng-container>
+                    <!-- Footer -->
+                    <ng-container matColumnDef="customTableFooter">
+                        <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="juniorTrainerListTableColumns"></tr>
+                    <tr class="order-row h-16" mat-row *matRowDef="let row; columns: juniorTrainerListTableColumns;"></tr>
+
+
+                </table>
+                <mat-paginator
+                class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                #paginatorRef
+                [pageSize]="60"
+                [showFirstLastButtons]="true"></mat-paginator>
+
+            </div>
+        </div>
+    </div>
+</section>

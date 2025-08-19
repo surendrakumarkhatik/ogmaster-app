@@ -1,0 +1,150 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+<section class="keyagreement-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Schlüsselvereinbarungen <span class="total-counter">({{keyAgreementList.length}})</span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="row">
+               
+                <div class="col-md-auto">
+                    <button  type="button" routerLink="create" class="btn btn-navy min-w-112 max-w-112 "> <span><i class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between">
+            <div class="row">
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50"  style="border-bottom: 1px solid #dee2e6;" mat-table
+                matSort [dataSource]="keyAgreementListDataSource" [trackBy]="trackByFn" >
+
+                <ng-container matColumnDef="fname">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Vorname
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <span class="" >
+                            {{ keyAgreement?.trainer?.fname}}
+                        </span>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="name">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Nachname
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <span class="" >
+                            {{ keyAgreement?.trainer?.name}}
+                        </span>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="street">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Strasse / Platz
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <span class="" >
+                            {{ keyAgreement.street}}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="postcode">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        PLZ
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <span class="" >
+                            {{ keyAgreement.postcode}}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="city">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Ort
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <span class="" >
+                            {{ keyAgreement.city}}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <ng-container matColumnDef="number">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Anzahl
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <span class="" >
+                            {{ keyAgreement.keyDetails[0].number}}
+                        </span>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="keyNo">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Schlüssel-Nr.
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <span class="" >
+                            {{ keyAgreement.keyDetails[0].keyNo}}
+                        </span>
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="signatureImageURL">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Unterschrift
+                    </th>
+                    <td   mat-cell *matCellDef="let keyAgreement;">
+                        <img *ngIf="keyAgreement.signatureImageURL" class="contract-signature-image" src="{{keyAgreement.signatureImageURL}}">
+
+                    </td>
+                </ng-container>
+                <ng-container matColumnDef="action">
+                    <th class="filter" mat-header-cell *matHeaderCellDef>
+                        Aktion
+                    </th>
+                    <td  mat-cell *matCellDef="let keyAgreement;">
+                        <a class="mr-2 text-navy" (click)="sendKeyAgreementEmail(keyAgreement);" data-original-title="" title="Edit Window">
+                            <i class="bi bi-envelope"></i>
+                        </a>
+                        <a class="mr-2 text-navy" data-original-title="" title="">
+                            <i routerLink="edit/{{keyAgreement._id}}" class="bi bi-pencil-square"></i>
+                        </a>
+                        <a class="danger mr-2 text-red" data-original-title="" title="">
+                            <i (click)="onDelete(keyAgreement._id)" class="bi bi-trash"></i>
+                        </a>
+                    </td>
+                </ng-container>
+
+
+                  <!-- Footer -->
+                  <ng-container matColumnDef="customersTableFooter">
+                    <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="keyAgreementListTableColumns"></tr>
+                <tr class="order-row h-16" mat-row *matRowDef="let row; columns: keyAgreementListTableColumns;"></tr>
+
+                </table>
+                <mat-paginator
+                class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                #paginatorRef [pageSize]="10" [showFirstLastButtons]="true">
+            </mat-paginator>
+            </div>
+        </div>
+    </div>
+</section>

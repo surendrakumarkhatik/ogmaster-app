@@ -1,0 +1,109 @@
+@import '/src/assets/style/color.scss';
+
+
+body{
+    background-color: #cacaca;
+}
+
+.dropdown-toggle::after {
+    right: 0;
+    top: 30px;
+    position: absolute;
+}
+.dropdown-toggle {
+    position: relative;
+    width: 100%;
+}
+.meat-declarations-main{
+    padding: 30px 20px;
+}
+.meat-declarations-main{
+   
+    .tabel-card-main{
+        width: 100;
+    }
+}
+.mr-2{
+    margin-right: 5px;
+}
+
+
+.btn-align{
+    margin-right: 20px;
+}
+.min-w-112{
+    min-width: 112px !important;
+}
+.max-w-112{
+    max-width:  130px !important;
+}
+.float-right{
+    float: right;
+}
+.min-247{
+    min-width: 248px;
+}
+.max-247{
+    max-width: 248px;
+}
+.tabel-card-main .form-control{
+    height:40px !important; 
+}
+.tabel-card-main .form-control2{
+    height:60px !important; 
+}
+
+.icon-sub{
+    display: flex;
+    flex-direction: column;
+    .material-symbols-outlined{
+        font-size: 17px;
+        font-size: 18px;
+        padding: 0;
+        margin: 0;
+        width: 15px;
+        padding-top: 3px;
+    }
+}
+.input-text{
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+}
+.icon-front{
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+}
+.form-control {
+    font-size: 15px !important;
+    border-radius: 0;
+    padding: 0 10px;
+    width: 100%;
+}
+.wd-200{
+    width: 200px;
+    min-width: 200px !important;
+}
+.btn-trans{
+    background-color:transparent !important;
+    border:none !important;
+    width:420px !important;
+}
+.wd-150{
+    width: 170px !important;
+    min-width: 170px !important;
+}
+
+
+.mr-88{
+    margin-right:88px;
+}
+.mr-70{
+    margin-right:70px
+}
+.pr-15{
+    padding-right:15px;
+}
+

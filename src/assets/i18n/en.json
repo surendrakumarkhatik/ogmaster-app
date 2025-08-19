@@ -1,0 +1,15 @@
+{
+  "userID":"User ID",
+  "name":"Name",
+  "email":"Email",
+  "mobile":"Mobile",
+  "companyName":"Company Name",
+  "location":"Location",
+  "city":"City",
+  "country":"Country",
+  "gender":"Gender",
+  "status":"Status",
+  "isBlocked":"Is Blocked",
+  "type":"Type",
+  "action":"Action"
+}

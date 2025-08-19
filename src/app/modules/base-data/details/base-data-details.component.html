@@ -1,0 +1,240 @@
+<section>
+    <form [formGroup]="baseDataForm">
+        <div class="container">
+            <div>
+                <div class="fs-18 fw-600 mt-3">
+                </div>
+                <div class="row justify-content-end">
+                    <div class="col-md-auto">
+                        <button routerLink="/vertragsmanagement/stammdaten"  class="btn btn-navy"> <span></span> Zurück</button>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Kontakt 
+                </div>
+                <div class="row">
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Geschlecht *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group width-100 dropdown-toggle  ">
+                                    <select [formControlName]="'gender'" class="form-control " name="gender" id="gender" >
+                                        <option value=""></option>
+                                        <option value="Männlich">Männlich</option>
+                                        <option value="Weiblich">Weiblich</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 "></div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Vorname *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'fname'"  type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Nachname *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'name'" type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="street" class="form-label">Strasse / Platz *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'street'" type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                       
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="postcode" class="form-label">PLZ *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'postcode'" type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="city" class="form-label">Ort *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'city'" type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="mobile" class="form-label">Mobile (Haupt) *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'mobile'" type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="email" class="form-label">Email (Haupt) *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'email'" type="email" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Persönlich 
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Geburtsdatum</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                               
+                                    <div class="input-group">
+                                        <input #birthday  (change)="onDateChange($event)" [formControlName]="'birthday'" name="birthday" [matDatepicker]="birthdayDatepicker"  type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                        <mat-datepicker-toggle matSuffix [for]="birthdayDatepicker"></mat-datepicker-toggle>
+                                        <mat-datepicker #birthdayDatepicker></mat-datepicker>
+    
+                                    </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">AHV-Nr. (Format xxx.xxxx.xxxx.xx) *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'ahvNr'"  type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="iban" class="form-label">IBAN-Nr </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'iban'"  type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Trainer Info 
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="diploma" class="form-label">Sonderprivatauszug</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'diploma'"  type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="currentDiploma" class="form-label">Aktuelles Diplom </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'currentDiploma'"  type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="row mt-3 mb-3 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="onReactiveFormSubmit(false)" class="btn btn-navy">{{isEdit?'Speichern':'Hinzufügen'}}   </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

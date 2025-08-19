@@ -1,0 +1,559 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+<section class="warteliste-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div *ngIf="yearTl!=2024&&yearTl!=2025" class="title fs-24">
+                Anmeldungen <span>({{page.totalElements}})</span>
+            </div>
+            <div *ngIf="yearTl==2024||yearTl==2025" class="title fs-24">
+                Anmeldungen Begleitpersonen <span>({{page.totalElements}})</span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="btn-align">
+                <div class="row">
+                    <div *ngIf="currentUser.role=='admin'" class="col-md-auto">
+                        <button (click)="importInvites()" type="button" class="btn btn-navy " > <span><i
+                                    class="bi bi-file-earmark-richtext "></i></span><span class="ml-5"> Einladungen
+                                aufbereiten </span></button>
+                    </div>
+
+                    <div *ngIf="yearTl"class="col-md-auto">
+                        <button  type="button" class="btn btn-navy " > <span><i
+                                    class="bi bi-file-earmark-richtext "></i></span><span class="ml-5"> Excel Export
+                            </span></button>
+                    </div>
+                    <div *ngIf="yearTl!=2024&&yearTl!=2025" class="col-md-auto">
+                        <button (click)="getAllEventsData()" type="button" class="btn btn-navy " > <span><i
+                                    class="bi bi-file-earmark-richtext "></i></span><span class="ml-5"> Excel Export
+                            </span></button>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="button" class="btn btn-navy"  routerLink="create" > <span><i
+                                    class="bi bi-file-earmark-richtext "></i></span><span
+                                class="ml-5">Hinzufügen</span></button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between align-items-end">
+            <div class="col-md-12">
+                <div class="row align-items-end">
+                    <div class="col-md-2">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="nameFilter">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" (keyup)="filterStatus($event,'filter')" placeholder="Objektübergreifende Suche"
+                                aria-describedby="nameFilter">
+                        </div>
+                    </div>
+                    <div class="col" *ngIf="yearTl">
+                        <label class="form-label">Mannschaft *</label>
+                        <select (change)="teamFilter($event)" name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="">Alle</option>
+                            <option *ngFor="let team of teams" value="{{team.exactTeamName}}">
+                                {{team.name}}
+                              </option>
+                        </select>
+                    </div>
+                    <div class="col" *ngIf="yearTl!=2024&&yearTl!=2025">
+                        <label class="form-label">Gruppen </label>
+                        <select (change)="filterStatus($event,'team')" name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="">Alle</option>
+                            <!-- <option *ngFor="let team of teams" value="{{team.exactTeamName}}">
+                                {{team.exactTeamName}}
+                            </option> -->
+                            <option *ngFor="let team of teams2" value="{{team}}">
+                                {{team}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Anmeldung *</label>
+                        <select [(ngModel)]="Anmeldung" id="registeredStatusFilter" name="registeredStatusFilter" class="form-control"
+                        (change)="filterStatus($event, 'registered')">
+                        <option value="">Alle</option>
+                        <option value="O">Offen</option>
+                        <option value="R">Registriert</option>
+                        <option value="A">Abgemeldet</option>
+                        <option value="S">Spieler ohne Einladung</option>
+
+                      </select>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Bezahlung *</label>
+                        <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                        (change)="filterStatus($event, 'paid')">
+                        <option value="">Alle</option>
+                        <option value="B">Bezahlt</option>
+                        <option value="T">Teilbezahlt</option>
+                        <option value="O">Offen</option>
+                      </select>
+                    </div>
+                    <div *ngIf="yearTl!=2024&&yearTl!=2025" class="col">
+                        <label class="form-label">TZ *</label>
+                        <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                        (change)="filterStatus($event, 'chargeType')">
+                        <option value="">Alle</option>
+                        <option value="Partial Payment">Ja</option>
+                        <option value="Complete Payment">Nein</option>
+                      </select>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">AV *</label>
+                        <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                        (change)="filterStatus($event, 'cancellationInsurance')">
+                        <option value="">Alle</option>
+                        <option value="Ja">Ja</option>
+                        <option value="Nein">Nein</option>
+                      </select>
+                    </div>
+                    <div *ngIf="yearTl!=2024&&yearTl!=2025" class="col">
+                        <label class="form-label">KG</label>
+                        <select  id="clothSizeFilter" name="clothSizeFilter" class="form-control"
+                        (change)="filterStatus($event, 'clothSize')" >
+                        <option value="">Alle</option>
+                        <option value="140">140</option>
+                        <option value="152">152</option>
+                        <option value="164">164</option>
+                        <option value="S">S</option>
+                        <option value="M">M</option>
+                        <option value="L">L</option>
+                        <option value="XL">XL</option>
+                        <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+                    <div class="col" *ngIf="yearTl==2024 || event=='trainingslager2024'" >
+                        <label class="form-label">Kein SF *</label>
+                        <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                        (change)="filterStatus($event, 'isEatPork')" >
+                            <option value="">Alle</option>
+                            <option value="Nein">Ja</option>
+                            <option value="Ja">Nein</option>
+                        </select>
+                    </div>
+                    <div *ngIf="yearTl!=2024&&yearTl!=2025" class="col-md-2">
+                        <label class="form-label">Mannschaft Auswahl *</label>
+                        <select name="statusFilter" id="statusFilter" class="form-control">
+                            <option value="Alle">Alle</option>
+                            <option value="Offen">Offen</option>
+                            <option value="Bezahlt">Bezahlt</option>
+                            <option value="Kulanz">Kulanz</option>
+                            <option value="Gemahnt">Gemahnt</option>
+                        </select>
+                    </div>
+                   
+                </div>
+                <div *ngIf="currentUser.role=='admin'" class="row mt-3 align-items-end">
+                   
+                    <div *ngIf="yearTl!=2024&&yearTl!=2025" class="col-md-2">
+                        <button (click)="sendEmail('invitation')" type="button" class="btn btn-navy w-100" > <span><i
+                                    class="bi bi-envelope"></i></span><span class="ml-5"> Einladung versenden
+                            </span></button>
+                    </div>
+                    <div  class="col">
+                        <button type="button" class="btn btn-navy w-100" > <span><i
+                                    class="bi bi-envelope"></i></span><span class="ml-5"> Informationen versenden
+                            </span></button>
+                    </div>
+                    <div *ngIf="yearTl!=2024&&yearTl!=2025" class="col"></div>
+                    <div class="col"></div>
+                    <div class="col"></div>
+                    <div class="col"></div>
+                    <div class="col">
+                        <button  *ngIf="yearTl!=2024&&yearTl!=2025" type="button" (click)="selectAll()" class="btn btn-navy w-100">
+                            <span class="ml-5"> Alle  Auswählen
+                            </span>
+                        </button>
+                    </div>
+                    <div class="col-md-2">
+                        <button  *ngIf="yearTl!=2024&&yearTl!=2025" type="button"  (click)="deleteSelected()" class="btn btn-red w-100">
+                            <span><i class="bi bi-trash"></i></span><span class="ml-5"> Löschen
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+               
+                <table class="table table-responsive-md mt-50"   mat-table matSort [dataSource]="invitationListDataSource"   [trackBy]="trackByFn" #invitationListTable style="border-bottom: 1px solid #dee2e6;">
+               
+                      <!-- Serial Number -->
+                      <ng-container matColumnDef="index">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Teilnehmer-Nr.
+                        </th>
+                        <td mat-cell *matCellDef="let invitation;let i = index;">
+                            <span class="" >
+                                {{ (paginatorRef.pageIndex * paginatorRef.pageSize) + (i + 1) }}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    
+                      <ng-container matColumnDef="invitationID">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                             ID
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span *ngIf="yearTl!=2024" class="" 
+                            [routerLink]="['edit', invitation._id]">
+                                {{invitation.invitationID}}
+                            </span>
+                            <span *ngIf="yearTl">
+                                {{invitation.invitation.invitationID}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="createdAt">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Datum / Zeit
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span *ngIf="(event !=='cordialcup2022' || event === 'cordialcup')" class="" 
+                            >{{invitation.createdAt | date : 'dd.MM.yyyy'}}
+                            {{invitation.createdAt | date : 'HH:mm'}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="parentGender">
+                        <th  class="filter" mat-header-cell *matHeaderCellDef>
+                            <span *ngIf="yearTl">
+                                Geschlecht
+                            </span>
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span *ngIf="yearTl" 
+                            >{{invitation.parentGender }}
+                            
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                      <ng-container matColumnDef="fname">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Vorname
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span  class="" 
+                            >{{yearTl?invitation.parentLastname: invitation.fname}}
+                          
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    
+                    <ng-container matColumnDef="lastname">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Nachname
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span  class="" 
+                            >{{yearTl?invitation.parentFname:invitation.lastname}}
+                          
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="team">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Mannschaft
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span  class="">
+                            {{invitation.team}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="user">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                             <span *ngIf="yearTl">
+                                Spieler
+                            </span>
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span *ngIf="yearTl" class="">
+                            {{invitation.invitation.fname}} {{invitation.invitation.lastname}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="birthday">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Geburtstag(Alter)
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <span  class=""  >
+                                {{yearTl?(invitation.parentBirthday|date : 'dd.MM.yyyy'):invitation.birthday | date : 'dd.MM.yyyy'}}
+                                ({{yearTl?calculate_age(invitation.parentBirthday):calculate_age(invitation.birthday) }})
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="notes">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Bemerkungen
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <div class="text-center">
+                                <i *ngIf="invitation.remark" placement="top" matTooltipHideDelay="5000" [matTooltip]="invitation.remark"class="bi bi-chat-left"></i>
+                             </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Email
+                        </th>
+                        <td [ngClass]="isEmailMissing(invitation).class" mat-cell *matCellDef="let invitation">
+                            {{isEmailMissing(invitation).text}}
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="isPlayerLoggedOut">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Status Anmeldung
+                        </th>
+                        <td  mat-cell *matCellDef="let invitation">
+                            <div *ngIf="yearTl!=202&&yearTl!=2025" >
+                                <div *ngIf="page.registered=='R'">
+                                    {{(invitation.filled?'Registriert':'')}} {{ invitation.filled?(invitation.filled | date : 'dd.MM.yyyy / HH:mm'):''}}
+
+                                </div>
+                                <div *ngIf="page.registered!=='R'">
+                                    {{invitation.isPlayerLoggedOut?'Abgemeldet':''||(invitation.filled?'Registriert':'')}} {{ invitation.isPlayerLoggedOut?'':invitation.filled?(invitation.filled | date : 'dd.MM.yyyy / HH:mm'):''}}
+                                </div>
+                            </div>
+                            <div *ngIf="yearTl" >
+                                {{invitation.parentsFilled?'Registriert':''}} {{invitation.parentsFilled?(invitation.parentsFilled | date : 'dd.MM.yyyy / HH:mm'):''}}
+                            </div>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="type">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Status Email
+                        </th>
+                        <td [ngSwitch]="invitation.type"  mat-cell *matCellDef="let invitation">
+                            <div  *ngSwitchCase="'invitation'">
+                                <a class="badge text-white text-capitalize"
+                                [ngClass]="invitation.history.invitation.isEmailOpen ? 'badge-success' : 'badge-grey'">Einladung   </a>
+                                {{invitation.history.invitation.emailSentDate?(invitation.history.invitation.emailSentDate | date : 'dd.MM.yyyy / HH:mm'):''}}
+                            </div>
+                          <a *ngSwitchCase="'receipt'" class="badge text-white text-capitalize"
+                            [ngClass]="invitation.history.receipt.isEmailOpen ? 'badge-success' : 'badge-grey'">ZA</a>
+        
+                          <a *ngSwitchCase="'partialPayment'" class="badge text-white text-capitalize"
+                            [ngClass]="invitation.history.partialPayment.isEmailOpen ? 'badge-success' : 'badge-grey'">Teilzahlung</a>
+        
+                          <a *ngSwitchCase="'confirmation'" class="badge text-white text-capitalize"
+                            [ngClass]="invitation.history.confirmation.isEmailOpen ? 'badge-success' : 'badge-grey'">Zahlungsbestätigung</a>
+        
+                          <a *ngSwitchCase="'information'" class="badge text-white text-capitalize"
+                            [ngClass]="invitation.history.information.isEmailOpen ? 'badge-success' : 'badge-grey'">Information</a>
+                        
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="paid">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Status Bezahlung
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                            <span class="badge badge-grey text-white text-capitalize mt-1" [ngClass]="getPaymentStatusAndClass(invitation).class">{{getPaymentStatusAndClass(invitation).status}}</span>
+
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="statusTLCamisole">
+                        <th  class="filter" mat-header-cell *matHeaderCellDef>
+                            <span *ngIf="yearTl!=2024" >Status TL-Leibchen</span>
+                            
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                           
+                            <span *ngIf="yearTl!=2024&&yearTl!=2025" >
+                                <div *ngIf="!invitation.isEdit;">
+                                    {{invitation.statusTLCamisole}}
+                                </div>
+                                <div *ngIf="invitation.isEdit;">
+                                    <select [(ngModel)]="invitation.statusTLCamisole"  id="clothSize" name="clothSize" class="form-control" >
+                                        <option value=""></option>
+                                        <option value="Offen">Offen</option>
+                                        <option value="Blau ausgeliefert">Blau ausgeliefert</option>
+                                        <option value="Grau ausgeliefert">Grau ausgeliefert</option>
+                                        <option value="Komplett ausgeliefert">Komplett ausgeliefert</option>
+                                    </select>
+                                </div>
+                            </span>
+                           
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="clothSize">
+                        <th  class="filter" mat-header-cell *matHeaderCellDef>
+                            <span *ngIf="yearTl!=2024&&yearTl!=2025" >KG</span>
+                            
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                           
+                            <span *ngIf="yearTl!=2024&&yearTl!=2025" >
+                                <div *ngIf="!invitation.isEdit;">
+                                    {{invitation.clothSize}}
+                                </div>
+                                <div *ngIf="invitation.isEdit;">
+                                    <select [(ngModel)]="invitation.clothSize"  id="clothSize" name="clothSize" class="form-control" >
+                                        <option value=""></option>
+                                        <option value="140">140</option>
+                                        <option value="152">152</option>
+                                        <option value="164">164</option>
+                                        <option value="S">S</option>
+                                        <option value="M">M</option>
+                                        <option value="L">L</option>
+                                        <option value="XL">XL</option>
+                                        <option value="XXL">XXL</option>
+                                    </select>
+                                </div>
+                            </span>
+                           
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="chargeType">
+                        <th  class="filter" mat-header-cell *matHeaderCellDef>
+                            <span *ngIf="yearTl!=2024&&yearTl!=2025" >TZ</span>
+                            
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                            <span *ngIf="yearTl!=2024&&yearTl!=2025" >
+                                {{invitation.chargeType=='Partial Payment'?'Ja':invitation.chargeType=='Complete Payment'?'Nein':''}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="cancellationInsurance">
+                        <th  class="filter" mat-header-cell *matHeaderCellDef>
+                            AV
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                            <span *ngIf="yearTl!=2024&&yearTl!=2025" >
+                                {{invitation.cancellationInsurance}}
+                            </span>
+                            <span *ngIf="yearTl" >
+                                {{invitation.parentCancellationInsurance}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="isEatPork">
+                        <th  class="filter" mat-header-cell *matHeaderCellDef>
+                            <div *ngIf="yearTl" >
+                                Kein SF
+                            </div>
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                        <!-- <span *ngIf="yearTl!=2024">
+                            {{invitation.isEatPork=='Nein'?'Ja':invitation.isEatPork=='Ja'?'Nein':''}}
+                        </span> -->
+                        <span *ngIf="yearTl">
+                            {{invitation.parentIsEatPork=='Nein'?'Ja':invitation.parentIsEatPork=='Ja'?'Nein':''}}
+                        </span>
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="roomNo">
+                        <th   class="filter" mat-header-cell *matHeaderCellDef>
+                           <span  *ngIf="yearTl!=2024&&yearTl!=2025">
+                            Zimmer
+                           </span>
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                        <span *ngIf="yearTl!=2024&&yearTl!=2025">
+                            {{invitation.roomNo}}
+                        </span>
+                        
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="isSelected">
+                        <th  class="filter" mat-header-cell *matHeaderCellDef>
+                            Auswählen
+                        </th>
+                        <td   mat-cell *matCellDef="let invitation">
+                            <div class="custom-control custom-checkbox ">
+                                <input type="checkbox" [(ngModel)]="invitation.isSelected" name="select2-{{invitation._id}}"
+                                  id="select2-{{invitation._id}}" (change)="selectInvitation(invitation, $event)" class="custom-control-input">
+                                <label class="custom-control-label" for="select2-{{invitation._id}}">&nbsp;</label> <br>
+                               
+                            </div> 
+                           <div>
+                            <a *ngIf="!invitation.isEdit; " class="mr-2 text-navy" (click)="editItem(invitation)"  data-original-title="" title="">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a *ngIf="invitation.isEdit; " class="mr-2 text-navy" (click)="updateInvoiceItem(invitation)"  data-original-title="" title="">
+                                <i class="bi bi-save"></i>
+                            </a>
+
+                           </div> 
+                        </td>
+                    </ng-container>
+
+
+
+                      <!-- Serial Number -->
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>
+                             Aktion
+                        </th>
+                        <td mat-cell *matCellDef="let invitation">
+                            <a class="mr-2 text-navy" [routerLink]="['edit/', invitation._id]"  data-original-title="" title="">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a class="danger mr-2 text-red" data-original-title="" (click)="onDelete(invitation._id)" title="">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </ng-container>
+
+                     <!-- Footer -->
+                    <ng-container matColumnDef="customersTableFooter">
+                        <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="invutationListTableColumns"></tr>
+                    <tr class="order-row h-16" mat-row *matRowDef="let row; columns: invutationListTableColumns;"></tr>
+                </table>
+                <mat-paginator
+                class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                #paginatorRef
+                [pageSize]="10"
+                [showFirstLastButtons]="true"></mat-paginator>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,30 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+
+<section class="traininslager-main">
+    <div class="tabel-card-main2">
+        <div class="row justify-content-center align-items-end">
+            <div class="col-md-8 custom-traininslager">
+                <h2>Übersicht Anmeldungen Trainingslager 2025 ({{invitationsList2.length}})</h2>
+                <table class="w-100  table table-striped2">
+                    <th class="wd-200">
+                        Mannschaft
+                    </th>
+                    <th class="wd-200">
+                        Anzahl
+                    </th>
+                    <tbody>
+                        <tr *ngFor="let team of teamsMasterdata ">
+                            <td class="wd-200 ">{{team?.name}}</td>
+                            <td class="wd-200 ">{{checkRegisteredPlayers(team?._id?.exactTeamName)}}</td>
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

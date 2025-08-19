@@ -1,0 +1,437 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+<section class="kader-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Junioren <span>({{kedarList.length}})</span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="btn-align">
+                <div class="row">
+                    <div class="col-md-auto ">
+                        <button *ngIf="!isEdit" (click)="editTable(true)" type="button" class="btn btn-navy w-220">
+                            Liste bearbeiten
+                        </button>
+                        <button *ngIf="isEdit" (click)="editTable(false)" type="button"
+                            class="btn btn-navy w-220">Speichern
+                        </button>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="button" (click)="getAllKaderBuildungData()" class="btn btn-navy w-220"> <span><i
+                                    class="bi bi-file-earmark-richtext "></i></span><span class="ml-5">
+                                Excel Export
+                            </span></button>
+                    </div>
+                    <div class="col-md-auto">
+                        <button type="button" (click)="memberImport()" class="btn btn-navy w-220"> <span><i
+                                    class="bi bi-file-earmark-richtext "></i></span><span class="ml-5"> Junioren
+                                Importieren
+                            </span></button>
+                    </div>
+                    <div class="col-md-auto">
+                        <button routerLink="create" type="button" rou class="btn btn-navy w-130"> <span><i
+                                    class="bi bi-file-earmark-richtext"></i></span>Hinzufügen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between align-items-end">
+            <div class="col-md-12">
+                <div class="row align-items-end">
+                    <div class="col">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" id="nameFilter">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                            </div>
+                            <input type="text" class="form-control" (keyup)="filterStatus($event,'filter')"
+                                placeholder="Objektübergreifende Suche" aria-describedby="nameFilter">
+                        </div>
+                    </div>
+                    <!-- teamNeuList -->
+                    <div class="col">
+                        <label class="form-label">Mannschaft *</label>
+                        <select (change)="teamFilter($event)" name="statusFilter" id="statusFilter"
+                            class="form-control">
+                            <option value="">Alle</option>
+                            <option *ngFor="let team of teams" value="{{team.name}}">
+                                {{team.name}}
+                            </option>
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label class="form-label"> Mannschaft 2024/2025 *</label>
+                        <select class="form-control" (change)="filterStatus($event, 'teamNeu')">
+                            <option value="">Alle</option>
+                            <option *ngFor="let team of teamNeuList" value="{{team}}">
+                                {{team}}
+                            </option>
+
+                        </select>
+                    </div>
+
+                    <div class="col">
+                        <label class="form-label">Spieler ohne Zuordnung *</label>
+                        <select id="returnMessage" name="returnMessage" class="form-control"
+                            (change)="filterStatus($event, 'playerWithoutTeam')">
+                            <option value="">Alle</option>
+                            <option value="true">Spieler ohne Teamzuordnung</option>
+
+                        </select>
+                    </div>
+                    <div class="col">
+                        <label class="form-label">Rückmeldung *</label>
+                        <select id="returnMessage" name="returnMessage" class="form-control"
+                            (change)="filterStatus($event, 'returnMessage')">
+                            <option value="">Alle</option>
+                            <option value="Bleibt">Bleibt</option>
+                            <option value="Verlässt">Verlässt</option>
+                            <option value="Ungewiss">Ungewiss</option>
+                        </select>
+                    </div>
+
+                    <!-- <div class="col-md-2">
+                        <label class="form-label">Bezahlung *</label>
+                        <select id="paidStatusFilter" name="paidStatusFilter" class="form-control"
+                        (change)="filterStatus($event, 'paid')">
+                        <option value="">Alle</option>
+                        <option value="B">Bezahlt</option>
+                        <option value="T">Teilbezahlt</option>
+                        <option value="O">Offen</option>
+                      </select>
+                    </div> -->
+                    <div class="col"></div>
+                    <div class="col-md-auto  ">
+                        <button (click)="sendEmail('Kaderbildung')" type="button" class="btn btn-navy w-380 no-cursor"> <span><i
+                                    class="bi bi-envelope"></i></span><span class="ml-5"> Anfrage versenden
+                            </span></button>
+                    </div>
+
+                </div>
+                <div class="row align-items-end mt-2">
+                    <div class="col-md-2">
+
+                    </div>
+                    <div class="col-md-2">
+
+                    </div>
+                    <div class="col-md-2">
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                    </div>
+
+                    <div class="col"></div>
+                    <div class="col-md-auto ">
+                        <button (click)="sendEmail('SquadAssignment')" type="button" class="btn btn-navy w-380">
+                            <span><i class="bi bi-envelope"></i></span><span class="ml-5"> Kaderzuteilung versenden
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+                <div class="row align-items-end mt-2">
+                    <div class="col-md-2">
+
+                    </div>
+                    <div class="col-md-2">
+
+                    </div>
+                    <div class="col-md-2">
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                    </div>
+
+                    <div class="col"></div>
+                    <div class="col-md-auto ">
+                        <button type="button" (click)="selectAll()" class="btn btn-navy w-380">
+                            <span class="ml-5"> Alle  Auswählen
+                            </span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50" mat-table matSort [dataSource]="kedarListDataSource"
+                    [trackBy]="trackByFn" #kaderListTable style="border-bottom: 1px solid #dee2e6;">
+                    <ng-container matColumnDef="KaderbildungID">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            ID
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <span>
+                                {{kader.KaderbildungID}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="createdAt">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Datum / Zeit
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <span>
+                                {{kader.createdAt | date : 'dd.MM.yyyy'}} /
+                                {{kader.createdAt | date : 'HH:mm'}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="fname">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Vorname
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <span>
+                                {{kader.name}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="name">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Nachname
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <span>
+                                {{kader.fname}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="birthday">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Geburtstag(Alter)
+                        </th>
+                        <td mat-cell *matCellDef="let kader;">
+                            {{kader.birthday | date : 'dd.MM.yyyy'}} ({{calculate_age(kader.birthday) }})   </td>
+                    </ng-container>
+                    <ng-container matColumnDef="team">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Mannschaft
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <span>
+                                {{kader.team}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="copyTeam">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <div *ngIf="isEdit;">
+                                <button type="button" (click)="copyTeam(kader)" class=" btn-navy form-control2"><span><i
+                                            class="bi bi-arrow-right-square"></i></span></button>
+                            </div>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="teamNeu">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Mannschaft 2024/2025
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <span *ngIf="!isEdit;">
+                                {{kader.teamNeu}}
+                            </span>
+                            <div *ngIf="isEdit;">
+                                <select (change)="editItem(kader)" [(ngModel)]="kader.teamNeu" name="statusFilter" id="statusFilter"
+                                class="form-control form-control2" >
+                                    <option value=""></option>
+                                    <option *ngFor="let team of teams" value="{{team.name}}">
+                                        {{team.name}}
+                                    </option>
+                                </select>
+                            </div>
+
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="returnMessage">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Rückmeldung
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <span class="" *ngIf="!isEdit;">
+                                {{kader?.returnMessage?.charAt(0)}}
+
+                            </span>
+                            <div *ngIf="isEdit;">
+                                <select [(ngModel)]="kader.returnMessage" id="returnMessage2" name="returnMessage2"
+                                    class="form-control form-control2" (change)="editItem(kader)">
+                                    <option value=""></option>
+                                    <option value="Bleibt">Bleibt</option>
+                                    <option value="Verlässt">Verlässt</option>
+                                    <option value="Ungewiss">Ungewiss</option>
+                                </select>
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="remark">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Bemerkungen
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <div class="text-center" *ngIf="!isEdit;">
+                                <i *ngIf="kader.remark" placement="top" matTooltipHideDelay="5000"
+                                    [matTooltip]="kader.remark" class="bi bi-chat-left"></i>
+                            </div>
+                            <div *ngIf="isEdit;">
+                                <input [(ngModel)]="kader.remark" value="{{kader.remark}}" (change)="editItem(kader)"
+                                    class="form-control form-control2" type="text">
+                            </div>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Email
+                        </th>
+                        <td [ngClass]="isEmailMissing(kader).class" mat-cell *matCellDef="let kader">
+                            {{isEmailMissing(kader).text}}
+                        </td>
+                    </ng-container>
+
+
+                    <!-- <ng-container matColumnDef="isPlayerLoggedOut">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Status Anmeldung
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <div>
+                                <div *ngIf="page.registered=='R'">
+                                    {{(kader.filled?'Registriert':'')}} {{ kader.filled?(kader.filled | date :
+                                    'dd.MM.yyyy / HH:mm'):''}}
+
+                                </div>
+                                <div *ngIf="page.registered!=='R'">
+                                    {{kader.isPlayerLoggedOut?'Abgemeldet':''||(kader.filled?'Registriert':'')}}
+                                    {{ kader.isPlayerLoggedOut?'':kader.filled?
+                                    (kader.filled | date : 'dd.MM.yyyy / HH:mm'):''}}
+                                </div>
+                            </div>
+
+                        </td>
+                    </ng-container> -->
+
+                    <ng-container matColumnDef="type">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Status Email
+                        </th>
+                        <td [ngSwitch]="kader.type" mat-cell *matCellDef="let kader">
+                            <div *ngSwitchCase="'SquadAssignment'">
+                                <a class="badge text-white text-capitalize"
+                                    [ngClass]="kader.history.SquadAssignment.isEmailOpen ? 'badge-success' : 'badge-grey'">Kader
+                                </a>
+                                {{kader.history.SquadAssignment.emailSentDate?(kader.history.SquadAssignment.emailSentDate |
+                                date : 'dd.MM.yyyy / HH:mm'):''}}
+                            </div>
+                            <div *ngSwitchCase="'Kaderbildung'">
+                                <a class="badge text-white text-capitalize"
+                                    [ngClass]="kader.history.Kaderbildung.isEmailOpen ? 'badge-success' : 'badge-grey'">Anfrage
+                                </a>
+                                {{kader.history.Kaderbildung.emailSentDate?(kader.history.Kaderbildung.emailSentDate |
+                                date : 'dd.MM.yyyy / HH:mm'):''}}
+                            </div>
+                            <a *ngSwitchCase="'receipt'" class="badge text-white text-capitalize"
+                                [ngClass]="kader.history.receipt.isEmailOpen ? 'badge-success' : 'badge-grey'">ZA</a>
+
+                            <a *ngSwitchCase="'partialPayment'" class="badge text-white text-capitalize"
+                                [ngClass]="kader.history.partialPayment.isEmailOpen ? 'badge-success' : 'badge-grey'">Teilzahlung</a>
+
+                            <a *ngSwitchCase="'confirmation'" class="badge text-white text-capitalize"
+                                [ngClass]="kader.history.confirmation.isEmailOpen ? 'badge-success' : 'badge-grey'">Zahlungsbestätigung</a>
+
+                            <a *ngSwitchCase="'information'" class="badge text-white text-capitalize"
+                                [ngClass]="kader.history.information.isEmailOpen ? 'badge-success' : 'badge-grey'">Information</a>
+
+                        </td>
+                    </ng-container>
+
+                   
+                    <ng-container matColumnDef="isSelected">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Auswählen
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <div class="custom-control custom-checkbox ">
+                                <input type="checkbox" [(ngModel)]="kader.isSelected" name="select2-{{kader._id}}"
+                                    id="select2-{{kader._id}}" (change)="selectkader(kader, $event)"
+                                    class="custom-control-input">
+                                <label class="custom-control-label" for="select2-{{kader._id}}">&nbsp;</label> <br>
+
+                            </div>
+                            <!-- <div>
+                                <a *ngIf="!kader.isEdit; " class="mr-2 text-navy" (click)="editItem(kader)"
+                                    data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a *ngIf="kader.isEdit; " class="mr-2 text-navy" (click)="updateKaderItem(kader)"
+                                    data-original-title="" title="">
+                                    <i class="bi bi-save"></i>
+                                </a>
+
+                            </div> -->
+
+
+                        </td>
+                    </ng-container>
+
+                    <!-- Serial Number -->
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Aktion
+                        </th>
+                        <td mat-cell *matCellDef="let kader">
+                            <a class="mr-2 text-navy" [routerLink]="['edit/', kader._id]" data-original-title=""
+                                title="">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a class="danger mr-2 text-red" data-original-title="" (click)="onDelete(kader._id)"
+                                title="">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </ng-container>
+
+                    <!-- Footer -->
+                    <ng-container matColumnDef="customersTableFooter">
+                        <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="kedarListTableColumns"></tr>
+                    <tr class="order-row h-16" mat-row *matRowDef="let row; columns: kedarListTableColumns;"></tr>
+
+                </table>
+                <mat-paginator
+                    class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    #paginatorRef [pageSize]="30" [showFirstLastButtons]="true"></mat-paginator>
+            </div>
+        </div>
+    </div>
+</section>

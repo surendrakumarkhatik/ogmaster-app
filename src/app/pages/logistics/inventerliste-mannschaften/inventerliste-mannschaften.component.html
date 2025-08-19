@@ -1,0 +1,917 @@
+<section class="section pt-2 contracts-form pb-5">
+    <div class="container">
+        <form [formGroup]="inventorForm">
+            <div class="card">
+                <div class="card-body">
+                    <div class="card-block">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="header-custom text-center">
+                                    <a href="#"><img src="assets/images/fcog.jpg" height="150" alt="logo"></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-block pl-0 pl-md-3 pl-lg-3" style="margin-top: 10px;">
+                            <div id="invoice-customer-details" class="row pt-2 pl-3 pl-md-0 pl-lg-0">
+                                <div class="col-12 text-center">
+                                    <h2>Inventar Ende Saison 2023 / 2024</h2>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main mt-3">
+                <div class="fs-18 fw-600 mt-3">
+                    1) Material vorhanden
+                </div>
+                <!-- <div class="row">
+                    <div class="row">
+                        <div class="col-md-8 ">
+                            <div class="row align-items-end">
+                                <div class="col-md-3">
+                                    <div class="">
+                                        <label for="name" class="form-label">Mannschaft*</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="form-group width-100 dropdown-toggle  ">
+                                        <select (change)="onTeamSelect($event)" name="team" id="team" class="form-control" [formControlName]="'team'">
+                                            <option  [value]=""></option>
+                                            <option *ngFor="let team of teamsList" [value]="team.name">{{team.name}}
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="row">
+                    <div class="row">
+                        <div class="col-md-8 ">
+                            <div class="row align-items-end">
+                                <div class="col-md-3">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Mannschaft*</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="">
+                                        <input type="text" [formControlName]="'team'" class="form-control" readonly
+                                            id="name" aria-describedby="emailHelp">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 ">
+                            <div class="row align-items-end">
+                                <div class="col-md-3">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Tenuehersteller:</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="">
+                                        <input type="text" [formControlName]="'tenuehersteller'" class="form-control"
+                                            readonly id="name" aria-describedby="emailHelp">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 ">
+                            <div class="row align-items-end">
+                                <div class="col-md-3">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Tenuesponsor:</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-9">
+                                    <div class="">
+                                        <input type="text" [formControlName]="'tenusponsor'" readonly
+                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Anzahl Shirts</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class=" col-6 col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Soll</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'shirtSoll'" type="number"
+                                                            class="form-control" id="name" readonly
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6   col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Ist</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'shirtIst'" type="number"
+                                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Anzahl / Farbe Überzieher:</b> </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class=" col-6 col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Soll</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'colorOverCoatSoll'" type="number"
+                                                            class="form-control" id="name" readonly
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6   col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Ist</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'colorOverCoatIst'" type="number"
+                                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Anzahl Hosen</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class=" col-6 col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Soll</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'hosenSoll'" type="number"
+                                                            class="form-control" id="name" readonly
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6   col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Ist</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'hosenIst'" type="number"
+                                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="name" class="form-label"> <b>Anzahl Socken</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class=" col-6 col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Soll</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'sockenSoll'" type="number"
+                                                            class="form-control" id="name" readonly
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6   col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Ist</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'sockenIst'" type="number"
+                                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Anzahl Trainingsbälle :</b> </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class=" col-6 col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Soll</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'trainingBallSoll'" type="number"
+                                                            class="form-control" id="name" readonly
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6   col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Ist</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'trainingBallIst'" type="number"
+                                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b> Anzahl Trinkflaschen:</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class=" col-6 col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Soll</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'drinkingBottleSoll'" type="number"
+                                                            class="form-control" id="name" readonly
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6   col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Ist</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'drinkingBottleIst'" type="number"
+                                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="row">
+                        <div class="col-md-8 mt-3">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Anzahl Matchbälle:</b> </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-10">
+                                    <div class="row">
+                                        <div class=" col-6 col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Soll</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'matchBallSoll'" type="number"
+                                                            class="form-control" id="name" readonly
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-6   col-md-3">
+                                            <div class="row">
+                                                <div class="col-md-3 mt-3">
+                                                    <label for="name" class="form-label">Ist</label>
+                                                </div>
+                                                <div class="col-md-9">
+                                                    <div class="">
+                                                        <input [formControlName]="'matchBallIst'" type="number"
+                                                            class="form-control" id="name" aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="row">
+
+                    <div class="col-md-8">
+                        <div class="row align-items-end">
+                            <div class="col-md-3">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Sonstiges:</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="">
+                                    <textarea name="" [formControlName]="'miscellaneous'" class="form-control "
+                                        cols="30" rows="10"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main mt-3">
+                <div class="fs-18 fw-600 mt-3">
+                    2) Material benötigt / gewünscht
+                </div>
+                <div class="row">
+                    <div class="col-md-8 mt-3">
+                        <div class="row align-items-start">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Shirts</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="row" [formArrayName]="'shirts'"
+                                *ngFor="let shirt of inventorForm.get('shirts')['controls']; let scheduleIndex = index;">
+                                <ng-container [formGroupName]="scheduleIndex">
+                                    <div class=" col-6 col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Grösse</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+
+                                                    <select [formControlName]="'shirtNoSize'" name="team" id="team"
+                                                        class="form-control">
+                                                        <option [value]=""></option>
+                                                        <option [value]="'Grösse'">Grösse </option>
+                                                        <option [value]="'Gross'">Gross </option>
+                                                        <option [value]="'Mittel'">Mittel </option>
+                                                        <option [value]="'Klein'">Klein </option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6   col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Anzahl</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <input #shirtno
+                                                        (keyup)="onNumberChange2(shirtno.value,'shirtNo','shirts',scheduleIndex,1,30)"
+                                                        [formControlName]="'shirtNo'" type="number" max="30" min="1"
+                                                        class="form-control" id="name" aria-describedby="emailHelp">
+                                                </div>
+                                            </div>
+                                         
+                                        </div>
+                                    </div>
+                                    <div class="col-6   col-md-6 mt-3">
+                                        <button (click)="removeShirts(scheduleIndex)" class="btn btn-red">
+                                            Entfernen </button>
+                                    </div>
+                                </ng-container>
+                                </div>
+                               
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row ">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-10">
+                                <div class="row justify-content-end">
+                                    <div class="col-auto col-md-auto mt-3">
+                                        <button (click)="addShirts()" class="btn btn-navy">
+                                            Hinzufügen </button>
+                                    </div>
+    
+                                </div>
+                            </div>
+                          
+                        </div>
+                    </div>
+                  
+                </div>
+                <div class="row">
+                    <div class="col-md-8 mt-3">
+                        <div class="row align-items-start">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"> <b>Überzieher</b> </label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row" [formArrayName]="'overCoat'"
+                                *ngFor="let shirt of inventorForm.get('overCoat')['controls']; let scheduleIndex = index;">
+                                <ng-container [formGroupName]="scheduleIndex">
+                                    <div class=" col-6 col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Farbe</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <!-- <input type="text" [formControlName]="'overCoatColour'"
+                                                        class="form-control" id="name" aria-describedby="emailHelp"> -->
+                                                    <select [formControlName]="'overCoatColour'" name="team" id="team"
+                                                        class="form-control">
+                                                        <option [value]=""></option>
+                                                        <option [value]="'Gelb'">Gelb</option>
+                                                        <option [value]="'Orange'">Orange </option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" col-6 col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Grösse</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+
+                                                    <select [formControlName]="'overCoatSize'" name="team" id="team"
+                                                        class="form-control">
+                                                        <option [value]=""></option>
+                                                        <option [value]="'Grösse'">Grösse </option>
+                                                        <option [value]="'Gross'">Gross </option>
+                                                        <option [value]="'Mittel'">Mittel </option>
+                                                        <option [value]="'Klein'">Klein </option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6   col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Anzahl</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <input [formControlName]="'overCoatNumber'"
+                                                        (keyup)="onNumberChange2(overCoatNumber.value,'overCoatNumber','overCoat',scheduleIndex,1,30)"
+                                                        #overCoatNumber type="number" max="30" min="1"
+                                                        class="form-control" id="name" aria-describedby="emailHelp">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-container>
+                                <div class="row">
+                                    <div class="col-6   col-md-4 mt-3">
+                                        <button (click)="removeOverCoat(scheduleIndex)" class="btn btn-red">
+                                            Entfernen </button>
+                                    </div>
+                                </div>
+                                </div>
+                               
+                            
+                            </div>
+                         
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row ">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-10">
+                                <div class="row justify-content-end">
+                                    <div class="col-auto col-md-auto mt-3">
+                                        <button (click)="addOverCoat()" class="btn btn-navy">
+                                            Hinzufügen </button>
+                                    </div>
+    
+                                </div>
+                            </div>
+                          
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8 mt-3">
+                        <div class="row align-items-start">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Hosen</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="row" [formArrayName]="'hosen'"
+                                *ngFor="let shirt of inventorForm.get('hosen')['controls']; let scheduleIndex = index;">
+                                <ng-container [formGroupName]="scheduleIndex">
+                                    <div class=" col-6 col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Grösse</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+
+                                                    <select [formControlName]="'hosenSize'" name="team" id="team"
+                                                        class="form-control">
+                                                        <option [value]=""></option>
+                                                        <option [value]="'Grösse'">Grösse </option>
+                                                        <option [value]="'Gross'">Gross </option>
+                                                        <option [value]="'Mittel'">Mittel </option>
+                                                        <option [value]="'Klein'">Klein </option>
+
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6   col-md-6">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Anzahl</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <input #hosenNo
+                                                        (keyup)="onNumberChange2(hosenNo.value,'hosenNo','hosen',scheduleIndex,1,30)"
+                                                        [formControlName]="'hosenNo'" type="number" max="30" min="1"
+                                                        class="form-control" id="name" aria-describedby="emailHelp">
+                                                </div>
+                                            </div>
+                                         
+                                        </div>
+                                    </div>
+                                    <div class="col-6   col-md-6 mt-3">
+                                        <button (click)="removeHosen(scheduleIndex)" class="btn btn-red">
+                                            Entfernen </button>
+                                    </div>
+                                </ng-container>
+                                </div>
+                               
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="row ">
+                            <div class="col-md-2"></div>
+                            <div class="col-md-10">
+                                <div class="row justify-content-end">
+                                    <div class="col-auto col-md-auto mt-3">
+                                        <button (click)="addHosen()" class="btn btn-navy">
+                                            Hinzufügen </button>
+                                    </div>
+    
+                                </div>
+                            </div>
+                          
+                        </div>
+                    </div>
+                  
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-8 mt-3">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Socken</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+
+                                    <div class="col-6   col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Anzahl</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <input [formControlName]="'socken'" #socken
+                                                        (keyup)="onNumberChange(socken.value,'socken',1,30)"
+                                                        type="number" max="30" min="1" class="form-control" id="name"
+                                                        aria-describedby="emailHelp">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8 mt-3">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Stulpen</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+
+                                    <div class="col-6   col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Anzahl</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <input [formControlName]="'stulpen'" #stulpen
+                                                        (keyup)="onNumberChange(stulpen.value,'stulpen',1,30)"
+                                                        type="number" max="30" min="1" class="form-control" id="name"
+                                                        aria-describedby="emailHelp">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8 mt-3">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Trainingsbälle</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+
+                                    <div class="col-6   col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Anzahl</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <input [formControlName]="'trainingBall'" #trainingBall
+                                                    (keyup)="onNumberChange(trainingBall.value,'trainingBall',1,30)" type="number"
+                                                    class="form-control" id="name" aria-describedby="emailHelp">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8 mt-3">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Matchbälle</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="row">
+
+                                    <div class="col-6   col-md-4">
+                                        <div class="row">
+                                            <div class="col-md-3 mt-3">
+                                                <label for="name" class="form-label">Anzahl</label>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <div class="">
+                                                    <input [formControlName]="'matchBall'" #matchBall
+                                                    (keyup)="onNumberChange(matchBall.value,'matchBall',1,30)" type="number"
+                                                    class="form-control" id="name" aria-describedby="emailHelp">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="row">
+
+
+                        <div class="col-md-6 ">
+                            <div class="row align-items-end">
+                                <div class="col-md-4">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Sonstiges:</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="">
+                                        <input [formControlName]="'miscellaneous2'" type="text" class="form-control"
+                                            id="name" aria-describedby="emailHelp">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 ">
+                            <div class="row align-items-end">
+                                <div class="col-md-4">
+                                    <div class="">
+                                        <label for="name" class="form-label"><b>Bemarkungen :</b></label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="">
+                                        <input [formControlName]="'remark'" type="text" class="form-control" id="name"
+                                            aria-describedby="emailHelp">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="tabel-card-main mt-3">
+                <div class="fs-18 fw-600 mt-3">
+                    3)
+                </div>
+                <div class="row">
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label for="name" class="form-label"><b>Haupttrainer:</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'vorname'" type="text" class="form-control" id="name"
+                                        aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label class="form-label"><b>Datum / Unterschrift:</b></label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input class="form-control" [formControlName]="'submitDate'" matInput
+                                        [matDatepicker]="zahlungsfristDatePicker" name="'birthday'" readonly>
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="zahlungsfristDatePicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #zahlungsfristDatePicker></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mt-3 sig-container">
+                        <canvas class="canvas-pad mb-3" #signPadCanvas (click)="drawComplete()"
+                            (touchend)="drawComplete()">
+                        </canvas>
+                        <div>
+                            <span class="ml-20"> {{today | date: 'dd.MM.yyyy'}}</span> <a
+                                class="pull-right mr-2" (click)="clearSignPad()">Löschen</a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3 mb-3 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="signatureUpload()" [disabled]="!fileURL" class="btn btn-navy">
+                        Hinzufügen </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

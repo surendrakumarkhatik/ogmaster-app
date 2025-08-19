@@ -1,0 +1,160 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+<section class="sponser-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Sponsoren <span class="total-counter"></span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="row">
+
+                <div class="col-md-auto">
+                    <button type="button" routerLink="create" class="btn btn-navy min-w-112 max-w-112 "> <span><i
+                                class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-between align-items-end">
+            <div class="row col-md-12">
+                <div class="col-md-2">
+                    <label class="form-label">ID</label>
+
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" id="nameFilter">
+                                <i class="bi bi-search"></i>
+                            </span>
+                        </div>
+                        <input type="text" (keyup)="updateFilter($event,'sponsorID')" class="form-control" placeholder="Nr."
+                            aria-describedby="nameFilter">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Filter</label>
+                    <div class="input-group">
+                        <div class="input-group-prepend">
+                            <span class="input-group-text" id="nameFilter">
+                                <i class="bi bi-search"></i>
+                            </span>
+                        </div>
+                        <input type="text" (keyup)="updateFilter($event,'filter')" class="form-control" placeholder="filter"
+                            aria-describedby="nameFilter">
+                    </div>
+                </div>
+               
+                <div class="col-md-2">
+                    <label class="form-label">Leibchen </label>
+                    <select id="returnMessage" name="returnMessage" placeholder="Banden" class="form-control"
+                        (change)="updateFilter($event, 'leibchen')">
+                        <option value="">Alle</option>
+                        <option value="true">Ja</option>
+                        <option value="false">Nein</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Banden </label>
+                    <select id="returnMessage" name="returnMessage" placeholder="Banden" class="form-control"
+                        (change)="updateFilter($event, 'banden')">
+                        <option value="">Alle</option>
+                        <option value="true">Ja</option>
+                        <option value="false">Nein</option>
+                    </select>
+                </div>
+            </div>
+           
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50" mat-table matSort [dataSource]="sponsorListDataSource"
+                    [trackBy]="trackByFn" #invitationListTable style="border-bottom: 1px solid #dee2e6;">
+
+                    <ng-container matColumnDef="sponsorID">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            ID
+                        </th>
+                        <td mat-cell *matCellDef="let sponser;">
+                            <span class="">
+                                {{ sponser.sponsorID}}
+                            </span>
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="sponserName">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Sponsername
+                        </th>
+                        <td mat-cell *matCellDef="let sponser;">
+                            <span class="">
+                                {{ sponser.sponserName}}
+                            </span>
+                        </td>
+                    </ng-container>
+                
+                    <ng-container matColumnDef="branch">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Branche
+                        </th>
+                        <td mat-cell *matCellDef="let sponser;">
+                            <span class="">
+                                {{ sponser.branch}}
+                            </span>
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="banden">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Banden
+                        </th>
+                        <td mat-cell *matCellDef="let sponser;">
+                            <span class="">
+                                {{sponser.banden==true?'Ja':'Nein'}}
+                            </span>
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="leibchen">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Leibchen
+                        </th>
+                        <td mat-cell *matCellDef="let sponser;">
+                            <span class="">
+                                {{sponser.leibchen==true?'Ja':'Nein'}}
+                            </span>
+                        </td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="action">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                           Aktion
+                        </th>
+                        <td mat-cell *matCellDef="let sponser;">
+                           
+                            <a class="mr-2 text-navy" data-original-title="" title="">
+                                <i routerLink="edit/{{sponser._id}}" class="bi bi-pencil-square"></i>
+                            </a>
+                            <a class="danger mr-2 text-red" data-original-title="" title="">
+                                <i (click)="onDelete(sponser._id)" class="bi bi-trash"></i>
+                            </a>
+                        </td>
+                    </ng-container>
+                    <!-- Footer -->
+                    <ng-container matColumnDef="customersTableFooter">
+                        <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="sponsorListTableColumns"></tr>
+                    <tr class="order-row h-16" mat-row *matRowDef="let row; columns: sponsorListTableColumns;"></tr>
+
+                </table>
+                <mat-paginator
+                    class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    #paginatorRef [pageSize]="10" [showFirstLastButtons]="true"></mat-paginator>
+            </div>
+        </div>
+    </div>
+</section>

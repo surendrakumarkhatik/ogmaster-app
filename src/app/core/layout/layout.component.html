@@ -1,0 +1,11 @@
+
+<div class="main-page" [ngClass]="isToggle ? 'toggle' : ''">
+ 
+  <app-sidebar class="sidebar"></app-sidebar>
+  <main id="main" class="main">
+    <app-header (toggler)="toggle()"></app-header>
+    <router-outlet></router-outlet>
+    <!-- <app-footer></app-footer> -->
+  </main>
+  
+</div>

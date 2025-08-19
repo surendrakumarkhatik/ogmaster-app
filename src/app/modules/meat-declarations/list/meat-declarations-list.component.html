@@ -1,0 +1,133 @@
+
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+
+<section class="meat-declarations-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+
+        </div>
+        <div class="col-md-auto">
+            <button type="button" routerLink="create" class="btn btn-navy min-w-112 max-w-112 "> <span><i
+                        class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+
+        </div>
+    </div>
+
+    <div class="tabel-card-main">
+        <div class="row justify-content-between">
+            <div class="row">
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50" style="border-bottom: 1px solid #dee2e6;" mat-table
+                        matSort [dataSource]="meatDeclarationsDataSource" [trackBy]="trackByFn" #meatDeclarationsListTable>
+                        <ng-container matColumnDef="MeatDeclarationsID">
+                            <th class="filter" mat-header-cell *matHeaderCellDef>
+                                Nr.
+                            </th>
+                            <td mat-cell *matCellDef="let meatDeclaration;let i = index;">
+                                
+                                <div class="input-text">
+                                    <!-- {{ (paginatorRef.pageIndex * paginatorRef.pageSize) + (i + 1) }} -->
+                                    <div *ngIf="!meatDeclaration.isEdit" class="pr-6 whitespace-nowrap">
+                                        {{meatDeclaration.menuNo}}
+                                    </div>
+                                    <div>
+                                        <input *ngIf="meatDeclaration.isEdit" [(ngModel)]="meatDeclaration.menuNo"
+                                            value="{{meatDeclaration.menuNo}}" class="form-control" type="number">
+                                    </div>
+                                </div>
+                            </td>
+                        </ng-container>
+    
+    
+                        <ng-container matColumnDef="typeOfMeat">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Fleischart
+                            </th>
+                            <td mat-cell *matCellDef="let meatDeclaration">
+    
+                                <div class="input-text">
+                                    <div *ngIf="!meatDeclaration.isEdit" class="pr-6 whitespace-nowrap">
+                                        {{meatDeclaration.typeOfMeat}}
+                                    </div>
+                                    <div class="w-90" *ngIf="meatDeclaration.isEdit">
+                                        <input name="itemName"  [(ngModel)]="meatDeclaration.typeOfMeat"
+                                            value="{{meatDeclaration.typeOfMeat}}" class="form-control"
+                                            type="text">
+                                    </div>
+                                </div>
+                            </td>
+                        </ng-container>
+    
+                      
+    
+                        <ng-container matColumnDef="country">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Land
+                            </th>
+                            <td mat-cell *matCellDef="let meatDeclaration">
+                                <div class="input-text">
+                                    <div *ngIf="!meatDeclaration.isEdit" class="pr-6 whitespace-nowrap">
+                                        {{meatDeclaration.country}}
+                                    </div>
+                                    <div class="w-90" >
+                                        <input *ngIf="meatDeclaration.isEdit" [(ngModel)]="meatDeclaration.country"
+                                            value="{{meatDeclaration.country}}" class="form-control" type="country">
+                                    </div>
+                                </div>
+    
+                            </td>
+                        </ng-container>
+                        <ng-container matColumnDef="action">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Aktion
+                            </th>
+                            <td mat-cell *matCellDef="let meatDeclaration">
+                                <div class="icon-sub">
+                                    <div class="icon-front">
+                                        <a *ngIf="meatDeclaration.isEdit" (click)="editData(meatDeclaration)" class="mr-2 text-navy"
+                                            data-original-title="" title="">
+                                            <span class="material-symbols-outlined">
+                                                save
+                                            </span>
+                                        </a>
+                                        <a (click)="meatDeclaration.isEdit=!meatDeclaration.isEdit" class=" text-navy"
+                                            data-original-title="" title="">
+                                            <i *ngIf="!meatDeclaration.isEdit" class="bi bi-pencil-square mr-2"></i>
+                                        </a>
+                                        <a class="danger mr-2 text-red" data-original-title="" title="">
+                                            <i class="bi bi-trash" (click)="onDelete(meatDeclaration._id)"></i>
+                                        </a>
+                                    </div>
+    
+                                </div>
+                            </td>
+                        </ng-container>
+    
+                        <!-- Footer -->
+                        <ng-container matColumnDef="customersTableFooter">
+                            <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                            </td>
+                        </ng-container>
+    
+                        <tr mat-header-row *matHeaderRowDef="meatDeclarationsListTableColumns"></tr>
+                        <tr class="order-row h-16" mat-row *matRowDef="let row; columns: meatDeclarationsListTableColumns;"></tr>
+    
+                    </table>
+                    <mat-paginator
+                    class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    #paginatorRef [pageSize]="10" [showFirstLastButtons]="true">
+                </mat-paginator>
+            </div>
+        </div>
+    </div>
+
+    
+</section>

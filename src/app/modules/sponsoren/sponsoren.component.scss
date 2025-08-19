@@ -1,0 +1,47 @@
+.sponsoren {
+    background-color: #001838;
+    padding: 15px;
+}
+
+.marquee {
+    width: 2000px;
+    /* Adjust as needed */
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+//   .marquee img {
+//     display: inline-block;
+//     animation: marquee 10s linear infinite;
+//   }
+
+@keyframes marquee {
+    0% {
+        transform: translateX(100%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+.sponsoren-logo {
+    width: 320px;
+    object-fit: contain;
+}
+
+.commentary {
+    font-family: Roboto-Regular;
+    font-size: 15px;
+    color: #101010;
+    float: left;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+marquee img {
+
+    float: left;
+    white-space: nowrap;
+}

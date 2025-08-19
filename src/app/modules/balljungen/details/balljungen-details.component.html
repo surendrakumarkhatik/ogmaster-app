@@ -1,0 +1,180 @@
+<section>
+    <form action="" [formGroup]="balljungenForm">
+        <div class="container">
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Spiel
+                </div>
+                <div class=" row mt-4">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Gegner </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-control">
+                                    <input [formControlName]="'gegner'" type="text" name="gegner" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Datum </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input [formControlName]="'date'" (change)="onDateChange($event,'date')"
+                                        class="form-control" matInput [matDatepicker]="datepick4" name="'date'">
+                                    <mat-datepicker-toggle matSuffix [for]="datepick4"></mat-datepicker-toggle>
+                                    <mat-datepicker #datepick4></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="tabel-card-main table-card-main-2">
+                <div class="fs-18 fw-600 mt-3">
+                    Team auswählen
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            
+                            <div class="col-md-12">
+
+                                <!-- <ng-select class="form-control" [formControlName]="'ballboys'" name="trainer"
+                                    [multiple]="true" [items]="usersList" [typeahead]="peopleTypeahead"
+                                    [hideSelected]="true">
+                                    <ng-template ng-typetosearch-tmp>
+                                        <div class="ng-option">
+                                            Start typing...
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            No data found for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            Fetching data for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-option-tmp let-item="item"> {{item.fname}} {{item.name}}
+                                    </ng-template>
+                                    <ng-template ng-label-tmp let-item="item" let-clear="clear"> {{item.fname}}
+                                        {{item.name}}
+                                        <span class="ng-value-icon right" (click)="clear(item)"
+                                            aria-hidden="true">×</span>
+                                    </ng-template>
+                                </ng-select> -->
+                                <ng-select class="form-control" [formControlName]="'team'" name="team"  [items]="teams"
+                                [loading]="trainersLoading" [typeahead]="teamTypeahead" >
+                                <ng-template ng-typetosearch-tmp>
+                                    <div class="ng-option">
+                                        Start typing...
+                                    </div>
+                                </ng-template>
+                                <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                    <div class="ng-option">
+                                        No data found for "{{searchTerm}}"
+                                    </div>
+                                </ng-template>
+                                <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                    <div class="ng-option">
+                                        Fetching data for "{{searchTerm}}"
+                                    </div>
+                                </ng-template>
+                                <ng-template ng-option-tmp let-item="item">  {{item.name}}
+                                </ng-template>
+                                <ng-template ng-label-tmp let-item="item" let-clear="clear"> {{item.name}}
+                                
+                                    <span class="ng-value-icon right" (click)="clear(item)"
+                                                aria-hidden="true">×</span>
+                                </ng-template>
+                            </ng-select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+             <!-- <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Spieler 
+                </div>
+                <div class="row mt-2" [formArrayName]="'ballboys2'"
+                *ngFor="let ballbo of balljungenForm.get('ballboys2')['controls']; let scheduleIndex = index;">
+                <ng-container [formGroupName]="scheduleIndex">
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Vorname </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'firstname'" type="text" class="form-control" id="firstname"
+                                        aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Nachname </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'lastname'" type="text" class="form-control" id="lastname"
+                                        aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </ng-container>
+                <div class="row mt-5 justify-content-start">
+                    <div class="col-md-auto">
+                        <button (click)="removeBallboys(scheduleIndex)" class="btn btn-navy">
+                            Entfernen
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="addBallboys()" class="btn btn-navy">
+                        Hinzufügen
+                    </button>
+                </div>
+            </div>
+            </div>  -->
+
+            <div class="row mt-3 mb-3 justify-content-around justify-content-md-end">
+                <div class="col-md-auto col-auto">
+                    <button routerLink="/balljungen" class="btn btn-red">Abbrechen</button>
+                </div>
+                <div class="col-md-auto col-auto">
+                    <button (click)="onReactiveFormSubmit(false)"
+                        class="btn btn-navy">{{isEdit?'Speichern':'Hinzufügen'}}</button>
+                </div>
+            </div>
+
+        </div>
+    </form>
+
+</section>

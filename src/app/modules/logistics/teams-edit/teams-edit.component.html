@@ -1,0 +1,255 @@
+<section class="add-teamsform">
+    <form [formGroup]="teamsForm">
+        <div class="container">
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Mannschaftsprofil
+                </div>
+                <div class="row">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row align-items-end">
+                                <div class="col-md-4">
+                                    <div class="">
+                                        <label class="form-label">Name *</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="">
+                                        <input type="text" [formControlName]="'name'" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="row align-items-end">
+                                <div class="col-md-4">
+                                    <div class="">
+                                        <label class="form-label">CLUBDESK Bezeichnung</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="">
+                                        <input [formControlName]="'exactTeamName'" type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row align-items-end">
+                                <div class="col-md-4">
+                                    <div class="">
+                                        <label class="form-label">Token</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="">
+                                        <input [formControlName]="'token'" readonly type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6"></div>
+                        <div class="col-md-6">
+                            <div class="row align-items-end">
+                                <div class="col-md-4">
+                                    <div class="">
+                                        <label class="form-label">Tenuehersteller</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="">
+                                        <input [formControlName]="'tenuehersteller'"  type="text" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="col-md-6">
+                            <div class="row align-items-end">
+                                <div class="col-md-4">
+                                    <div class="">
+                                        <label class="form-label">Tenusponsor</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="">
+                                        <!-- <input [formControlName]="'tenusponsor'" type="text" class="form-control"> -->
+                                        <div class="form-group dropdown-toggle  ">
+                                            <select [formControlName]="'tenusponsor'" class="form-control " required>
+                                                <option value=""></option>
+                                                <option *ngFor="let spon of sponsoresList" [value]="spon.sponserName">{{spon.sponserName}}</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label"> Shirts Soll </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="number" [formControlName]="'shirtSoll'" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label"> Hosen Soll </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="number" [formControlName]="'hosenSoll'" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                   
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label"> Socken Soll </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="number" [formControlName]="'sockenSoll'" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label"> Farbe Überzieher Soll </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="number" [formControlName]="'colorOverCoatSoll'" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label"> Trainingsbälle Soll </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="number" [formControlName]="'trainingBallSoll'" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                   
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label"> Matchbälle Soll </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="number" [formControlName]="'matchBallSoll'" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  
+                   
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Inventurvorbereitung
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label class="form-label"> Link</label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="">
+                                    <input type="text" [formControlName]="'link'" class="form-control" readonly>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label"> Mitteilung</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <textarea name="" id="" cols="30" class=" form-control2"  [formControlName]="'mitteilung'" rows="3"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-2">
+                                <div class="">
+                                    <label class="form-label">Datum</label>
+                                </div>
+                            </div>
+                            <div class="col-md-10">
+                                <div class="input-group">
+                                    <input class="form-control" [formControlName]="'submitDate'" (change)="onDateChange($event,'submitDate')"  matInput [matDatepicker]="zahlungsfristDatePicker"
+                                        name="'birthday'">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="zahlungsfristDatePicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #zahlungsfristDatePicker></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3 mb-3 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="onReactiveFormSubmit(false)" class="btn btn-navy">
+                        {{isEdit?'Speichern':'Hinzufügen'}} </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

@@ -1,0 +1,558 @@
+<aside id="sidebar" class="sidebar sidebar-nav">
+  <a href="index.html" class="logo   decoration d-flex align-items-center">
+    <img class="img-logo sidebar-logo" src="../../../../assets/images/logo-main-white.png" alt="">
+  </a>
+  <ul class="sidebar-nav-menu" id="sidebar-nav">
+    <!-- Dashboard Nav -->
+    <li *ngIf="checkRole(['admin','finanzen'])" class="nav-item" [routerLink]="['/dashboard']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house"
+          viewBox="0 0 16 16">
+          <path
+            d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5ZM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5 5 5Z" />
+        </svg>
+        <span class="sidebar-menu-title abcd ">Dashboard</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin','manager'])" class="nav-item" [routerLink]="['/partner']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Sponsoren</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin'])" class="nav-item" [routerLink]="['/mitglieder']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Mitglieder</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin'])" class="nav-item" [routerLink]="['/warteliste']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Warteliste</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin','manager','finanzen'])" class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Vertragsmanagement</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/contractmanagement/juniorentrainer']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Juniorenabteilung</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/vertragsmanagement/stammdaten']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Stammdaten</span>
+          </a>
+        </li>
+
+      </ul>
+    </li>
+
+    <li *ngIf="checkRole(['admin','manager','finanzen'])" class="nav-item" [routerLink]="['/kalender']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Res. Sitzungszimmer</span>
+      </a>
+    </li>
+    <li class="nav-item" [routerLink]="['/page/asdfwerbye23a']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Reservation Veo</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin','manager','finanzen'])" class="nav-item" [routerLink]="['/key-agreements']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Schlüsselvereinbarung</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin','manager'])" class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#Events-nav" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Events</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="Events-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed" data-bs-target="#Eventssub-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Stammdaten</span><i
+              class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="Eventssub-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav2">
+            <li class="nav-item" [routerLink]="['/events/masterdata/trainingslager']"
+              routerLinkActive="router-link-active" [routerLinkActive]="['active']"
+              [routerLinkActiveOptions]="{ exact: true }">
+              <a>
+                <span class="sidebar-menu-title">Trainingslager</span>
+              </a>
+
+            </li>
+          </ul>
+        </li>
+        <li class="nav-item" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed" data-bs-target="#Aktuellsub-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Aktuell</span><i
+              class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="Aktuellsub-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav2">
+            <li class="nav-item" [routerLink]="['/events/invitations/trainingslager2025']"
+              routerLinkActive="router-link-active" [routerLinkActive]="['active']"
+              [routerLinkActiveOptions]="{ exact: true }">
+              <a>
+                <span class="sidebar-menu-title">TL 2025 Anmeldungen Spieler</span>
+              </a>
+
+            </li>
+            <li class="nav-item" [routerLink]="['/events/tl/2025/players']" routerLinkActive="router-link-active"
+              [routerLinkActive]="['active']" [routerLinkActiveOptions]="{ exact: true }">
+              <a>
+                <span class="sidebar-menu-title">TL 2025 Anmeldungen Begleitpersonen</span>
+              </a>
+
+            </li>
+          </ul>
+        </li>
+
+        <li class="nav-item" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed" data-bs-target="#Archiv-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Archiv</span><i
+              class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="Archiv-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav2">
+            <li class="nav-item" [routerLink]="['/events/invitations/trainingslager2024']"
+            routerLinkActive="router-link-active" [routerLinkActive]="['active']"
+            [routerLinkActiveOptions]="{ exact: true }">
+            <a>
+              <span class="sidebar-menu-title">TL 2024 Anmeldungen Spieler</span>
+            </a>
+
+          </li>
+          <li class="nav-item" [routerLink]="['/events/tl/2024/players']" routerLinkActive="router-link-active"
+            [routerLinkActive]="['active']" [routerLinkActiveOptions]="{ exact: true }">
+            <a>
+              <span class="sidebar-menu-title">TL 2024 Anmeldungen Begleitpersonen</span>
+            </a>
+
+          </li>
+          </ul>
+        </li>
+      </ul>
+    </li>
+  
+
+    <li *ngIf="checkRole(['admin','manager',])" class="nav-item" [routerLink]="['/kaderbildung']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Kaderbildung</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin','manager',])" class="nav-item" [routerLink]="['/teams']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Mannschaften</span>
+      </a>
+    </li>
+    <!-- <li *ngIf="checkRole(['admin','manager',])" class="nav-item" [routerLink]="['/orders']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-cart"></i>
+        <span class="sidebar-menu-title">Bestellungen</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin','manager',])" class="nav-item" [routerLink]="['/products']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-cart"></i>
+        <span class="sidebar-menu-title">Artikelstamm</span>
+      </a>
+    </li> -->
+    <!-- <li *ngIf="checkRole(['admin','manager',])" class="nav-item" [routerLink]="['/balljungen']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Balljungen</span>
+      </a>
+    </li> -->
+
+
+    <li *ngIf="checkRole(['admin','manager',])" class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#components-Garderoben" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Balljungen
+
+        </span><i class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="components-Garderoben" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li *ngIf="checkRole(['admin','manager',])" class="nav-item" [routerLink]="['/balljungen']"
+          [routerLinkActive]="['active']" routerLinkActive="router-link-active"
+          [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-menu-button-wide"></i>
+            <span class="sidebar-menu-title">Einsätze</span>
+          </a>
+        </li>
+
+
+      </ul>
+    </li>
+    <li *ngIf="checkRole(['admin','manager',])" class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#components-Garderoben" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Garderoben- und
+          Platzeinteilungen</span><i class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="components-Garderoben" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/trainingsplan']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Trainingsplan</span>
+          </a>
+        </li>
+
+        <li class="nav-item" [routerLink]="['/spielplan_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Spielplan</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+    <li *ngIf="checkRole(['admin','manager',])" class="nav-item" [routerLink]="['/trainingsabwesenheiten']"
+      [routerLinkActive]="['active']" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Trainingsabwesenheiten</span>
+      </a>
+    </li>
+    <li *ngIf="checkRole(['admin'])" class="nav-item" [routerLink]="['/kaderliste']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Kaderlisten</span>
+      </a>
+    </li>
+
+    <li *ngIf="checkRole(['admin'])" class="nav-item" [routerLink]="['/probetraining']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-globe"></i>
+        <span class="sidebar-menu-title">360Football</span>
+      </a>
+    </li>
+
+    <li *ngIf="checkRole(['admin','manager','logistic'])" class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#logistic" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Logistik</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="logistic" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/logistic/stammdaten']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Stammdaten</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/page/logistik/inventarliste_mannschaften']"
+          [routerLinkActive]="['active']" routerLinkActive="router-link-active"
+          [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Inventarliste Mannschaften</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/logistik/inventarliste_mannschaften/overview']"
+          [routerLinkActive]="['active']" routerLinkActive="router-link-active"
+          [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Mannschaften</span>
+          </a>
+        </li>
+
+
+      </ul>
+    </li>
+    <li *ngIf="checkRole(['admin','manager','restaurant'])" class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#Restaurant-Werd" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Restaurant Werd</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="Restaurant-Werd" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/tagesmenu_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Tagesmenu</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/snacks_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Snacks</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/fleischdeklaration']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Fleischdeklarationen</span>
+          </a>
+        </li>
+
+      </ul>
+    </li>
+    <li *ngIf="checkRole(['admin'])" class="nav-item" [routerLink]="['/benutzer']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-person-gear"></i>
+        <span class="sidebar-menu-title">Benutzer</span>
+      </a>
+    </li>
+
+    <li *ngIf="checkRole(['admin'])" class="nav-item" [routerLink]="['/probetraining']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-person-gear"></i>
+        <span class="sidebar-menu-title">Admin</span>
+      </a>
+    </li>
+
+    <!-- End Dashboard Nav -->
+  </ul>
+</aside>
+<!-- </div> -->
+
+<!-- <aside *ngIf="currentUser.role=='manager'" id="sidebar" class="sidebar  sidebar-nav">
+  <a href="index.html" class="logo   decoration d-flex align-items-center">
+    <img class="img-logo sidebar-logo" src="../../../../assets/images/logo-main-white.png" alt="">
+  </a>
+  <ul class="sidebar-nav-menu" id="sidebar-nav">
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Vertragsmanagement</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/contractmanagement/juniorentrainer']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Juniorenabteilung</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/vertragsmanagement/stammdaten']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Stammdaten</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-item" [routerLink]="['/kalender']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Res. Sitzungszimmer</span>
+      </a>
+    </li>
+    <li class="nav-item" [routerLink]="['/key-agreements']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Schlüsselvereinbarung</span>
+      </a>
+    </li>
+
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#Events-nav" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Events</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="Events-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+
+        <li class="nav-item" routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed" data-bs-target="#Aktuellsub-nav" data-bs-toggle="collapse" href="#">
+            <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Aktuell</span><i
+              class="bi bi-chevron-down ms-auto"></i>
+          </a>
+          <ul id="Aktuellsub-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav2">
+            <li class="nav-item" [routerLink]="['/events/invitations/trainingslager2024']"
+              routerLinkActive="router-link-active" [routerLinkActive]="['active']"
+              [routerLinkActiveOptions]="{ exact: true }">
+              <a>
+                <span class="sidebar-menu-title">TL 2024 Anmeldungen Spieler</span>
+              </a>
+
+            </li>
+
+          </ul>
+        </li>
+
+
+      </ul>
+    </li>
+    <li class="nav-item" [routerLink]="['/kaderbildung']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Kaderbildung</span>
+      </a>
+    </li>
+    <li class="nav-item" [routerLink]="['/teams']" [routerLinkActive]="['active']" routerLinkActive="router-link-active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Mannschaften</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#components-Garderoben" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Garderoben- und
+          Platzeinteilungen</span><i class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="components-Garderoben" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/trainingsplan']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Trainingsplan</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/spielplan_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Spielplan</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#Restaurant-Werd" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Restaurant Werd</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="Restaurant-Werd" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/tagesmenu_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Tagesmenu</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/snacks_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Snacks</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/fleischdeklaration']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Fleischdeklarationen</span>
+          </a>
+        </li>
+
+      </ul>
+    </li>
+
+  </ul>
+</aside>
+
+<aside *ngIf="currentUser.role=='restaurant'" id="sidebar" class="sidebar  sidebar-nav">
+  <a href="index.html" class="logo   decoration d-flex align-items-center">
+    <img class="img-logo sidebar-logo" src="../../../../assets/images/logo-main-white.png" alt="">
+  </a>
+  <ul class="sidebar-nav-menu" id="sidebar-nav">
+
+
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#Restaurant-Werd" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Restaurant Werd</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="Restaurant-Werd" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/tagesmenu_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Tagesmenu</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/snacks_konsole']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Snacks</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/fleischdeklaration']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a class="nav-link collapsed">
+            <i class="bi bi-people"></i>
+            <span class="sidebar-menu-title">Fleischdeklarationen</span>
+          </a>
+        </li>
+
+      </ul>
+    </li>
+
+
+  </ul>
+</aside>
+
+<aside *ngIf="currentUser.role=='finanzen'" id="sidebar" class="sidebar  sidebar-nav">
+  <a href="index.html" class="logo   decoration d-flex align-items-center">
+    <img class="img-logo sidebar-logo" src="../../../../assets/images/logo-main-white.png" alt="">
+  </a>
+  <ul class="sidebar-nav-menu" id="sidebar-nav">
+    <li class="nav-item">
+      <a class="nav-link collapsed" data-bs-target="#components-nav" data-bs-toggle="collapse" href="#">
+        <i class="bi bi-menu-button-wide"></i><span class="sidebar-menu-title">Vertragsmanagement</span><i
+          class="bi bi-chevron-down ms-auto"></i>
+      </a>
+      <ul id="components-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
+        <li class="nav-item" [routerLink]="['/contractmanagement/juniorentrainer']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Juniorenabteilung</span>
+          </a>
+        </li>
+        <li class="nav-item" [routerLink]="['/vertragsmanagement/stammdaten']" [routerLinkActive]="['active']"
+          routerLinkActive="router-link-active"  [routerLinkActiveOptions]="{ exact: true }">
+          <a>
+            <span class="sidebar-menu-title">Stammdaten</span>
+          </a>
+        </li>
+      </ul>
+    </li>
+    <li class="nav-item" [routerLink]="['/kalender']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Res. Sitzungszimmer</span>
+      </a>
+    </li>
+    <li class="nav-item" [routerLink]="['/key-agreements']" [routerLinkActive]="['active']"
+      routerLinkActive="router-link-active" [routerLinkActiveOptions]="{ exact: true }">
+      <a class="nav-link collapsed">
+        <i class="bi bi-people"></i>
+        <span class="sidebar-menu-title">Schlüsselvereinbarung</span>
+      </a>
+    </li>
+  </ul>
+</aside> -->

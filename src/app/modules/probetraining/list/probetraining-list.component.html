@@ -1,0 +1,82 @@
+<section class="probetraining-main">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="row align-items-center">
+                    <div class="col-md-auto col-auto">
+                        <img class="w-100 img-fluid" src="../../../../assets/images/fcog-logo-text.png" alt="">
+                    </div>
+                </div>
+                <div class="card-main mt-0 mt-md-3">
+                    <div class="card-title text-black fs-20 fw-700">
+                        Anmeldung Probetraining/Warteliste
+                    </div>
+                    <div class="text-red fw-500 mt-2">
+                        Wichtig: Spieler* aus den Gemeinden Oetwil, Geroldwil und Weinigen geniessen bei der Platzvergabe Vorrang.
+                    </div>
+                    <div class="table-main">
+                        <table class="table mt-3">
+                            <thead>
+                              <tr>
+                                <th scope="col">Mannschaft	</th>
+                                <th scope="col">Jg</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Zusatzinfo</th>
+                                <th scope="col"></th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let teamCategory of teamsCategories; index as i">
+                                    <td>{{teamCategory.name}}</td>
+                                    <td class="m-break">{{teamCategory.eligibleBirthYearForPlayer}}</td>
+                                    <!-- <td class="m-break">2015/2016/2017</td> -->
+                                    <td class="text-center">
+                                      <div 
+                                        [ngClass]="teamCategory.acceptMorePlayers ? 'active' : 'deactive'"></div>
+                                    </td>
+                                    <td class="custom-table">
+                                      <span *ngIf="teamCategory.information ">
+                                        {{teamCategory.information}}
+                                      </span>
+                                    </td>
+                                    <td>
+                                      <button [disabled]="!teamCategory.acceptMorePlayers" [routerLink]="'/probetraining/form'"
+                                        class="pull-right mr-2 btn btn-navy btn-raised btn-sm px-2 py-1 mb-0  text-uppercase white font-small-3 box-shadow-1 border-0">Anmeldung</button>
+                                    </td>
+                                  </tr>
+                              <!-- <tr>
+                                <td>H-Junioren</td>
+                                <td>2015/2016/2017	</td>
+                                <td class="">
+                                    <div class="active"></div>
+                                </td>
+                                <td class="custom-table">Fussballschule: Bitte melden Sie Ihr Kind ganz normal bei den G- und F-Junioren an. Sollten Plätze frei werden, melden wir uns bei Ihnen</td>
+                                <td>
+                                    <button class="btn btn-navy" routerLink="/probetraining/form">Anmeldung</button>
+                                </td>
+                              </tr> -->
+                              
+                              <!-- <tr>
+                                <td>H-Junioren</td>
+                                <td>2015/2016/2017	</td>
+                                <td class="">
+                                    <div class="active"></div>
+                                </td>
+                                <td class="custom-table">Fussballschule: Bitte melden Sie Ihr Kind ganz normal bei den G- und F-Junioren an. Sollten Plätze frei werden, melden wir uns bei Ihnen</td>
+                                <td>
+                                    <button class="btn btn-navy" routerLink="/probetraining/form">Anmeldung</button>
+                                </td>
+                              </tr> -->
+                            
+                            </tbody>
+                          </table>
+                    </div>
+                    <div class="text-black fw-500 mt-5">
+                        *Aus Gründen der Lesbarkeit wurde im Text die männliche Form gewählt, nichtsdestoweniger beziehen sich die Angaben auf Angehörige aller Geschlechter.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+  <app-footer></app-footer>

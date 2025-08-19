@@ -1,0 +1,73 @@
+<section>
+    <form [formGroup]="sponserForm">
+        <div class="container">
+            <div   class="tabel-card-main">
+                <div class=" row mt-4">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-3">
+                                <div class="">
+                                    <label class="form-label">Sponsername</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="text" [formControlName]="'sponserName'" name="testEmail" id="testEmail" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+            <div   class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Sponsorentyp
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6 mt-4">
+                       <div class="row">
+                        <div class="col-md-3">
+                            <input   
+                              type="checkbox" [formControlName]="'leibchen'" name="leibchen" 
+                               class="form-check-input" 
+                                aria-describedby="emailHelp">
+                                <label class=" ml-4 form-check-label" >
+                                    Leibchen
+                                </label>
+                        </div>
+                        <div class="col-md-3 ">
+                            <input   
+                              type="checkbox" [formControlName]="'banden'" name="banden" 
+                               class="form-check-input mr-2" 
+                                aria-describedby="emailHelp">
+                                <label class=" ml-4 form-check-label" >
+                                    Banden
+                                </label>
+                        </div>
+                       </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-3">
+                                <div class="">
+                                    <label class="form-label">Branche</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="text" [formControlName]="'branch'" name="testEmail" id="testEmail" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3 mb-3 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="onReactiveFormSubmit(false)" class="btn btn-navy">{{isEdit?'Speichern':'Hinzufügen'}} </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>

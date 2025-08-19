@@ -1,0 +1,106 @@
+<section class="game-schedule-main">
+    <div class="container">
+        <div class="table-card-main">
+            <div class="row">
+                <div class="col-12">
+                    <div class="header-custom text-center">
+                        <a href="#"><img class="training-logo" src="assets/images/fcog.jpg" alt="logo"></a>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <span class="cust-game-schedule">
+                        Training absagen
+                    </span>
+
+                    <h2 class="mt-2">
+                        <b>{{selectedTeam.name}}</b>
+                    </h2>
+                </div>
+                <div class="col-12 ">
+                    <div class="row">
+                        <h2 class="mt-2 col-7 col-md-6">
+                            Kalenderwoche {{weekNum}}
+                        </h2>
+                        <div class="col-5 col-md-6">
+                            <!-- <div class="">
+                                <button type="button" class="btn btn-navy">
+                                    Senden</button>
+
+                            </div> -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <ng-container>
+            <ng-container *ngIf="selectedTeam.trainings.length">
+                <ng-container *ngFor="let training of selectedTeam.trainings">
+                    <div class="table-card-main" *ngIf="training.day>=currentDate.getDay()">
+                        <div class="row">
+
+                            <div class="col-12">
+                                <div class="row">
+                                    <h2 class="col-6 col-md-6">
+                                        {{days[training.day]}}, {{checkDate(training.day)|date:'dd.MM.yyyy'}}
+                                    </h2>
+                                    <div class="col-6 col-md-6">
+                                        <div class="">
+                                            <button *ngIf="checkAbsent(training._id)==false"
+                                                (click)="changeAbsent(training,training._id,true)" type="button"
+                                                class="btn btn-navy">
+                                                Training absagen
+                                            </button>
+                                            <button *ngIf="checkAbsent(training._id)==true" type="button"
+                                                class="btn btn-navy">
+                                                Training abgesagt
+                                            </button>
+                                        </div>
+                                        <div>
+                                            <h2 class="mt-3">Grund</h2>
+                                            <select (change)="updatedropdwn($event, 'gameCancelReason',training)"
+                                                value="{{checkDropdown(training?._id,'gameCancelReason',training)}}"
+                                                name="statusFilter" id="statusFilter" class="form-control">
+                                                <option value=""> </option>
+                                                <option value="Schlechtes Wetter">Schlechtes Wetter</option>
+                                                <option value="Zuwenige Spieler"> Zuwenige Spieler</option>
+                                                <option value="Trainer krank">Trainer krank</option>
+                                                <option value="Platz unbespielbar"> Platz unbespielbar</option>
+                                                <option value="Ferien">Ferien</option>
+                                                <option value="Feiertag">Feiertag</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <h2>Mitteilung</h2>
+                                <input class="form-control" value="{{checkNotice(training?._id)}}"
+                                    (change)="changeNotice(training,notice.value)" type="text" #notice
+                                    autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+
+                </ng-container>
+            </ng-container>
+        </ng-container>
+        <div class="cust-row row mt-3 justify-content-end">
+            <div class="col-md-auto col-auto ">
+                <div class="">
+                    <button type="button" class="btn btn-navy" (click)="onReactiveFormSubmit()">
+                        Senden</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <p class="text-center footercopy"
+        style="Margin:0;Margin-bottom:10px;color:#777!important;font-family:Helvetica,Arial,sans-serif;font-size:15px;font-weight:400;line-height:19px;margin:0;margin-bottom:10px;padding:20px 0;text-align:center">
+        ©
+        {{currentDate |date:'yyyy'}} FC Oetwil-Geroldswil, Alle
+        Rechte
+        vorbehalten. Powered by OGMaster</p>
+
+</section>

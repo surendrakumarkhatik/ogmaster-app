@@ -1,0 +1,231 @@
+<section class="add-teamsform">
+    <form action="" [formGroup]="benutzerForm">
+        <div class="container">
+            <div class="">
+                <div class="fs-18 fw-600 mt-3">
+                </div>
+                <div class="row justify-content-end">
+                   <div class="col-md-auto">
+                        <button routerLink="/benutzer"  class="btn btn-navy"> <span></span> Zurück</button>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="tabel-card-main table-card-sub">
+                        <div class="fs-18 fw-600 mt-3">
+                            Bemerkungen
+                        </div>
+                        <div class="row align-items-end mt-4">
+    
+                            <div class="col-md-12">
+                                <div class="">
+                                    <input [formControlName]="'remarks'" type="text" class="form-control" id="remarks" aria-describedby="emailHelp" name="remarks">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Persönlich
+                </div>
+                <div class="row">
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Geschlecht *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group width-100 dropdown-toggle  ">
+                                    <select [formControlName]="'gender'" class="form-control " name="gender" id="gender" >
+                                        <option value=""></option>
+                                        <option value="Männlich">Männlich</option>
+                                        <option value="Weiblich">Weiblich</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 "></div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Vorname *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'firstname'"  type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Nachname *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'lastname'" type="text" class="form-control" id="lastname" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Geburtstag *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input  class="form-control" [formControlName]="'birthday'" matInput [matDatepicker]="zahlungsfristDatePicker"
+                                        name="'birthday'">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="zahlungsfristDatePicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #zahlungsfristDatePicker></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Nationalität *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'nationality'" type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Kontakt Korrespondenz
+                </div>
+                <div class="row">
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Mobile (Haupt) *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'mobile'" type="text" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 ">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label for="name" class="form-label">Email (Haupt) *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'email'" type="email" class="form-control" id="name" aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 ">
+                    Rollen
+                </div>
+                <!-- <div class="col-md-6 ">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="name" class="form-label">Rolle *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="form-group width-100 dropdown-toggle  ">
+                                <select [formControlName]="'role'" class="form-control " name="gender" id="gender" >
+                                    <option value=""></option>
+                                    <option value="admin">Admin</option>
+                                    <option value="manager">Manager</option>
+                                    <option value="restaurant">Restaurant</option>
+                                    <option value="finanzen">Finanzen</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="col-md-12 row mt-4 ">
+
+                    <div class="col-md-auto">
+                        <input  [checked]="checkrole('admin')" (click)="changeCheckbox($event, 'admin')" 
+                          type="checkbox" value="admin" class="form-check-input ml-2 mr-2" 
+                            aria-describedby="emailHelp">
+                            <label class=" mr-2 form-check-label" >
+                                Admin
+                            </label>
+                    </div>
+                    <div class="col-md-auto">
+                        <input  [checked]="checkrole('manager')" (click)="changeCheckbox($event, 'manager')" 
+                          type="checkbox" value="manager" class="form-check-input ml-2 mr-2" 
+                            aria-describedby="emailHelp">
+                            <label class=" mr-2 form-check-label" >
+                                Manager
+                            </label>
+                    </div>
+                    <div class="col-md-auto">
+                        <input  [checked]="checkrole('restaurant')" (click)="changeCheckbox($event, 'restaurant')" 
+                          type="checkbox" value="restaurant" class="form-check-input ml-2 mr-2" 
+                            aria-describedby="emailHelp">
+                            <label class=" mr-2 form-check-label" >
+                                Restaurant
+                            </label>
+                    </div>
+                    <div class="col-md-auto">
+                        <input  [checked]="checkrole('finanzen')" (click)="changeCheckbox($event, 'finanzen')" 
+                          type="checkbox" value="finanzen" class="form-check-input ml-2 mr-2" 
+                            aria-describedby="emailHelp">
+                            <label class=" mr-2 form-check-label" >
+                                Finanzen
+                            </label>
+                    </div>
+                    <div class="col-md-auto">
+                        <input  [checked]="checkrole('logistik')" (click)="changeCheckbox($event, 'logistik')" 
+                          type="checkbox" value="logistik" class="form-check-input ml-2 mr-2" 
+                            aria-describedby="emailHelp">
+                            <label class=" mr-2 form-check-label" >
+                                Logistik
+                            </label>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row mt-3 mb-3 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="onReactiveFormSubmit(false)" class="btn btn-navy">{{isEdit?'Speichern':'Hinzufügen'}}   </button>
+                </div>
+            </div>
+        </div>
+
+    </form>
+
+</section>

@@ -1,0 +1,63 @@
+@import '../../../../assets/style/color.scss';
+
+
+body{
+    background-color: #cacaca;
+}
+.kader-main{
+    padding: 30px 20px;
+}
+.kader-main{
+    .table{
+        width: 1920px;
+        overflow-y: auto;
+    }
+    .tabel-card-main{
+        width: 100;
+    }
+}
+.mr-2{
+    margin-right: 5px;
+}
+.btn-align{
+    margin-right: 20px;
+}
+.min-w-112{
+    min-width: 112px !important;
+}
+.max-w-112{
+    max-width:  130px !important;
+}
+.float-right{
+    float: right;
+}
+.min-247{
+    min-width: 248px;
+}
+.max-247{
+    max-width: 248px;
+}
+.tabel-card-main .form-control2{
+    height:40px !important; 
+    width: 98%;
+    font-size: 15px !important;
+    border-radius: 0;
+    padding: 0 10px;
+}
+
+
+.mr-45{
+    margin-right: 38px ;
+}
+.w-220{
+    width: 220px !important;
+}
+.w-380{
+    width: 375px !important;
+}
+.w-130{
+    width: 130px !important;
+}
+.no-cursor{
+cursor: default !important;
+}

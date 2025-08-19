@@ -1,0 +1,1061 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+
+<section class="warteliste-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+
+        </div>
+        <div class="col-md-auto">
+            <!-- <button type="button" (click)="getTeams()" class="btn btn-navy min-w-112  "> <span><i
+                        class="bi bi-person-add mr-2"></i></span>TrainingsDateb importieren</button> -->
+
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row justify-content-center align-items-end">
+            <div class="col-md-auto ">
+                <span class="cust-wardobe-heading"> Trainingsplan
+                    </span>
+                <div class="row justify-content-between align-items-center">
+                    <div class="col-md-auto">
+                        <h2>Wochen-Nr. {{weekNum}} <span class="mr-2">({{firstDay | date : 'dd.MM.'}}- {{lastDay | date
+                                :
+                                'dd.MM.yyyy'}})</span>
+
+
+
+                        </h2>
+                    </div>
+                    <div class="col-md-auto">
+                        <div class="input-group col-md-12 mt-70 mb-30">
+                            <h2 class="col-md-12 ">Heute und zukünftige </h2>
+                            <input class="form-control " (dateInput)="filterDate($event)" [min]="todaysDate"
+                                [matDatepicker]="datepicker2" name="startDate">
+                            <mat-datepicker-toggle matSuffix [for]="datepicker2"></mat-datepicker-toggle>
+                            <mat-datepicker #datepicker2></mat-datepicker>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-auto">
+                        <button type="button" (click)="goBack()" class="btn btn-navy mr-2  "> Zurück</button>
+                        <button type="button" (click)="goForward()" class="btn btn-navy  mr-88 "> Vorwärts</button>
+                        <button type="button" (click)="onReactiveFormSubmit()" class="btn btn-navy  mr-70 ">
+                            Speichern</button>
+                    </div>
+
+                </div>
+
+
+
+                <div class="row align-items-center mt-20">
+                    <div class="col-md-12">
+                        <form [formGroup]="trainingsPlanForm">
+                            <table class="w-100">
+                                <th class="wd-150">
+                                    Wochentag
+                                </th>
+                                <th class="wd-150">
+                                    Datum
+                                </th>
+                                <th class="wd-150">
+                                    Mannschaft
+                                </th>
+
+                                <th class="wd-150 pr-15">
+                                    Zeit Von
+                                </th>
+                                <th class="wd-150 pr-15">
+                                    Zeit Bis
+                                </th>
+                                <th class="pr-15 wd-150">
+                                    Garderobe
+                                </th>
+
+                                <th class="wd-150 pr-15">
+                                    Platz
+                                </th>
+
+                                <th class="wd-150">
+                                    Kein Training
+                                </th>
+                                <th class="wd-150">
+                                    Bemerkungen
+                                </th>
+
+                                <tbody [formArrayName]="'customTrainings'"
+                                    *ngFor="let trainings of trainingsPlanForm.get('customTrainings')['controls']; let scheduleIndex = index;">
+
+                                    <tr [formGroupName]="scheduleIndex">
+                                        <td>
+                                            <select (change)="updateDate($event, scheduleIndex)" class="form-control" aria-label="day" [formControlName]="'day'">
+                                                <option value="1">Montag</option>
+                                                <option value="2">Dienstag</option>
+                                                <option value="3">Mittwoch</option>
+                                                <option value="4">Donnerstag</option>
+                                                <option value="5">Freitag</option>
+                                                <option value="6">Samstag</option>
+                                                <option value="7">Sonntag</option>
+                                            </select>
+                                        </td>
+                                        <td>
+                                            <div class="input-group">
+                                                <input class="form-control" [matDatepicker]="datepicker"
+                                                (dateInput)="onDateChange($event,scheduleIndex)"
+                                                    [formControlName]="'date'" name="startDate" [min]="firstDay"
+                                                    [max]="lastDay">
+                                                <mat-datepicker-toggle matSuffix
+                                                    [for]="datepicker"></mat-datepicker-toggle>
+                                                <mat-datepicker #datepicker></mat-datepicker>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <select value="" aria-label="" class="form-control"
+                                                [formControlName]="'teamName'">
+                                                <option value=""> </option>
+                                                <option value="{{team.name}}" *ngFor="let team of teamsList">
+                                                    {{team.name}}
+                                                </option>
+                                            </select>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input #inputHourFrom
+                                                        (keyup)="onInputTimeChange2(inputHourFrom.value,scheduleIndex,'fromHours',0,23)"
+                                                        [formControlName]="'fromHours'"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                        (keyup)="onInputTimeChange2(inputMinutesFrom.value,scheduleIndex,'fromMinutes',0,59)"
+                                                        [formControlName]="'fromMinutes'"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input #inputHourTo
+                                                        (keyup)="onInputTimeChange2(inputHourTo.value,scheduleIndex,'toHours',0,23)" [formControlName]="'toHours'"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesTo
+                                                        (keyup)="onInputTimeChange2(inputMinutesTo.value,scheduleIndex,'toMinutes',0,59)" [formControlName]="'toMinutes'"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select aria-label="" class="form-control"
+                                                    [formControlName]="'wardrobe'">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select class="form-control " [formControlName]="'space'">
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15"><input type="checkbox" name="kein" id="kein"
+                                                [formControlName]="'isChecked'">
+                                        </td>
+                                        <td class="wd-150">
+                                            <input class="form-control" type="text" [formControlName]="'remark'"
+                                                #remarks autocomplete="off">
+                                        </td>
+                                    </tr>
+                                    <div class="row mt-2 justify-content-start">
+                                        <div class="col-md-auto">
+                                            <button (click)="removeSchedule(scheduleIndex)" class="btn btn-navy">
+                                                Entfernen
+                                            </button>
+                                        </div>
+                                    </div>
+                                </tbody>
+
+
+
+                                <tbody>
+                                    <tr>
+                                        <td colspan="8">
+
+                                        </td>
+                                        <td>
+                                            <div class="row mt-5 mr-44 justify-content-end">
+                                                <div class="col-md-auto">
+                                                    <button (click)="addSchedule()" class="btn btn-navy">
+                                                        Hinzufügen
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <div class="mt-5"></div>
+                                <tbody *ngFor="let mont of wardobeAndSpace.Montag ">
+                                    <tr *ngIf="checkDay(mont.day) ">
+                                        <td class="wd-150">{{mont.day}}</td>
+                                        <td class="wd-150">{{checkDate(mont.day)|date:'dd.MM.yyyy'}}</td>
+                                        <td class="wd-150">{{mont.teamName}}
+
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'fromHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'fromHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'fromMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'fromMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'toHours',mont)}}"
+                                                            #inputtoHourFrom
+                                                            (keyup)="onInputTimeChange(inputtoHourFrom.value,'toHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputtoMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'toMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputtoMinutesFrom.value,'toMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'wardrobe',mont)}}"
+                                                    aria-label="" class="form-control "
+                                                    (change)="updatedropdwn($event, 'wardrobe',mont)">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'space',mont)}}"
+                                                    (change)="updatedropdwn($event, 'space',mont)" class="form-control "
+                                                    required>
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15"><input [checked]="checkKein2(mont._id)"
+                                                (change)="checkKein(mont,$event)" type="checkbox" name="kein" id="kein">
+                                        </td>
+                                        <td class="wd-150">
+                                            <input class="form-control" type="text" #remarks autocomplete="off"
+                                                (change)="onInputChange(mont,remarks.value)"
+                                                value="{{checkRemark(mont._id)}}">
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody *ngFor="let mont of wardobeAndSpace.Dienstag ">
+                                    <tr *ngIf="checkDay(mont.day) ">
+                                        <td class="wd-150">{{mont.day}}</td>
+                                        <td class="wd-150">{{checkDate(mont.day)|date:'dd.MM.yyyy'}}</td>
+                                        <td class="wd-150">{{mont.teamName}}
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'fromHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'fromHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'fromMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'fromMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'toHours',mont)}}"
+                                                            #inputtoHourFrom
+                                                            (keyup)="onInputTimeChange(inputtoHourFrom.value,'toHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputtoMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'toMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputtoMinutesFrom.value,'toMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'wardrobe',mont)}}"
+                                                    aria-label="" class="form-control "
+                                                    (change)="updatedropdwn($event, 'wardrobe',mont)">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'space',mont)}}"
+                                                    (change)="updatedropdwn($event, 'space',mont)" class="form-control "
+                                                    required>
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15"><input [checked]="checkKein2(mont._id)"
+                                                (change)="checkKein(mont,$event)" type="checkbox" name="kein" id="kein">
+                                        </td>
+                                        <td class="w-150">
+                                            <input class="form-control" type="text" #remarks autocomplete="off"
+                                                (change)="onInputChange(mont,remarks.value)"
+                                                value="{{checkRemark(mont._id)}}">
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody *ngFor="let mont of wardobeAndSpace.Mittwoch ">
+                                    <tr *ngIf="checkDay(mont.day) ">
+                                        <td class="wd-150">{{mont.day}}</td>
+                                        <td class="wd-150">{{checkDate(mont.day)|date:'dd.MM.yyyy'}}</td>
+                                        <td class="wd-150">{{mont.teamName}}
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'fromHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'fromHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'fromMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'fromMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'toHours',mont)}}"
+                                                            #inputtoHourFrom
+                                                            (keyup)="onInputTimeChange(inputtoHourFrom.value,'toHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputtoMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'toMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputtoMinutesFrom.value,'toMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'wardrobe',mont)}}"
+                                                    aria-label="" class="form-control "
+                                                    (change)="updatedropdwn($event, 'wardrobe',mont)">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'space',mont)}}"
+                                                    (change)="updatedropdwn($event, 'space',mont)" class="form-control "
+                                                    required>
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15"><input [checked]="checkKein2(mont._id)"
+                                                (change)="checkKein(mont,$event)" type="checkbox" name="kein" id="kein">
+                                        </td>
+                                        <td class="w-150">
+                                            <input class="form-control" type="text" #remarks autocomplete="off"
+                                                (change)="onInputChange(mont,remarks.value)"
+                                                value="{{checkRemark(mont._id)}}">
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody *ngFor="let mont of wardobeAndSpace.Donnerstag ">
+                                    <tr *ngIf="checkDay(mont.day) ">
+                                        <td class="wd-150">{{mont.day}}</td>
+                                        <td class="wd-150">{{checkDate(mont.day)|date:'dd.MM.yyyy'}}</td>
+                                        <td class="wd-150">{{mont.teamName}}
+                                        <td>
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'fromHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'fromHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'fromMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'fromMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'toHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'toHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'toMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'toMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'wardrobe',mont)}}"
+                                                    aria-label="" class="form-control "
+                                                    (change)="updatedropdwn($event, 'wardrobe',mont)">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'space',mont)}}"
+                                                    (change)="updatedropdwn($event, 'space',mont)" class="form-control "
+                                                    required>
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td><input [checked]="checkKein2(mont._id)" (change)="checkKein(mont,$event)"
+                                                type="checkbox" name="kein" id="kein"></td>
+                                        <td>
+                                            <input class="form-control" type="text" #remarks autocomplete="off"
+                                                (change)="onInputChange(mont,remarks.value)"
+                                                value="{{checkRemark(mont._id)}}">
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody *ngFor="let mont of wardobeAndSpace.Freitag ">
+                                    <tr *ngIf="checkDay(mont.day) ">
+                                        <td class="wd-150">{{mont.day}}</td>
+                                        <td class="wd-150">{{checkDate(mont.day)|date:'dd.MM.yyyy'}}</td>
+                                        <td class="wd-150">{{mont.teamName}}
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'fromHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'fromHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'fromMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'fromMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'toHours',mont)}}"
+                                                            #inputtoHourFrom
+                                                            (keyup)="onInputTimeChange(inputtoHourFrom.value,'toHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputtoMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'toMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputtoMinutesFrom.value,'toMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'wardrobe',mont)}}"
+                                                    aria-label="" class="form-control "
+                                                    (change)="updatedropdwn($event, 'wardrobe',mont)">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'space',mont)}}"
+                                                    (change)="updatedropdwn($event, 'space',mont)" class="form-control "
+                                                    required>
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15"><input [checked]="checkKein2(mont._id)"
+                                                (change)="checkKein(mont,$event)" type="checkbox" name="kein" id="kein">
+                                        </td>
+                                        <td class="w-150">
+                                            <input class="form-control" type="text" #remarks autocomplete="off"
+                                                (change)="onInputChange(mont,remarks.value)"
+                                                value="{{checkRemark(mont._id)}}">
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody *ngFor="let mont of wardobeAndSpace.Samstag ">
+                                    <tr *ngIf="checkDay(mont.day) ">
+                                        <td class="wd-150">{{mont.day}}</td>
+                                        <td class="wd-150">{{checkDate(mont.day)|date:'dd.MM.yyyy'}}</td>
+                                        <td class="wd-150">{{mont.teamName}}
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'fromHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'fromHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'fromMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'fromMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'toHours',mont)}}"
+                                                            #inputtoHourFrom
+                                                            (keyup)="onInputTimeChange(inputtoHourFrom.value,'toHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputtoMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'toMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputtoMinutesFrom.value,'toMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'wardrobe',mont)}}"
+                                                    aria-label="" class="form-control "
+                                                    (change)="updatedropdwn($event, 'wardrobe',mont)">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15">
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'space',mont)}}"
+                                                    (change)="updatedropdwn($event, 'space',mont)" class="form-control "
+                                                    required>
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td class="wd-150 pr-15"><input [checked]="checkKein2(mont._id)"
+                                                (change)="checkKein(mont,$event)" type="checkbox" name="kein" id="kein">
+                                        </td>
+                                        <td class="w-150">
+                                            <input class="form-control" type="text" #remarks autocomplete="off"
+                                                (change)="onInputChange(mont,remarks.value)"
+                                                value="{{checkRemark(mont._id)}}">
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                                <tbody *ngFor="let mont of wardobeAndSpace.Sonntag ">
+                                    <tr *ngIf="checkDay(mont.day) ">
+                                        <td class="wd-150">{{mont.day}}</td>
+                                        <td class="wd-150">{{checkDate(mont.day)|date:'dd.MM.yyyy'}}</td>
+                                        <td class="wd-150">{{mont.teamName}}
+                                        <td>
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'fromHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'fromHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'fromMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'fromMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class=" cust-date-input">
+                                                <div class="row align-items-end justify-content-center">
+                                                    <div class="col-5 p-05">
+                                                        <input value="{{checkDropdown(mont._id,'toHours',mont)}}"
+                                                            #inputHourFrom
+                                                            (keyup)="onInputTimeChange(inputHourFrom.value,'toHours',0,23,mont)"
+                                                            type="number" [min]="00" [max]="23" class="form-control"
+                                                            placeholder="HH">
+                                                    </div>
+                                                    <div class="col-auto p-05">
+                                                        :
+                                                    </div>
+                                                    <div class="col-5 p-05">
+                                                        <input #inputMinutesFrom
+                                                            value="{{checkDropdown(mont._id,'toMinutes',mont)}}"
+                                                            (keyup)="onInputTimeChange(inputMinutesFrom.value,'toMinutes',0,59, mont)"
+                                                            type="number" [min]="00" [max]="59" class="form-control"
+                                                            placeholder="MM">
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'wardrobe',mont)}}"
+                                                    aria-label="" class="form-control "
+                                                    (change)="updatedropdwn($event, 'wardrobe',mont)">
+                                                    <option value=""></option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4">4</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5">5</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6">6</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="form-group dropdown-toggle  ">
+                                                <select value="{{checkDropdown(mont?._id,'space',mont)}}"
+                                                    (change)="updatedropdwn($event, 'space',mont)" class="form-control "
+                                                    required>
+                                                    <option value="S">S</option>
+                                                    <option value="1">1</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2">2</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3">3</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="3A1">3A1</option>
+                                                    <option value="3A2">3A2</option>
+                                                    <option value="3B1">3B1</option>
+                                                    <option value="3B2">3B2</option>
+
+                                                </select>
+                                            </div>
+                                        </td>
+                                        <td><input [checked]="checkKein2(mont._id)" (change)="checkKein(mont,$event)"
+                                                type="checkbox" name="kein" id="kein"></td>
+                                        <td>
+                                            <input class="form-control" type="text" #remarks autocomplete="off"
+                                                (change)="onInputChange(mont,remarks.value)"
+                                                value="{{checkRemark(mont._id)}}">
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

@@ -1,0 +1,52 @@
+/** ----------------------------------------------------------------
+Footer component
+*/
+@import '../../../../assets/style/color.scss';
+@import '../../../../assets/style/fonts.scss';
+
+$footer-Top: 1px solid #cddfff;
+$footer-text-color: #012970;
+
+.footer {
+  background-color: #004080;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  bottom: 0;
+  width: 100%;
+}
+
+.footer-copyright {
+  background-color: #004080;
+  font-size: 12px;
+}
+
+.copyright {
+  text-align: center;
+  color: $footer-text-color;
+}
+
+.footer-logo {
+  color: #fff !important;
+}
+
+.koster-logo {
+  width: 150px;
+}
+
+ol,
+ul {
+  padding: 10px 0 !important;
+  margin-bottom: 0;
+  color: #fff !important;
+}
+
+@media only screen and (max-width: 767px) {
+  .d-sm-none {
+    display: none !important;
+  }
+
+  .footer-copyright {
+   margin-bottom: 15px;
+  }
+}

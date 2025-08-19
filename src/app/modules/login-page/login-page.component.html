@@ -1,0 +1,50 @@
+<section class="main-login">
+  <div class="login-left-view">
+    <div class="sectitle fs-45 text-white ">
+      <span class="fw-700">OG</span><span>Master</span>
+    </div>
+    <img class="w-100 login-graphic " src="../../../assets/images/logo-main-white.png" alt="">
+    <div class="login-btm-text">
+      <div class="btm-img">
+        <img class="  graphics2" src="../../../assets/images/koster-ag-logo.png" alt="">
+      </div>
+      <div class="btm-text">
+        FC Oetwil-Geroldswil
+      </div>
+    </div>
+
+  </div>
+  <div class="login-right-view">
+    <div class="row w-100 h-100 justify-content-center align-items-center">
+      <div class="col-md-4">
+        <div class="login-form">
+          <div class="fs-15 fw-600 mb-5 text-center">
+            Anmeldung
+          </div>
+          <form [formGroup]="loginForm">
+            <div class="mb-3">
+              <label for="exampleInputEmail1" class="form-label">Email Adresse</label>
+              <input type="text" name="email" formControlName="email" class="form-control" id="email"
+                required>
+              <div *ngIf="loginForm.get('email')?.hasError('required')" class="invalid-feedback">Username email is
+                required</div>
+            </div>
+            <div class="mb-3">
+              <label for="exampleInputPassword1" class="form-label">Passwort</label>
+              <input type="password" name="password" formControlName="password" class="form-control"
+                id="exampleInputPassword1" required>
+              <div *ngIf="loginForm.get('password')?.hasError('required')" class="invalid-feedback">Password is required
+              </div>
+            </div>
+            <div class="row justify-content-end">
+              <div class="col-auto">
+                <!-- login button  -->
+                <button class="btn login-btn  mt-2" (click)="onReactiveFormSubmit()">Anmelden</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

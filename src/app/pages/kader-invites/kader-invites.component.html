@@ -1,0 +1,30 @@
+<section class="section pt-2 contracts-form pb-5">
+    <div class="container">
+        <div class="card p-3">
+            <div class="card-body text-center" *ngIf="kader && !kader?.history?.Kaderbildung.isLinkOpen">
+                <div class="pb-0 mb-0 d-inline-block">
+                    <div class="header-custom text-center">
+                        <a href="#"><img src="assets/images/fcog.jpg" height="100" alt="logo"></a>
+                    </div><br>
+                    <span class="pull-left">{{gender}} {{kader.fname}}</span><br>
+                    Vielen Dank für deine Rückmeldung! <br> <br>
+
+
+                    FC Oetwil-Geroldswil
+                </div>
+            </div>
+            <div class="card-body text-center" *ngIf="kader && kader?.history?.Kaderbildung.isLinkOpen">
+                <div class="pb-0 mb-0 d-inline-block">
+                    <div class="header-custom text-center">
+                        <a href="#"><img src="assets/images/fcog.jpg" height="100" alt="logo"></a>
+                    </div><br>
+                    <span class="pull-left">{{gender}} {{kader.fname}}</span><br>
+                    Du hast deine Rückmeldung bereits am {{kader?.history?.Kaderbildung.kaderLinkOpenDate|date: 'dd.MM.yyyy'}} 
+                     and {{kader?.history?.Kaderbildung.kaderLinkOpenDate|date: 'HH:mm'}} Uhr abgegeben. <br>
+                    Wende dich bitte mit deinem Anliegen an deinen Trainer. <br> <br>
+                    FC Oetwil-Geroldswil
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

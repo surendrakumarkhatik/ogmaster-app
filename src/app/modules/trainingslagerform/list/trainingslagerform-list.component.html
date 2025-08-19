@@ -1,0 +1,450 @@
+<section class="header-main">
+  <div class="container">
+    <div class="row ">
+      <div class="col-md-10">
+        <div class="row align-items-end ">
+          <div class="col-md-auto col-auto">
+            <img class="w-100 img-fluid" src="../../../../assets/images/fcog-logo-text.png" alt="">
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+<section class="trainslager-form">
+  <form [formGroup]="invitationForm">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12">
+          <div class="tabel-card-main">
+            <div class="fs-18 fw-600 mt-3">FC Oetwil-Geroldswil {{title}}</div>
+            <div class="fs-16 fw-500 mt-3">Kontaktangaben</div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row align-items-end">
+                  <div class="col-md-4">
+                    <div class="">
+                      <label class="form-label mt-4 mt-md-0">Vorname(n) wie im Pass *</label>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="">
+                      <input type="text" [formControlName]="'fname'" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="row align-items-end">
+                  <div class="col-md-4">
+                    <div class="">
+                      <label class="form-label">Nachname(n) wie im Pass *</label>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="">
+                      <input type="text" [formControlName]="'lastname'" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="row align-items-end">
+                  <div class="col-md-4">
+                    <div class="">
+                      <label class="form-label">Geburtstag *</label>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="input-group">
+                      <input class="form-control" [formControlName]="'birthday'" matInput
+                        [matDatepicker]="dobDatePicker" name="'dob'">
+                      <mat-datepicker-toggle matSuffix [for]="dobDatePicker"></mat-datepicker-toggle>
+                      <mat-datepicker #dobDatePicker></mat-datepicker>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="row align-items-end">
+                  <div class="col-md-4">
+                    <div class="">
+                      <label class="form-label">Mannschaft *</label>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="">
+                      <input type="text" [formControlName]="'team'" readonly class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="row align-items-end">
+                  <div class="col-md-4">
+                    <div class="">
+                      <label class="form-label">Mobile Nr. *</label>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="">
+                      <input type="text" [formControlName]="'mobile'" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="row align-items-end">
+                  <div class="col-md-4">
+                    <div class="">
+                      <label class="form-label">Notfallkontakt(Tel.) *</label>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="">
+                      <input type="text" [formControlName]="'mobile2'" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+          <div class="tabel-card-main">
+            <div class="fs-16 fw-500 ">Hinweise und Essenseinschränkungen</div>
+            <div class="row">
+              <div class="col-md-6">
+                <div class="row align-items-end">
+                  <!-- <div class="col-md-4">
+                    <div class="">
+                      <label class="form-label"> Ich esse Schweinefleich </label>
+                    </div>
+                  </div>
+                  <div class="col-md-8">
+                    <div class="">
+                      <select [formControlName]="'isEatPork'" class="form-control " >
+                        <option value="Ja">Ja</option>
+                        <option value="Nein">Nein</option>
+                      </select>
+                    </div>
+                  </div> -->
+                </div>
+              </div>
+              <div class="col-md-12">
+                <div class="row align-items-end">
+                  <div class="col-md-3">
+                    <div class="">
+                      <label class="form-label">Hinweise, Allergien, Medikamente, etc. *</label>
+                    </div>
+                  </div>
+                  <div class="col-md-9">
+                    <div class="">
+                      <input type="text" [formControlName]="'notes'" class="form-control">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabel-card-main">
+            <div class="fs-16 fw-500 mb-3 ">Angaben</div>
+            <div class="row ">
+              <div class="col-md-6">
+                <div class="row">
+                  <div class="col-md-12">
+                    <!-- <div class="row">
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Dauer: </p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[0]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Abflug:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <div class="row">
+                          <div class="col-md-6">
+                            <p class="form-label mb-4">{{masterdata.instructions?.[1]?.content}}, Zürich
+                              {{masterdata.emailTextForCity}}</p>
+                          </div>
+                          <div class="col-md-auto">
+                            <p class="form-label mb-4">Flugnummer: {{masterdata.departureFlightNumber}}</p>
+                          </div>
+                        </div>
+
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Rückflug:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <div class="row">
+                          <div class="col-md-6">
+                            <p class="form-label mb-4">{{masterdata.instructions?.[2]?.content}}, Alicante</p>
+                          </div>
+                          <div class="col-md-auto">
+                            <p class="form-label mb-4">Flugnummer: {{masterdata.arrivalFlightNumber}} </p>
+                          </div>
+                        </div>
+
+
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4 ">Reisekleidung:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[3]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Besammlung:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[4]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Treffpunkt:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[5]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Wo:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[6]?.content}}
+                          ({{masterdata.emailTextForCity}}) </p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Hotel:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[7]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Link Hotel:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <a class="form-label mb-4" href="{{masterdata.instructions?.[8]?.content}}"
+                          target="_blank">{{masterdata.instructions?.[8]?.content}}</a>
+
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Verpflegung:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[9]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Getränke:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[10]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Infrastruktur Hotel:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">Gratis Wlan<br>
+                          {{masterdata.instructions?.[11]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Distanz zur Sportanlage:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[12]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Infrastruktur Sportanlage:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">{{masterdata.instructions?.[13]?.content}}</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Sportutensilien:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">Komplettes Trainingsset <br>
+                          Schienbeinschoner <br>
+                          Nockenschuhe</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4 ">Trainingszeiten:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">Pro Tag 2 Trainingseinheiten <br>
+                          Wasser zu den Trainingseinheiten</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Schäden:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4">Der Verursacher haftet vollumfänglich für alle Schäden. Der Verein
+                          lehnt jede Haftung ab.</p>
+                      </div>
+                    </div> -->
+                    <div class="w-100 row " *ngFor="let instrut of masterdata.instructions">
+                      <div class="col-md-4 col-4">
+                        <p class="form-label ">{{instrut.label}}:</p>
+                      </div>
+                      <div class="col-md-8 col-8" [ngSwitch]="instrut.label">
+                        <p class="form-label " *ngSwitchDefault>{{instrut.content}}</p>
+                        <p class="form-label " *ngSwitchCase="'Wo'">{{instrut.content}}</p>
+                        <p class="form-label " *ngSwitchCase="'Link Hotel'"><a
+                            href="{{instrut.content}}">{{instrut.content}}</a> </p>
+                        <div class="row" *ngSwitchCase="'Abflug'">
+                          <div class="col-md-6">
+                            <p class="form-label ">{{instrut.content}}, Zürich {{masterdata.emailTextForCity}}</p>
+                          </div>
+                          <div class="col-md-auto">
+                            <p class="form-label">Flugnummer: {{masterdata.departureFlightNumber}} <br><br><br></p>
+                          </div>
+                        </div>
+                        <div class="row col-md-12" *ngSwitchCase="'Rückflug'">
+                          <div class="col-md-6 col-6">
+                            <p class="form-label ">{{instrut.content}}, Alicante</p>
+                          </div>
+                          <div class="col-md-auto col-auto">
+                            <p class="form-label ">Flugnummer: {{masterdata.arrivalFlightNumber}} <br><br></p>
+                          </div>
+                        </div>
+                        <p class="form-label " *ngSwitchCase="'Infrastruktur Hotel'">{{instrut.content}} </p>
+
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Optionale Annullationsversicherung</p>
+                      </div>
+                      <div class="col-md-3 col-3">
+                        <p class="form-label mb-4 ">CHF 50.00</p>
+                      </div>
+                      <div class="col-md-5 col-3">
+                        <select (change)="checkInsurance()" [formControlName]="'cancellationInsurance'"
+                          class="form-control " required>
+                          <option value="Ja">Ja</option>
+                          <option value="Nein">Nein</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Preis:</p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4 fw-700">CHF {{CHF}}.00</p>
+                      </div>
+                      <div class="col-md-4 col-4">
+                        <p class="form-label mb-4">Anmeldefrist:
+                        </p>
+                      </div>
+                      <div class="col-md-8 col-8">
+                        <p class="form-label mb-4 fw-700 text-red">{{registrationdeadline}}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="col-md-6">
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <p class="form-label mb-4"></p>
+                      </div>
+                      <div class="col-md-8">
+                        <p class="form-label mb-4"></p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="tabel-card-main">
+            <div class="fs-16 fw-500 mb-3">Bedingungen</div>
+            <div class="row ">
+
+              <div class="col-md-8">
+                <div class="mb-5">
+                  <div class="d-flex-col">
+                    <div class="form-check mb-3 ">
+                      <input class="form-check-input" [formControlName]="'chargeType'" type="radio"
+                        value="Complete Payment" name="chargeType" id="flexRadioDefault1">
+                      <label class="form-check-label" for="flexRadioDefault1">
+                        Ich werde den Betrag von CHF {{CHF}}.00 bis zum {{paymentstart}} bezahlen.
+                      </label>
+                    </div>
+                    <div class="form-check ">
+                      <input class="form-check-input" [formControlName]="'chargeType'" type="radio"
+                        value="Partial Payment" name="chargeType" id="flexRadioDefault2" checked>
+                      <label class="form-check-label" for="flexRadioDefault2">
+                        Ich zahle den Betrag in 2 Raten: CHF {{CHF2}}.00 per {{paymentstart}} und CHF {{CHF3}}.00 per
+                        {{paymentdeadline}}.
+                      </label>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-12 ">
+                      <div class="form-check mt-3">
+                        <input class="form-check-input" [formControlName]="'terms'" type="checkbox" value="" id="terms">
+                        <label class="form-check-label" for="flexCheckDefault">
+                          Ich werde sorgfältig prüfen, dass ich alle wichtigen
+                          Dokumente dabei haben werde (Pass, ID, Niederlassung, Krankenkassenkarte).
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <div class="tabel-card-main">
+            <div class="fs-16 fw-500  mb-3">Unterschrift</div>
+            <div class="row align-items-center  ">
+
+              <div class="col-md-auto">
+                <div>
+                  <canvas class="canvas-pad mb-3" #signPadCanvas (click)="drawComplete()">
+                  </canvas>
+                </div>
+                <div class="row justify-content-between">
+                  <div class="col-md-auto">
+                    <!-- <div class="row">
+                            <div class="col-md-auto">
+                                <button class="btn btn-success" color="secondary" (click)="saveSignPad()">Speichern</button>
+                            </div>
+                            <div class="col-md-auto">
+                                <button class="btn btn-danger" (click)="clearSignPad()">Löschen</button>
+                            </div>
+                        </div> -->
+                  </div>
+                  <div class="col-md-auto">
+                    <!-- <button class="btn btn-navy">Anmelden</button> -->
+                  </div>
+                </div>
+                <!-- <button class="btn btn-warning" (click)="undoSign()">Undo</button> -->
+                <div>
+                  <!-- <div>
+                  <img src='{{ signImage }}' />
+                </div> -->
+                </div>
+              </div>
+              <div class="col-md-8">
+                <p class="form-label">Die Anmeldung ist rechtsverbindlich</p>
+                <button class="btn btn-success" color="secondary" (click)="onSubmit()">Anmelden</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </form>
+</section>

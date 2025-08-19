@@ -1,0 +1,763 @@
+<section class="header-main">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+            <div class="col-md-auto ">
+                <a class="navbar-brand">
+                    <img class="img-fluid logo-img" src="../../../assets/images/fcog-logo.png" class="logo">
+                    <span class="banner-title">FC Oetwil-Geroldswil</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="add-teams-form mb-5">
+    <div class="container">
+        <div class="tabel-card-main">
+            <div class="fs-18 fw-600 mt-3">
+                Anmeldeformular FC Oetwil-Geroldswil
+            </div>
+            <div class="fs-16 mt-3">
+                Mitgliedschaft
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-2">
+                    <div class="mb-2 ">
+                        <label class="form-label">Anmeldung für *</label>
+                    </div>
+                </div>
+                <div class="col-md-auto">
+                    <div class=" ">
+                        <div class="d-flex">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault1">
+                                <label class="form-check-label" for="Torhuter">
+                                    Junioren
+                                </label>
+                            </div>
+                            <div class="form-check ml-20">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault2" checked>
+                                <label class="form-check-label" for="Verteidiger">
+                                    Juniorinnen
+                                </label>
+                            </div>
+                            <div class="form-check ml-20">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault2" checked>
+                                <label class="form-check-label" for="Verteidiger">
+                                    Aktive
+                                </label>
+                            </div>
+                            <div class="form-check ml-20">
+                                <input class="form-check-input" type="radio" name="flexRadioDefault"
+                                    id="flexRadioDefault2" checked>
+                                <label class="form-check-label" for="Verteidiger">
+                                    Senioren
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="tabel-card-main">
+            <div class="fs-18 fw-600 mt-3">
+                Personalien Spieler/In
+            </div>
+            <div class="row align-items-end">
+                <div class="col-md-6">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Vorname *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Zweiter Vorname *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Nachname *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="row align-items-end">
+                <div class="col-md-6">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Adresse *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input class="form-control" ngx-google-places-autocomplete #placesRef1="ngx-places"
+                                    [options]="options" [formControlName]="'address'"
+                                    aria-describedby="googlePlacesSearch" placeholder=""
+                                    (onAddressChange)="handleAddressChange($event)">
+                            </div>
+                            <div *ngIf="probeTrainingForm.get('address')?.hasError('required')"
+                                class="invalid-feedback">Please, enter your name!</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="row align-items-end">
+                                <div class="col-md-auto">
+                                    <div class="">
+                                        <label for="gender" class="form-label">PLZ</label>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <input type="number" class="form-control" id="exampleInputEmail1"
+                                        aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="row align-items-end">
+                                <div class="col-md-auto">
+                                    <div class="">
+                                        <label for="gender" class="form-label">Ort</label>
+                                    </div>
+                                </div>
+                                <div class="col">
+                                    <input type="number" class="form-control" id="exampleInputEmail1"
+                                        aria-describedby="emailHelp">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="row align-items-end">
+                <div class="col-md-6">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Telefonnummer *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input type="number" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Telefonnummer *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input type="number" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-items-end">
+                <div class="col-md-2">
+                    <div class="">
+                        <label class="form-label">Geburtstag *</label>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="">
+                        <div class="input-group">
+                            <input class="form-control" matInput [matDatepicker]="dobDatePicker" name="'dob'">
+                            <mat-datepicker-toggle matSuffix [for]="dobDatePicker"></mat-datepicker-toggle>
+                            <mat-datepicker #dobDatePicker></mat-datepicker>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-items-end">
+                <div class="col-md-2">
+                    <div class=" ">
+                        <label for="gender" class="form-label">Nationalität *</label>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="form-group dropdown-toggle ">
+                        <select class="form-control " placeholder="Bitte auswählen" name="gender" id="gender" required>
+                            <option value="" selected disabled>Bitte auswählen</option>
+                            <option *ngFor="let country of countries" [value]="country.name">{{country.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-items-end">
+                <div class="col-md-2">
+                    <div class=" ">
+                        <label for="gender" class="form-label">Geschlecht *</label>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="form-group dropdown-toggle  mb-5 mb-md-0">
+                        <select class="form-control"  name="gender" id="gender" required>
+                            <option value="" selected disabled>Bitte auswählen</option>
+                            <option value="Männlich">Männlich</option>
+                            <option value="Männlich">Weiblich</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row align-items-end">
+                <div class="col-md-2">
+                    <div class=" ">
+                        <label for="gender" class="form-label">AHV-Nummer Spieler/In *</label>
+                    </div>
+                </div>
+                <div class="col-md-10">
+                    <div class="">
+                        <input type="number" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tabel-card-main">
+            <div class="fs-18 fw-600 mt-3">
+                Personalien Erziehungsberechtige/r
+            </div>
+            <div class="fs-16 mt-3">
+                für Jugendliche unter 18 Jahren
+            </div>
+            <div class="row mt-4">
+                <div class="col-md-2">
+                    <div class="mb-2 ">
+                        <label class="form-label">Gesetzliche/r Vertreter *</label>
+                    </div>
+                </div>
+                <div class="col-md-auto">
+                    <input class="form-check-input form-check-input-2" type="checkbox" value=""
+                        id="flexCheckDefault"><span class="ml-20">Vater</span>
+                </div>
+                <div class="col-md-auto">
+                    <input class="form-check-input form-check-input-2" type="checkbox" value=""
+                        id="flexCheckDefault"><span class="ml-20">Mutter</span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="accordion" id="regularAccordionRobots">
+                        <div class="accordion-item">
+                            <h2 id="regularHeadingFirst" class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#regularCollapseFirst" aria-expanded="true"
+                                    aria-controls="regularCollapseFirst">
+                                    Angaben Vater
+                                </button>
+                            </h2>
+                            <div id="regularCollapseFirst" class="accordion-collapse collapse show"
+                                aria-labelledby="regularHeadingFirst" data-bs-parent="#regularAccordionRobots">
+                                <div class="accordion-body">
+                                    <div class="row align-items-end">
+                                        <div class="col-md-6">
+                                            <div class="row align-items-end">
+                                                <div class="col-md-4">
+                                                    <div class="">
+                                                        <label for="gender" class="form-label">Vorname *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <div class="">
+                                                        <input type="email" class="form-control" id="exampleInputEmail1"
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row align-items-end">
+                                                <div class="col-md-4">
+                                                    <div class="">
+                                                        <label for="gender" class="form-label">
+                                                            Nachname *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <div class="">
+                                                        <input type="email" class="form-control" id="exampleInputEmail1"
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="row align-items-end">
+                                                        <div class="col-md-4">
+                                                            <div class="">
+                                                                <label for="gender" class="form-label">
+                                                                    E-Mail Vater *</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <div class="">
+                                                                <input type="email" class="form-control"
+                                                                    id="exampleInputEmail1"
+                                                                    aria-describedby="emailHelp">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="row align-items-end">
+                                                        <div class="col-md-4">
+                                                            <div class="">
+                                                                <label for="gender" class="form-label">
+                                                                    Telefonnummer Vater *</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <div class="">
+                                                                <input type="number" class="form-control"
+                                                                    id="exampleInputEmail1"
+                                                                    aria-describedby="emailHelp">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="regularHeadingSecond">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#regularCollapseSecond" aria-expanded="false"
+                                    aria-controls="regularCollapseSecond">
+                                    Angaben Mutter
+                                </button>
+                            </h2>
+                            <div id="regularCollapseSecond" class="accordion-collapse collapse"
+                                aria-labelledby="regularHeadingSecond" data-bs-parent="#regularAccordionRobots">
+                                <div class="accordion-body">
+                                    <div class="row align-items-end">
+                                        <div class="col-md-6">
+                                            <div class="row align-items-end">
+                                                <div class="col-md-4">
+                                                    <div class="">
+                                                        <label for="gender" class="form-label">Vorname *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <div class="">
+                                                        <input type="email" class="form-control" id="exampleInputEmail1"
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row align-items-end">
+                                                <div class="col-md-4">
+                                                    <div class="">
+                                                        <label for="gender" class="form-label">
+                                                            Nachname *</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-8">
+                                                    <div class="">
+                                                        <input type="email" class="form-control" id="exampleInputEmail1"
+                                                            aria-describedby="emailHelp">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="row align-items-end">
+                                                        <div class="col-md-4">
+                                                            <div class="">
+                                                                <label for="gender" class="form-label">
+                                                                    E-Mail Mutter *</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <div class="">
+                                                                <input type="email" class="form-control"
+                                                                    id="exampleInputEmail1"
+                                                                    aria-describedby="emailHelp">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="row align-items-end">
+                                                        <div class="col-md-4">
+                                                            <div class="">
+                                                                <label for="gender" class="form-label">
+                                                                    Telefonnummer Mutter *</label>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-8">
+                                                            <div class="">
+                                                                <input type="number" class="form-control"
+                                                                    id="exampleInputEmail1"
+                                                                    aria-describedby="emailHelp">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="tabel-card-main">
+            <div class="fs-18 fw-600 mt-3">
+                Zur Anmeldung der Spielerlizenz benötigte Angaben
+            </div>
+            <div class="fs-16 mt-3">
+                Bitte laden sie die folgenden Angaben des Spielers/der Spielerin im JPEG, JPG- oder PNG-Format hoch:
+            </div>
+            <div class="fs-16 mt-3 ">
+                *Ausweisdokumente:
+            </div>
+            <div class="fs-16 mt-3 fw-200">
+                Reisepass, Identitätskarte oder Aufenthaltsbewilligung (Vor- und Rückseite)
+            </div>
+            <div class="fs-16 mt-3">
+                *Passfoto:
+            </div>
+            <div class="fs-16 mt-3 fw-200">
+                neutraler Hintergrund, keine Sonnenbrille, keine Kopfbedeckung
+            </div>
+            <div class="fs-16 mt-3 fw-200">
+                * = Obligatorische Angaben; Diese Angaben werden vom Schweizerischen Fussballverband (SFV) für die
+                offizielle Spieler- bzw. Spielerinnen-Lizenz zur Teilnahme am Meisterschaftsbetrieb benötigt.
+            </div>
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="row mt-5">
+                        <div class="col-md-4">
+                            <div class="fs-16 ">
+                                Passfoto des Spielers/der Spielerin (neutraler Hintergrund, keine Sonnenbrille, keine
+                                Kopfbedeckung) *
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <button class="btn upload-btn" mat-raised-button color="primary" (click)="onClick($event)">
+                                <i class="bi bi-upload"></i>
+                                <span>Browse and Preview an image</span>
+                            </button>
+                            <input #fileUpload type="file" class="input_fileupload--hidden" (input)="onInput($event)"
+                                (change)="onFileSelected($event)" [(ngModel)]="inputFileName" [accept]="accept">
+
+                            <div *ngFor="let f of files">
+                                <span>{{f.name}}</span>
+                                <button class="btn-delete" mat-icon-button color="primary"
+                                    [attr.title]="deleteButtonLabel?deleteButtonLabel:null"
+                                    (click)="removeFile($event,f)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="fs-16 ">
+                                Ausweisdokument des Spielers/der Spielerin (Vorderseite) *
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <button class="btn upload-btn" mat-raised-button color="primary" (click)="onClick2($event)">
+                                <i class="bi bi-upload"></i>
+                                <span>Browse and Preview an image</span>
+                            </button>
+                            <input #fileUpload2 type="file" class="input_fileupload--hidden" (input)="onInput2($event)"
+                                (change)="onFileSelected2($event)" [(ngModel)]="inputFileName2" [accept]="accept">
+
+                            <div *ngFor="let f of files2">
+                                <span>{{f.name}}</span>
+                                <button class="btn-delete" mat-icon-button color="primary"
+                                    [attr.title]="deleteButtonLabel?deleteButtonLabel:null"
+                                    (click)="removeFile2($event,f)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="fs-16 ">
+                                Ausweisdokument des Spielers/der Spielerin (Rückseite) *
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <button class="btn upload-btn" mat-raised-button color="primary" (click)="onClick3($event)">
+                                <i class="bi bi-upload"></i>
+                                <span>Browse and Preview an image</span>
+                            </button>
+                            <input #fileUpload3 type="file" class="input_fileupload--hidden" (input)="onInput3($event)"
+                                (change)="onFileSelected3($event)" [(ngModel)]="inputFileName3" [accept]="accept">
+
+                            <div *ngFor="let f of files3">
+                                <span>{{f.name}}</span>
+                                <button class="btn-delete" mat-icon-button color="primary"
+                                    [attr.title]="deleteButtonLabel?deleteButtonLabel:null"
+                                    (click)="removeFile3($event,f)">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-5 custom-check">
+                <div class="col-md-8">
+                    <div class="row ">
+                        <div class="col-md-4">
+                            <div class="fs-16">
+                                Benötigte Angaben bei Ausländerinnen und Ausländern. Welche dieser drei Angaben ist/sind
+                                richtig? (Bitte ankreuzen; Mehrfach-Nennungen möglich)
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <div class="cust-cehck-filed">
+                                        <input class="form-check-input form-check-input-2 " type="checkbox" value=""
+                                            id="flexCheckDefault"><span class="ml-20">Der Spieler/die Spielerin zieht
+                                            mit seinen Eltern aus Gründen, die nichts
+                                            mit dem Fussball zu tun haben, vom Ausland in die Schweiz.</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <div class="cust-cehck-filed">
+                                        <input class="form-check-input form-check-input-2" type="checkbox" value=""
+                                            id="flexCheckDefault"><span class="ml-20">Der ausländische Wohnort des
+                                            Spielers/der Spielerin und der Ort
+                                            des
+                                            Vereins liegen beide nicht mehr als 50 Kilometer von der gemeinsamen Grenze
+                                            entfernt.</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="cust-cehck-filed">
+                                        <input class="form-check-input form-check-input-2" type="checkbox" value=""
+                                            id="flexCheckDefault"><span class="ml-20">Der Spieler/die Spielerin hat vor
+                                            der Einreichung dieses Gesuchs
+                                            mindestens 5 Jahre ununterbrochen in der Schweiz oder in Liechtenstein
+                                            gewohnt.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+        </div>
+        <div class="tabel-card-main">
+            <div class="fs-18 fw-600 mt-3">
+                Mitgliedschaftsregeln und Datenschutz
+            </div>
+            <div class="fs-16 mt-3">
+                <a href="">Datenschutzhinweis des FC Oetwil-Geroldswil</a>
+            </div>
+            <div class="fs-16 mt-3 ">
+                <a href="">Verhaltenskodex für Spieler*innen und Eltern</a>
+            </div>
+
+
+            <div class="row mt-5 custom-check">
+                <div class="col-md-8">
+                    <div class="row ">
+                        <div class="col-md-4">
+                            <div class="fs-16">
+                                Mit der Anmeldung zur Mitgliedschaft beim FC Oetwil-Geroldswil bestätige ich *
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row">
+                                <div class="col-md-12 mb-3">
+                                    <div class="cust-cehck-filed">
+                                        <input class="form-check-input form-check-input-2 " type="checkbox" value=""
+                                            id="flexCheckDefault"><span class="ml-20">den "Verhaltenskodex für
+                                            Spieler*innen und Eltern" gelesen und akzeptiert zu haben.</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <div class="cust-cehck-filed">
+                                        <input class="form-check-input form-check-input-2" type="checkbox" value=""
+                                            id="flexCheckDefault"><span class="ml-20">die "Datenschutzhinweise des FC
+                                            Oetwil-Geroldswil" gelesen und akzeptiert zu haben.</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Ich würde den FC Oetwil-Geroldswil zudem
+                                    unterstützen
+                                    als *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-end">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Bemerkung *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="">
+                                <input type="email" class="form-control" id="exampleInputEmail1"
+                                    aria-describedby="emailHelp">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row align-items-start mt-4">
+                        <div class="col-md-4">
+                            <div class="">
+                                <label for="gender" class="form-label">Unterschrift *</label>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div>
+                                <canvas class="canvas-pad mb-3" #signPadCanvas
+                                    (touchstart)="startSignPadDrawing($event)" (touchmove)="movedFinger($event)">
+                                </canvas>
+                            </div>
+                            <div class="row justify-content-between">
+                                <div class="col-md-auto">
+                                    <div class="row">
+                                        <div class="col-md-auto">
+                                            <button class="btn btn-success" color="secondary" (click)="saveSignPad()">Speichern</button>
+                                        </div>
+                                        <div class="col-md-auto">
+                                            <button class="btn btn-danger" (click)="clearSignPad()">Löschen</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-auto">
+                                    <button class="btn btn-navy">Anmelden</button>
+                                </div>
+                            </div>
+                            <!-- <button class="btn btn-warning" (click)="undoSign()">Undo</button> -->
+                            <div>
+                                <div>
+                                    <img src='{{ signImage }}' />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="footer">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+            <div class="col-md-2 col-auto d-sm-none">
+            </div>
+            <div class="col-md-2 col-auto">
+                <img class="koster-logo img-fluid text-center" src="../../../../assets/images/koster-ag-logo.png"
+                    alt="">
+            </div>
+            <div class="col-md-2 col-auto">
+                <div class="footer-logo img-fluid text-end fs-32 ">
+                    <span class="  fw-700">OG</span><span class="fw-100">Master</span>
+                </div>
+                <div class="footer-subtitle fs-12 mt-3 text-end text-white">
+                    FC Oetwil-Geroldswil
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="footer-copyright">
+    <div class="container">
+        <div class="row justify-content-between align-items-center">
+            <div class="col-md-auto col-auto">
+                <ul>
+                    <li class="pointer-cursor" [routerLink]="['/impressum']">
+                        Impressum
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-auto col-auto">
+                <p class="text-white mb-0">&copy; {{ currentYear }} - FC Oetwil-Geroldswil.</p>
+            </div>
+            <div class="col-md-auto col-auto">
+                <ul>
+                    <li class="pointer-cursor" [routerLink]="['/datenschtuz']">
+                        Datenschutz
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

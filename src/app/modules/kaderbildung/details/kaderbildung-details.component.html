@@ -1,0 +1,230 @@
+<section>
+    <form [formGroup]="kaderForm">
+        <div class="container">
+            <div   class="tabel-card-main table-card-main-2">
+                <div class="fs-18 fw-600 mt-3">
+                    Spieler auswählen
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Spieler auswählen </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                               
+                            <ng-select class="form-control" [formControlName]="'user'"   name="trainer"  [items]="usersList"
+                            [typeahead]="peopleTypeahead"  (change)="selectUser($event)" >
+                            <ng-template ng-typetosearch-tmp>
+                                <div class="ng-option">
+                                    Start typing...
+                                </div>
+                            </ng-template>
+                            <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                <div class="ng-option">
+                                    No data found for "{{searchTerm}}"
+                                </div>
+                            </ng-template>
+                            <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                <div class="ng-option">
+                                    Fetching data for "{{searchTerm}}"
+                                </div>
+                            </ng-template>
+                            <ng-template ng-option-tmp let-item="item"> {{item.fname}} {{item.name}}
+                            </ng-template>
+                            <ng-template ng-label-tmp let-item="item"> {{item.name}} {{item.fname}}
+                            </ng-template>
+                        </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Einladungen
+                </div>
+                <div class=" row mt-4">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Test Email *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="text" [formControlName]="'testEmail'" name="testEmail" id="testEmail" value="" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6"></div>
+                   
+                   
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <label class="form-label">Geschlecht  *</label>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group dropdown-toggle  ">
+                                    <select [formControlName]="'gender'"  class="form-control " required>
+                                        <option value="Männlich">Männlich</option>
+                                        <option value="Weiblich">Weiblich</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Geburtstag *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input  [formControlName]="'birthday'" (change)="onDateChange($event)" class="form-control" matInput [matDatepicker]="dobDatePicker"
+                                        name="'birthday'">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="dobDatePicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #dobDatePicker></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Vorname *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-control">
+                                    <input  [formControlName]="'name'" type="text" name="fname" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Nachname *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input  [formControlName]="'fname'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">E-Mail *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input  [formControlName]="'email'" type="email" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+               
+                  
+                  
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Tel. 1</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input  [formControlName]="'mobile'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                   
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Team bestehend</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input  [formControlName]="'team'"type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <label class="form-label">Team neu </label>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group   ">
+                                    <!-- <input  [formControlName]="'teamNeu'" type="text" class="form-control"> -->
+                                    <select [formControlName]="'teamNeu'" name="statusFilter" id="statusFilter"
+                                    class="form-control">
+                                    <option value=""></option>
+                                    <option *ngFor="let team of teams" value="{{team.name}}">
+                                        {{team.name}}
+                                    </option>
+                                </select>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <label class="form-label">Rückmeldung</label>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group dropdown-toggle  ">
+                                    <select [formControlName]="'returnMessage'"  class="form-control ">
+                                        <option value=""></option>
+                                        <option value="Bleibt">Bleibt</option>
+                                        <option value="Ungewiss">Ungewiss</option>
+                                        <option value="Verlässt">Verlässt</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3 mb-3 justify-content-around justify-content-md-end">
+                <div class="col-md-auto col-auto">
+                    <button  (click)="goBack()" class="btn btn-red">Abbrechen</button>
+                </div>
+                <div class="col-md-auto col-auto">
+                    <button (click)="onReactiveFormSubmit(false)" class="btn btn-navy">{{isEdit?'Speichern':'Hinzufügen'}}</button>
+                </div>
+            </div>
+          
+        </div>
+    </form>
+</section>

@@ -1,0 +1,274 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+
+<section class="balljungen-main">
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Balljungen <span class="total-counter"></span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="row">
+
+                <div class="col-md-auto">
+                    <button type="button" routerLink="create" class="btn btn-navy min-w-112 max-w-112 "> <span><i
+                                class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabel-card-main">
+        <div class="row">
+            <div class="col-md-12">
+                <table class="table table-responsive-md mt-50" mat-table matSort [dataSource]="balljungenListDataSource"
+                    [trackBy]="trackByFn" #balljungenListTable style="border-bottom: 1px solid #dee2e6;">
+                    <ng-container matColumnDef="BalljungenID">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            ID
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+                            <span>
+                                {{balljungen.BalljungenID}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="fname">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Vorname
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+                            <span>
+                                {{balljungen.fname}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="lname">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Nachname
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+                            <span>
+                                {{balljungen.lname}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="gender">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Nachname
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+                            <span>
+                                {{balljungen.gender}}
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="team">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Eingesetzte Mannschaften
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+                            <span>
+                                <div *ngIf="!balljungen.isEdit;">
+                                    {{balljungen?.team?.name}}
+                                </div>
+
+                                <div *ngIf="balljungen.isEdit;">
+                                    <ng-select class="cus-drop-input" [(ngModel)]="balljungen.team" name="team"
+                                        [items]="teams" [typeahead]="teamTypeahead" >
+                                        <ng-template ng-typetosearch-tmp>
+                                            <div class="ng-option">
+                                                Start typing...
+                                            </div>
+                                        </ng-template>
+                                        <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                            <div class="ng-option">
+                                                No data found for "{{searchTerm}}"
+                                            </div>
+                                        </ng-template>
+                                        <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                            <div class="ng-option">
+                                                Fetching data for "{{searchTerm}}"
+                                            </div>
+                                        </ng-template>
+                                        <ng-template ng-option-tmp let-item="item"> {{item.name}}
+                                        </ng-template>
+                                        <ng-template ng-label-tmp let-item="item" let-clear="clear"> {{item.name}}
+
+                                            <span class="ng-value-icon right" (click)="clear(item)"
+                                                aria-hidden="true">×</span>
+                                        </ng-template>
+                                    </ng-select>
+                                </div>
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="gegner">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Gegner
+                        </th>
+                        <td mat-cell class="" *matCellDef="let balljungen">
+                            <span>
+                                <div *ngIf="!balljungen.isEdit;">
+                                    {{balljungen.gegner}}
+                                </div>
+                                <div>
+                                    <input *ngIf="balljungen.isEdit" [(ngModel)]="balljungen.gegner"
+                                        value="{{balljungen.gegner}}" class="form-control w-95" type="text">
+                                </div>
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="date">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Datum
+                        </th>
+                        <td class="ml-10" mat-cell *matCellDef="let balljungen">
+
+                            <span>
+                                <div *ngIf="!balljungen.isEdit;">
+                                    {{balljungen.date | date : 'dd.MM.yyyy'}}
+                                </div>
+                                <div class="input-group w-90 d-flex align-center" *ngIf="balljungen.isEdit">
+
+                                    <input class="form-control  form-control-2" [(ngModel)]="balljungen.date"
+                                        #selectdate (dateChange)="onDateChange($event,balljungen.date)"
+                                        [matDatepicker]="datepicker" name="startDate">
+                                    <mat-datepicker-toggle matSuffix [for]="datepicker"></mat-datepicker-toggle>
+                                    <mat-datepicker #datepicker></mat-datepicker>
+                                </div>
+                            </span>
+
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="ballboys">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Eingesetzte Balljungen
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+
+                            <span>
+                                <div *ngIf="!balljungen.isEdit;">
+                                    <span class="badge badge-grey text-white text-capitalize mr-2"
+                                        *ngFor="let ball of balljungen.ballboys">
+                                        {{ball.fname}}
+                                        {{ball.name}}
+                                    </span>
+                                    <span class="badge badge-grey text-white text-capitalize mr-2"
+                                        *ngFor="let ball of balljungen.ballboys2">
+                                        {{ball?.firstname}}
+                                        {{ball?.lastname}}
+                                    </span>
+
+                                </div>
+                                <div *ngIf="balljungen.isEdit;" class="row align-items-end">
+
+                                    <div class="col-md-11">
+
+                                        <ng-select class="cus-drop-input" [(ngModel)]="balljungen.ballboys"
+                                            name="trainer" [items]="usersList" [hideSelected]="true" [multiple]="true"
+                                            [typeahead]="peopleTypeahead">
+                                            <ng-template ng-typetosearch-tmp>
+                                                <div class="ng-option">
+                                                    Start typing...
+                                                </div>
+                                            </ng-template>
+                                            <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                                <div class="ng-option">
+                                                    No data found for "{{searchTerm}}"
+                                                </div>
+                                            </ng-template>
+                                            <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                                <div class="ng-option">
+                                                    Fetching data for "{{searchTerm}}"
+                                                </div>
+                                            </ng-template>
+                                            <ng-template ng-option-tmp let-item="item"> {{item.fname}} {{item.name}}
+                                            </ng-template>
+                                            <ng-template ng-label-tmp let-item="item" let-clear="clear"> {{item.fname}}
+                                                {{item.name}}
+                                                <span class="ng-value-icon right" (click)="clear(item)"
+                                                    aria-hidden="true">×</span>
+                                            </ng-template>
+                                        </ng-select>
+                                    </div>
+                                </div>
+                            </span>
+
+                        </td>
+                    </ng-container>
+
+
+                    <ng-container matColumnDef="isSelected">
+                        <th class="filter" mat-header-cell *matHeaderCellDef>
+                            Auswählen
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+
+                            <div>
+                                <a *ngIf="!balljungen.isEdit; " class="mr-2 text-navy" (click)="editItem(balljungen)"
+                                    data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a *ngIf="balljungen.isEdit; " class="mr-2 text-navy"
+                                    (click)="updateInvoiceItem(balljungen)" data-original-title="" title="">
+                                    <i class="bi bi-save"></i>
+                                </a>
+
+                            </div>
+
+
+                        </td>
+                    </ng-container>
+
+
+
+                    <!-- Serial Number -->
+                    <ng-container matColumnDef="action">
+                        <th mat-header-cell *matHeaderCellDef>
+                            Aktion
+                        </th>
+                        <td mat-cell *matCellDef="let balljungen">
+                            <a class="mr-2 text-navy" [routerLink]="['edit/', balljungen._id]" data-original-title=""
+                                title="">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <a class="danger mr-2 text-red" data-original-title="" (click)="onDelete(balljungen._id)"
+                                title="">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                            <a class="mr-2 text-navy" (click)="generatePdf(balljungen)" data-original-title="" title="">
+                                <i class="bi bi-printer"></i>
+                            </a>
+                        </td>
+                    </ng-container>
+
+                    <!-- Footer -->
+                    <ng-container matColumnDef="customersTableFooter">
+                        <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                        </td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="balljungenListTableColumns"></tr>
+                    <tr class="order-row h-16" mat-row *matRowDef="let row; columns: balljungenListTableColumns;"></tr>
+
+                </table>
+                <mat-paginator
+                    class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    #paginatorRef [pageSize]="30" [showFirstLastButtons]="true"></mat-paginator>
+            </div>
+        </div>
+    </div>
+
+</section>

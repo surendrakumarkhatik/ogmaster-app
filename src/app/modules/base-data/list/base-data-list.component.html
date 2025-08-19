@@ -1,0 +1,196 @@
+<style>
+    body {
+        background-color: #cacaca;
+    }
+</style>
+
+
+<section class="base-data-main">
+
+    <div class="row align-items-center justify-content-between">
+        <div class="col-md-auto">
+            <div class="title fs-24">
+                Stammdaten <span class="total-counter"> ({{baseDataList.length}})</span>
+            </div>
+        </div>
+        <div class="col-md-auto">
+            <div class="row">
+
+                <div class="col-md-auto">
+                    <button type="button" routerLink="create" class="btn btn-navy min-w-112 max-w-112 "> <span><i
+                                class="bi bi-person-add mr-2"></i></span>Hinzufügen</button>
+                </div>
+            </div>
+        </div>
+        <div class="tabel-card-main mt-3">
+            <div class="row justify-content-between">
+                <div class="col-md-12">
+                    <div class="row align-items-end">
+                        <div class="col-md-2">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" id="nameFilter">
+                                        <i class="bi bi-search"></i>
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" (keyup)="filter($event,'filter')"
+                                    placeholder="Objektübergreifende Suche" aria-describedby="nameFilter">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <table class="table table-responsive-md mt-50" style="border-bottom: 1px solid #dee2e6;" mat-table
+                        matSort [dataSource]="baseDataDataSource" [trackBy]="trackByFn" #basedataListTable>
+                        <ng-container matColumnDef="fname">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Vorname
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.fname}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Nachname
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.name}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="street">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Strasse / Platz
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.street}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="postcode">
+                            <th mat-header-cell *matHeaderCellDef>
+                                PLZ
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.postcode}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="city">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Ort
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.city}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="mobile">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Mobile
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.mobile}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="email">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Email
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.email}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="birthday">
+                            <th class="filter" mat-header-cell *matHeaderCellDef>
+                                Geburtstag(Alter)
+                            </th>
+                            <td mat-cell *matCellDef="let basedata;">
+                                {{basedata.birthday | date : 'dd.MM.yyyy'}} ({{calculate_age(basedata.birthday) }})</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="diploma">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Sonderprivatauszug
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.diploma}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="currentDiploma">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Aktuelles Diplom
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                <span class="pr-6 whitespace-nowrap" >
+                                    {{basedata.currentDiploma}}
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="action">
+                            <th mat-header-cell *matHeaderCellDef>
+                                Aktion
+                            </th>
+                            <td mat-cell *matCellDef="let basedata">
+                                
+                                <a class="mr-2 text-navy" (click)="generatePdf(basedata)"  data-original-title="" title="">
+                                    <i class="bi bi-printer"></i>
+                                </a>
+                                <a class="mr-2 text-navy" [routerLink]="['/vertragsmanagement/stammdaten/edit/' + basedata._id]"  data-original-title="" title="">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+                                <a class="danger mr-2 text-red"  data-original-title="" title="">
+                                    <i class="bi bi-trash" (click)="onDelete(basedata._id)"></i>
+                                </a>
+                            </td>
+                        </ng-container>
+
+
+
+                  <ng-container matColumnDef="customersTableFooter">
+                    <td class="py-6 px-0 border-0" mat-footer-cell *matFooterCellDef colspan="6">
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="baseDataTableColumns"></tr>
+                <tr class="order-row h-16" mat-row *matRowDef="let row; columns: baseDataTableColumns;"></tr>
+               
+                    
+                    </table>
+                    <mat-paginator
+                    class="sm:relative sm:inset-x-0 sm:bottom-0 border-b sm:border-t sm:border-b-0 z-10 bg-gray-50 dark:bg-transparent"
+                    #paginatorRef
+                    [pageSize]="30"
+                    [pageSizeOptions]="[10, 20, 30,50]"
+                    [showFirstLastButtons]="true">
+            </mat-paginator>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

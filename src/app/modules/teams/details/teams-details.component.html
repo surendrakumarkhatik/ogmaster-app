@@ -1,0 +1,964 @@
+<section class="add-teamsform cust-mat-icon-right">
+    <form [formGroup]="teamsForm">
+        <div class="container">
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Mannschaftsbild
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-auto">
+                        <button class="btn btn-navy">Suchen</button>
+                    </div>
+                    <div *ngIf="team._id" (click)="onDelete(team._id)" class="col-md-auto">
+                        <button class="btn btn-red"> Löschen </button>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Mannschaftsprofil
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Name *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input type="text" [formControlName]="'name'" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Jahrgänge *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'eligibleBirthYearForPlayer'" type="text"
+                                        class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">CLUBDESK Bezeichnung</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'exactTeamName'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Token</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'token'" readonly type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Trainingsabwesenheiten</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'absenceLink'" readonly type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6"></div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Tenuehersteller</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <!-- <input [formControlName]="'tenuehersteller'"  type="text" class="form-control"> -->
+                                    <select [formControlName]="'tenuehersteller'" class="form-control " >
+                                        <option value=""></option>
+                                        <option value="Nike">Nike</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">FVRZ Bezeichnung</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'fVRZdesignation'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Tenusponsor</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <!-- <input [formControlName]="'tenusponsor'" type="text" class="form-control"> -->
+                                    <div class="form-group dropdown-toggle  ">
+                                        <select [formControlName]="'tenusponsor'" class="form-control " >
+                                            <option value=""></option>
+                                            <option *ngFor="let spon of sponsoresList" [value]="spon.sponserName">{{spon.sponserName}}</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-2 ">
+                                    <label class="form-label">Typ *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-auto">
+                                <div class=" ">
+                                    <div class="d-flex">
+                                        <div class="form-check col-4">
+                                            <input [formControlName]="'type'" class="form-check-input"
+                                                [value]="'aktive'" type="radio" name="type" id="type1">
+                                            <label class="form-check-label" for="Torhuter">
+                                                Aktive
+                                            </label>
+                                        </div>
+                                        <div class="form-check col-4 ml-20">
+                                            <input [formControlName]="'type'" class="form-check-input"
+                                                [value]="'junioren'" type="radio" name="type" id="type2" checked>
+                                            <label class="form-check-label" for="Verteidiger">
+                                                Junioren
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="mb-2 ">
+                                    <label class="form-label">Nimmt weitere Spieler auf *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-auto">
+                                <div class=" ">
+                                    <div class="d-flex">
+                                        <div class="form-check">
+                                            <input [formControlName]="'acceptMorePlayers'" [value]="'true'"
+                                                class="form-check-input" type="radio" name="acceptMorePlayers"
+                                                id="Nimmt1">
+                                            <label class="form-check-label" for="Torhuter">
+                                                Ja
+                                            </label>
+                                        </div>
+                                        <div class="form-check ml-20">
+                                            <input [formControlName]="'acceptMorePlayers'" [value]="'false'"
+                                                class="form-check-input" type="radio" name="acceptMorePlayers"
+                                                id="nimmt2" checked>
+                                            <label class="form-check-label" for="Verteidiger">
+                                                Nein
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="row ">
+                            <div class="col-md-4">
+                                <div class="mb-2 ">
+                                    <label class="form-label">Fixe Rückennummern *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-auto">
+                                <div class=" ">
+                                    <div class="d-flex">
+                                        <div class="form-check col-6">
+                                            <input [formControlName]="'fixedShirtNumber'" [value]="'true'"
+                                                class="form-check-input" type="radio" name="fixedShirtNumber"
+                                                id="ruckennummern1">
+                                            <label class="form-check-label" for="ruckennummernr">
+                                                Ja
+                                            </label>
+                                        </div>
+                                        <div class="form-check col-6 ml-20">
+                                            <input [formControlName]="'fixedShirtNumber'" [value]="'false'"
+                                                class="form-check-input" type="radio" name="fixedShirtNumber"
+                                                id="ruckennummern2" checked>
+                                            <label class="form-check-label" for="ruckennummern">
+                                                Nein
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3 justify-content-end">
+                    <div class="col-md-auto">
+                        <button class="btn btn-red">Kaderliste Excel</button>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600">
+                    Warteliste und Aufnahme
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Anforderungen </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'requirements'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Informationen </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'information'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600">
+                    Wechsel Saison
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Erstes Training im neuen Team
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input [formControlName]="'firstTrainingNewTeam'" (change)="onDateChange($event,'firstTrainingNewTeam')"  class="form-control" matInput [matDatepicker]="datepick4"
+                                        name="'firstTrainingNewTeam'">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="datepick4"></mat-datepicker-toggle>
+                                    <mat-datepicker #datepick4></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Erstes Training nach den Sommerferien </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input [formControlName]="'firstTrainingASH'" (change)="onDateChange($event,'firstTrainingASH')"  class="form-control" matInput [matDatepicker]="datepick2"
+                                        name="'birthday'">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="datepick2"></mat-datepicker-toggle>
+                                    <mat-datepicker #datepick2></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Letztes Training vor den Sommerferien </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    <input  [formControlName]="'lastTrainingBSH'" (change)="onDateChange($event,'lastTrainingBSH')"  class="form-control" matInput [matDatepicker]="datepick1"
+                                        name="'birthday'">
+                                    <mat-datepicker-toggle matSuffix
+                                        [for]="datepick1"></mat-datepicker-toggle>
+                                    <mat-datepicker #datepick1></mat-datepicker>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        
+                    </div>
+                    
+                    
+                </div>
+                <div class="row align-items-baseline">
+                    <div class="col-md-6 mt-4">
+                        <div class="row align-items-end">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="">
+                                            <label class="form-label">Elternabend </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <mat-slide-toggle (change)="onToggleChange($event)" 
+                                        [formControlName]="'parentEvening'" [color]="'primary'"></mat-slide-toggle>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div *ngIf="teamsForm.value.parentEvening==true" class="row align-items-end">
+                                   
+                                    <div class="col-md-12">
+                                        <div class="input-group">
+                                            <input  [formControlName]="'parentEveningDate'"  class="form-control" matInput [matDatepicker]="datepick3" >
+                                            <mat-datepicker-toggle matSuffix
+                                                [for]="datepick3"></mat-datepicker-toggle>
+                                            <mat-datepicker #datepick3></mat-datepicker>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-md-6 mt-4">
+                       <div class="row justify-content-between">
+                        <div class="col-md-8">
+                            <div class="">
+                                <label class="form-label">In Absprache mit Trainer </label>
+                            </div>
+                        </div>
+                        <div class="col-md-auto">
+                            <mat-slide-toggle 
+                            [formControlName]="'consultationWithTrainer'" [color]="'primary'"></mat-slide-toggle>
+                        </div>
+                       </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600 mt-3">
+                    Trainingszeiten *
+                </div>
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Trainingsplan *</label>
+                                </div>
+                            </div>
+                            <div class="col-md-auto">
+                                <div class=" ">
+                                    <div class="d-flex">
+                                        <div class="form-check">
+                                            <input [formControlName]="'trainingPlan'" class="form-check-input"
+                                                [value]="'summer'" type="radio" name="trainingPlan" id="trainingsplan1">
+                                            <label class="form-check-label" for="trainingsplan">
+                                                Sommer
+                                            </label>
+                                        </div>
+                                        <div class="form-check ml-20">
+                                            <input [formControlName]="'trainingPlan'" class="form-check-input"
+                                                [value]="'winter'" type="radio" name="trainingPlan" id="trainingsplan2"
+                                                checked>
+                                            <label class="form-check-label" for="trainingsplan">
+                                                Winter
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2" [formArrayName]="'trainings'"
+                    *ngFor="let trainings of teamsForm.get('trainings')['controls']; let scheduleIndex = index;">
+                    <ng-container [formGroupName]="scheduleIndex">
+                        <div class="col-md-3">
+                            <div class="form-group dropdown-toggle  ">
+                                <select [formControlName]="'day'" class="form-control" aria-label="day" required>
+                                    <option value="1">Montag</option>
+                                    <option value="2">Dienstag</option>
+                                    <option value="3">Mittwoch</option>
+                                    <option value="4">Donnerstag</option>
+                                    <option value="5">Freitag</option>
+                                    <option value="6">Samstag</option>
+                                    <option value="7">Sonntag</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-5 mt-20 ">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="von" class="form-label">Von </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 cust-date-input">
+                                    <div class="row align-items-end justify-content-center">
+                                        <div class="col-5 p-05">
+                                            <input #inputHourFrom
+                                                (keyup)="onInputChange(inputHourFrom.value,scheduleIndex,'fromHours',0,23)"
+                                                [formControlName]="'fromHours'" type="number" [min]="00" [max]="23"
+                                                class="form-control" placeholder="HH">
+                                        </div>
+                                        <div class="col-auto p-05">
+                                            :
+                                        </div>
+                                        <div class="col-5 p-05">
+                                            <input #inputMinutesFrom
+                                                (keyup)="onInputChange(inputMinutesFrom.value,scheduleIndex,'fromMinutes',0,59)"
+                                                [formControlName]="'fromMinutes'" type="number" [min]="00" [max]="59"
+                                                class="form-control" placeholder="MM">
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="von" class="form-label">Bis </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 cust-date-input">
+                                    <!-- <div class="ngx-timepicker-field-example">
+                                      
+                                       <ngx-timepicker-field [formControlName]="'to'"
+                                            [format]="24"></ngx-timepicker-field>
+                                    </div> -->
+                                    <div class="row align-items-end justify-content-center">
+                                        <div class="col-5 p-05">
+                                            <input #inputHourTo
+                                                (keyup)="onInputChange(inputHourTo.value,scheduleIndex,'toHours',0,23)"
+                                                [formControlName]="'toHours'" type="number" [min]="00" [max]="23"
+                                                class="form-control" placeholder="HH">
+                                        </div>
+                                        <div class="col-auto p-05">
+                                            :
+                                        </div>
+                                        <div class="col-5 p-05">
+                                            <input #inputMinutesTo
+                                                (keyup)="onInputChange(inputMinutesTo.value,scheduleIndex,'toMinutes',0,59)"
+                                                [formControlName]="'toMinutes'" [min]="00" [max]="59" type="number"
+                                                class="form-control" placeholder="MM">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="row align-items-end">
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="von" class="form-label">Garderobe </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group dropdown-toggle  ">
+                                        <select [formControlName]="'wardrobe'" aria-label="" class="form-control "
+                                            required>
+                                            <option value=""></option>
+                                            <option value="1">1</option>
+                                            <option value="1A">1A</option>
+                                            <option value="1B">1B</option>
+                                            <option value="2">2</option>
+                                            <option value="2A">2A</option>
+                                            <option value="2B">2B</option>
+                                            <option value="3">3</option>
+                                            <option value="3A">3A</option>
+                                            <option value="3B">3B</option>
+                                            <option value="4">4</option>
+                                            <option value="4A">4A</option>
+                                            <option value="4B">4B</option>
+                                            <option value="5">5</option>
+                                            <option value="5A">5A</option>
+                                            <option value="5B">5B</option>
+                                            <option value="6">6</option>
+                                            <option value="6A">6A</option>
+                                            <option value="6B">6B</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                                <div class="col-md-2">
+                                    <div class="">
+                                        <label for="von" class="form-label">Platz </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group dropdown-toggle  ">
+                                        <select [formControlName]="'space'" class="form-control " required>
+                                            <option value="S">S</option>
+                                            <option value="1">1</option>
+                                            <option value="1A">1A</option>
+                                            <option value="1B">1B</option>
+                                            <option value="2">2</option>
+                                            <option value="2A">2A</option>
+                                            <option value="2B">2B</option>
+                                            <option value="3">3</option>
+                                            <option value="3A">3A</option>
+                                            <option value="3B">3B</option>
+                                            <option value="3A1">3A1</option>
+                                            <option value="3A2">3A2</option>
+                                            <option value="3B1">3B1</option>
+                                            <option value="3B2">3B2</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </ng-container>
+                    <div  *ngIf="scheduleIndex != 0" class="row mt-5 justify-content-start">
+                        <div class="col-md-auto">
+                            <button (click)="removeSchedule(scheduleIndex)" class="btn btn-navy">
+                                Entfernen
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-5 justify-content-end">
+                    <div class="col-md-auto">
+                        <button (click)="addSchedule()" class="btn btn-navy">
+                            Hinzufügen
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="tabel-card-main">
+                <div class="fs-18 fw-600">
+                    Website Informationen
+                </div>
+                <div class="form-check mt-4">
+                    <input [formControlName]="'shownweb'" class="form-check-input" name="shownweb" type="checkbox"
+                        id="flexCheckDefault">
+                    <label class="form-check-label" for="flexCheckDefault">
+                        Auf der Website anzeigen
+                    </label>
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <label class="form-label">Leistungskiasse </label>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex ">
+                                  
+                                    <div class="form-check ml-20">
+                                        <input [formControlName]="'performanceClass'" value="competitiveFootball"
+                                            class="form-check-input" type="radio" name="performanceClass"
+                                            id="performanceClass" checked>
+                                        <label class="form-check-label" for="performanceClass">
+                                            Leistungsfussball
+                                        </label>
+                                    </div>
+                                    <div class="form-check ml-20">
+                                        <input [formControlName]="'performanceClass'" value="grassRootsFootball"
+                                            class="form-check-input" type="radio" name="performanceClass"
+                                            id="performanceClass2" checked>
+                                        <label class="form-check-label" for="performanceClass2">
+                                            Breitenfussball
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Menu-Reihenfolge </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'order'" type="number" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Name </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'wname'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Spielklasse </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'division'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Reihenfolge Probetraining </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'trialTrainingSequence'" type="number"
+                                        class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Spielmodus </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'gameMode'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Zusatzinfo </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'additionalInfo'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Team Informationen </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'description'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Teamfoto Link </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'teamPhotoLink'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Verantwortlicher Team </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="">
+                                    <input [formControlName]="'verantwortlicher'" type="text" class="form-control">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tabel-card-main table-card-main-2">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Trainer 1 (Haupttrainer)</label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                
+                                <ng-select class="form-control" name="trainer" [formControlName]="'trainer2'"
+                                    [items]="trainersList" [loading]="trainersLoading" (change)="selectTrainer($event)" [typeahead]="trainersTypeahead">
+                                    <ng-template ng-typetosearch-tmp>
+                                        <div class="ng-option">
+                                            Start typing...
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            No data found for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            Fetching data for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-option-tmp let-item="item"> {{item.fname}} {{item.name}}
+                                    </ng-template>
+                                    <ng-template ng-label-tmp let-item="item"> {{item.fname}} {{item.name}}
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Trainer 2 </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                
+                                <ng-select class="form-control" name="coTrainer" [items]="cotrainersList"
+                                    [loading]="cotrainersLoading" [formControlName]="'cotrainer2'"
+                                    [typeahead]="cotrainersTypeahead">
+                                    <ng-template ng-typetosearch-tmp>
+                                        <div class="ng-option">
+                                            Start typing...
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            No data found for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            Fetching data for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template ng-label-tmp let-item="item"> {{item.fname}} {{item.name}}
+                                    </ng-template>
+                                    <ng-template ng-option-tmp let-item="item"> {{item.fname}} {{item.name}}
+                                    </ng-template>
+                                </ng-select>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Trainer 3 </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                
+                                <ng-select class="form-control" name="coTrainer2_2" [items]="cotrainersList2"
+                                    [loading]="cotrainersLoading2" [formControlName]="'cotrainer2_2'"
+                                    [typeahead]="cotrainersTypeahead2">
+                                    <ng-template ng-typetosearch-tmp>
+                                        <div class="ng-option">
+                                            Start typing...
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            No data found for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            Fetching data for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template ng-label-tmp let-item="item">{{item.fname}} {{item.name}}
+                                    </ng-template>
+                                    <ng-template ng-option-tmp let-item="item">{{item.fname}} {{item.name}}
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Trainer 4 </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                
+                                <ng-select class="form-control" name="trainer4" [items]="trainer4List"
+                                    [loading]="trainers4Loading" [formControlName]="'trainer4'"
+                                    [typeahead]="trainers4Typeahead">
+                                    <ng-template ng-typetosearch-tmp>
+                                        <div class="ng-option">
+                                            Start typing...
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            No data found for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            Fetching data for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+
+                                    <ng-template ng-label-tmp let-item="item">{{item.fname}} {{item.name}}
+                                    </ng-template>
+                                    <ng-template ng-option-tmp let-item="item">{{item.fname}} {{item.name}}
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="col-md-6">
+                        <div class="row align-items-end">
+                            <div class="col-md-4">
+                                <div class="">
+                                    <label class="form-label">Trainer 4 </label>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                
+                                <ng-select class="form-control" name="member" [items]="usersList"
+                                    [loading]="usersLoading" [formControlName]="'players2'"
+                                    [typeahead]="peopleTypeahead" [hideSelected]="true" [multiple]="true">
+                                    <ng-template ng-typetosearch-tmp>
+                                        <div class="ng-option">
+                                            Start typing...
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-notfound-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            No data found for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-loadingtext-tmp let-searchTerm="searchTerm">
+                                        <div class="ng-option">
+                                            Fetching data for "{{searchTerm}}"
+                                        </div>
+                                    </ng-template>
+                                    <ng-template ng-label-tmp let-item="item" let-clear="clear">
+                                        <span class="ng-value-label">
+                                            <div class="row">
+                                                <div class="col-md-4"><a target="_blank" class="text-danger"
+                                                        [routerLink]="['/mitglieder/edit/' + item._id]">{{item.fname}}
+                                                        {{item.name}}</a></div>
+                                                <div class="col-md-4">
+                                                    {{setBirthday(item.birthday)}}
+                                                    ({{calculate_age(item.birthday)}})
+                                                </div>
+                                            </div>
+                                        </span>
+                                        <span class="ng-value-icon right" (click)="clear(item)"
+                                            aria-hidden="true">×</span>
+                                    </ng-template>
+
+                                    <ng-template ng-option-tmp let-item="item"> {{item.fname}} {{item.name}}
+                                    </ng-template>
+                                </ng-select>
+                            </div>
+                        </div>
+                    </div> -->
+                </div>
+            </div>
+            <div class="row mt-3 mb-3 justify-content-end">
+                <div class="col-md-auto">
+                    <button (click)="onReactiveFormSubmit(false)" class="btn btn-navy">
+                        {{isEdit?'Speichern':'Hinzufügen'}} </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</section>
