@@ -3,7 +3,7 @@ import * as moment from 'moment';
 import { GameSheduleService } from '../game-shedule-console/game-shedule.service';
 import { GameSchedules } from '../game-shedule-console/game-shedule-console.types';
 
-import {DateAdapter} from '@angular/material/core';
+import { DateAdapter } from '@angular/material/core';
 @Component({
   selector: 'app-game-shedule',
   templateUrl: './game-shedule.component.html',
@@ -50,13 +50,25 @@ export class GameSheduleComponent implements OnInit {
     const now = new Date();
     const onejan = new Date(now.getFullYear(), 0, 1);
     const dayOfYear = ((now.getTime() - onejan.getTime()) / 86400000) + 1;
+    // Week number (basic, but we prefer ISO below)
     const weekNum = Math.ceil(dayOfYear / 7);
-    this.weekNum = weekNum;
+    console.log('week num==>', weekNum);
+
+    // ISO-compliant week number in Berlin TZ
+    const weekNum2 = this.getISOWeekNumber(now);
+    console.log('week num 2==>', weekNum2);
+
+    // Current year in Berlin TZ
+    this.year = moment.tz(now, "Europe/Berlin").format("YYYY");
+
+    // Fix: also get current day in Berlin TZ
+    let currentDayOfWeek = moment.tz(now, "Europe/Berlin").day(); // 0=Sunday..6=Saturday
+
+    this.weekNum = weekNum2;
     this.year = moment().format('yyyy');
-    let currentDayOfWeek = this.date.getDay();
     this.weekNum = weekNum;
-    if(currentDayOfWeek==0){
-      this.weekNum=this.weekNum-1;;
+    if (currentDayOfWeek == 0) {
+      this.weekNum = this.weekNum - 1;;
     }
     // console.log('current Day==>',this.days[this.date.getDay()],this.date.getDay());
     this.currentDayOfWeek = this.days[this.date.getDay()];
@@ -101,5 +113,20 @@ export class GameSheduleComponent implements OnInit {
     // Calculate the last day of the week by adding 6 days to the first day
     this.lastDay = new Date(this.firstDay);
     this.lastDay.setDate(this.firstDay.getDate() + 6);
+  }
+
+   getISOWeekNumber(date: Date): number {
+    // Copy the date to avoid modifying the original reference
+    const tempDate = new Date(date);
+
+    // Set to Thursday of the current week to ensure we're in the correct ISO week
+    tempDate.setDate(tempDate.getDate() + 4 - (tempDate.getDay() || 7));
+
+    // Get the first day of the year
+    const firstJan = new Date(tempDate.getFullYear(), 0, 1);
+
+    // Calculate week number using the difference in days and divide by 7
+    const weekNumber = Math.ceil(((tempDate.getTime() - firstJan.getTime()) / 86400000 + 1) / 7);
+    return weekNumber;
   }
 }

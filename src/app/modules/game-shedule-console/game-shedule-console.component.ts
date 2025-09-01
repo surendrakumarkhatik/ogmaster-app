@@ -62,6 +62,7 @@ export class GameSheduleConsoleComponent implements OnInit {
     5: 'Freitag',
     6: 'Samstag',
     7: 'Sonntag',
+    0: 'Sonntag',
   }
   weekNum;
   year;
